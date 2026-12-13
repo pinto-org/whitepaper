@@ -20,7 +20,7 @@ The following $\Delta b$ calculations are used throughout this whitepaper.
 
 The excess or shortage of Pinto in a \term{Well} at the end of the current transaction ($\Delta b_{\Game}^{\mathfrak{w}}$), such that $\Delta b_{\Game}^{\mathfrak{w}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}\}$, is calculated as the difference between the optimal number of Pinto ($\mathfrak{w}_{\Game}^{\pinto^{*}}$) and the number of Pinto ($\mathfrak{w}_{\Game}^{\pinto}$) in $\mathfrak{w}$ at the end of the current transaction, such that $\mathfrak{w}_{\Game}^{\pinto^{*}}$, $\mathfrak{w}_{\Game}^{\pinto} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+}\}$.
 
-The protocol calculates $\mathfrak{w}_{\Game}^{\pinto^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with the number of Pinto ($\mathfrak{w}_{\Game}^{\pinto}$), such that $\mathfrak{w}_{\Game}^{\pinto} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, and the number of non-Pinto in $\mathfrak{w}$ at the end of the current transaction ($\mathfrak{w}_{\Game}^{\nonpinto}$), such that $\mathfrak{w}_{\Game}^{\nonpinto} \in \{j \times 10^{-\nonpinto} \mid j \in \mathbb{Z}^{+} \}$, $f^{\$^\mathfrak{w}}$, and the data associated with the \term{Well Function} ($\mathfrak{w}^{*}$) as:
+We denote the number of decimal places of the non-Pinto asset by $n$, such that $n \in \mathbb{N}$. The protocol calculates $\mathfrak{w}_{\Game}^{\pinto^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{\Game}^{\pinto}$, the number of non-Pinto in $\mathfrak{w}$ at the end of the current transaction ($\mathfrak{w}_{\Game}^{\nonpinto}$), such that $\mathfrak{w}_{\Game}^{\nonpinto} \in \{j \times 10^{-\nonpinto} \mid j \in \mathbb{Z}^{+} \}$, $f^{\$^\mathfrak{w}}$, and the data associated with the \term{Well Function} ($\mathfrak{w}^{*}$) as:
 
     \begin{adjustwidth}{-2cm}{-2cm}
     $$
@@ -76,7 +76,7 @@ The protocol calculates $\Delta B_{\Game}$ for a given shortage or excess of Pin
 
 \subsubsection{$\Delta b_{<\Game}^{\mathfrak{w}}$}
 
-The excess or shortage of Pinto in a \term{Well} at the beginning of the current transaction ($\Delta b_{<\Game}^{\mathfrak{w}}$), such that $\Delta b_{<\Game}^{\mathfrak{w}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}\}$, is calculated as the difference between the optimal number of Pinto ($\mathfrak{w}_{<\Game}^{\pinto^{*}}$) and the number of Pinto ($\mathfrak{w}_{\Game}^{\pinto}$) in $\mathfrak{w}$ at the beginning of the current transaction, such that $\mathfrak{w}_{<\Game}^{\pinto^{*}}$, $\mathfrak{w}_{<\Game}^{\pinto} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+}\}$.
+The excess or shortage of Pinto in a \term{Well} at the beginning of the current transaction ($\Delta b_{<\Game}^{\mathfrak{w}}$), such that $\Delta b_{<\Game}^{\mathfrak{w}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}\}$, is calculated as the difference between the optimal number of Pinto ($\mathfrak{w}_{<\Game}^{\pinto^{*}}$) and the number of Pinto ($\mathfrak{w}_{<\Game}^{\pinto}$) in $\mathfrak{w}$ at the beginning of the current transaction, such that $\mathfrak{w}_{<\Game}^{\pinto^{*}}$, $\mathfrak{w}_{<\Game}^{\pinto} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+}\}$.
 
 The protocol calculates $\mathfrak{w}_{<\Game}^{\pinto^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{<\Game}^{\pinto}$, $\mathfrak{w}_{<\Game}^{\nonpinto}$, $f^{\$^\mathfrak{w}}$ and $\mathfrak{w}^{*}$ as:
 
@@ -104,6 +104,7 @@ The protocol calculates $\mathfrak{w}_{<\Game}^{\pinto^{*}}$ by calling the \ter
     $$
     \end{adjustwidth}
 
+\begin{keepunit}
 The protocol calculates $\Delta b_{<\Game}^{\mathfrak{w}}$ for a given $\mathfrak{w}_{<\Game}^{\pinto}$, $\mathfrak{w}^{\text{min}(\pinto)}$ and $\mathfrak{w}_{<\Game}^{\pinto^{*}}$ as:
 
     $$
@@ -117,6 +118,7 @@ The protocol calculates $\Delta b_{<\Game}^{\mathfrak{w}}$ for a given $\mathfra
                     & \text{else} \;
             \end{cases}
     $$
+\end{keepunit}
 
 %%%%%%%%%%%%%%%%%%% End of the Last Block %%%%%%%%%%%%%%%%%%%
 
@@ -124,7 +126,7 @@ The protocol calculates $\Delta b_{<\Game}^{\mathfrak{w}}$ for a given $\mathfra
 
 The excess or shortage of Pinto in a \term{Well} at the end of the last block ($\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{LAST}}}$), such that $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{LAST}}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}\}$, is calculated as the difference between the optimal number of Pinto ($\mathfrak{w}_{\pinto,\Game}^{\text{LAST}^{*}}$) and the number of Pinto ($\mathfrak{w}_{\pinto,\Game}^{\text{LAST}}$) in $\mathfrak{w}$ at the end of the last block, such that $\mathfrak{w}_{\pinto,\Game}^{\text{LAST}^{*}},\ \mathfrak{w}_{\pinto,\Game}^{\text{LAST}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+}\}$.
 
-The protocol calculates $\mathfrak{w}_{\pinto,\Game}^{\text{LAST}^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{\pinto,\Game}^{\text{LAST}}$, $\mathfrak{w}_{\nonpinto,\Game}^{\text{LAST}}$, $f^{\$^\mathfrak{w}}$ and $\mathfrak{w}^{*}$ as:
+The protocol calculates $\mathfrak{w}_{\pinto,\Game}^{\text{LAST}^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{\pinto,\Game}^{\text{LAST}}$, the number of non-Pinto in $\mathfrak{w}$ at the end of the last block ($\mathfrak{w}_{\nonpinto,\Game}^{\text{LAST}}$), such that $\mathfrak{w}_{\nonpinto,\Game}^{\text{LAST}} \in \{j \times 10^{-\nonpinto} \mid j \in \mathbb{Z}^{+} \}$, $f^{\$^\mathfrak{w}}$ and $\mathfrak{w}^{*}$ as:
 
     \begin{adjustwidth}{-2cm}{-2cm}
     $$
@@ -172,7 +174,7 @@ The protocol calculates $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{LAST}}}$ for a gi
 The excess or shortage of Pinto in a \term{Well} based on the inter-block MEV manipulation resistant instantaneous reserves in the Multi Flow \term{Pump} ($\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}}$) of $\mathfrak{w}$, such that $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}\}$, is calculated as the difference between the optimal number of Pinto ($\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{*}}$) and the number of Pinto ($\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$) in $\mathfrak{w}$ based on the instantaneous reserves in the Multi Flow \term{Pump}, such that $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{*}},\ \mathfrak{w}_{\pinto,\Game}^{\text{EMA}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+}\}$.
 
 \begin{keepunit}
-The protocol calculates $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, $\mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}$, $f^{\$^\mathfrak{w}}$ and $\mathfrak{w}^{*}$ as:
+The protocol calculates $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, the inter-block MEV manipulation resistant instantaneous non-Pinto reserves in the Multi Flow \term{Pump} of $\mathfrak{w}$ ($\mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}$), such that $\mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}} \in \{j \times 10^{-\nonpinto} \mid j \in \mathbb{Z}^{+} \}$, $f^{\$^\mathfrak{w}}$ and $\mathfrak{w}^{*}$ as:
 
     \begin{adjustwidth}{-2cm}{-2cm}
     $$
@@ -199,6 +201,7 @@ The protocol calculates $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{*}}$ by callin
     \end{adjustwidth}
 \end{keepunit}
 
+\begin{keepunit}
 The protocol calculates $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}}$ for a given $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, $\mathfrak{w}^{\text{min}(\pinto)}$ and $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{*}}$ as:
 
 \vspace{0.1cm}
@@ -213,7 +216,8 @@ The protocol calculates $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}}$ for a giv
                 \mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{*}} - \mathfrak{w}_{\pinto,\Game}^{\text{EMA}}
                     & \text{else} \;
             \end{cases}
-    $$    
+    $$
+\end{keepunit}    
 
 %%%%%%%%%%%%%%%%%%% TOTAL: Instantaneous EMA Reserves %%%%%%%%%%%%%%%%%%%
 
@@ -241,11 +245,11 @@ The protocol calculates $\Delta B_{\Xi-1}^{\text{EMA}}$ for a given shortage or 
 
 \vspace{0.1cm}
 
-The time weighted average shortage or excess of Pinto in a \term{Well} over the previous \term{Season} ($\Delta b_{\overline{t-1}}^{\mathfrak{w}}$), such that $\Delta b_{\overline{t-1}}^{\mathfrak{w}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}\}$, is calculated as the difference between the optimal time weighted average number of Pinto in $\mathfrak{w}$ over the previous \term{Season} ($\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$), such that $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, and $\mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}}$.
+The time weighted average shortage or excess of Pinto in a \term{Well} over the previous \term{Season} ($\Delta b_{\overline{t-1}}^{\mathfrak{w}}$), such that $\Delta b_{\overline{t-1}}^{\mathfrak{w}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}\}$, is calculated as the difference between the optimal time weighted average number of Pinto in $\mathfrak{w}$ over the previous \term{Season} ($\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$) and the inter-block MEV manipulation resistant TWA Pinto reserves in the Multi Flow \term{Pump} of $\mathfrak{w}$ from the beginning of the previous \term{Season} to the current transaction ($\mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}}$), such that $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}},\ \mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
 
 \vspace{0.1cm}
 
-The protocol calculates $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}}$, $\mathfrak{w}_{\nonpinto,{t-1}_0,\Game}^{\text{SMA}}$, $f^{\$^\mathfrak{w}}$ and $\mathfrak{w}^{*}$ as:
+The protocol calculates $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$ by calling the \term{Well Function} \code{calcReserveAtRatioSwap} function with $\mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}}$, the inter-block MEV manipulation resistant TWA non-Pinto reserves in the Multi Flow \term{Pump} of $\mathfrak{w}$ from the beginning of the previous \term{Season} to the current transaction ($\mathfrak{w}_{\nonpinto,{t-1}_0,\Game}^{\text{SMA}}$), such that $\mathfrak{w}_{\nonpinto,{t-1}_0,\Game}^{\text{SMA}} \in \{j \times 10^{-\nonpinto} \mid j \in \mathbb{Z}^{+} \}$, $f^{\$^\mathfrak{w}}$ and $\mathfrak{w}^{*}$ as:
 
 \vspace{0.1cm}
 
@@ -276,7 +280,7 @@ The protocol calculates $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$ by callin
 \vspace{0.1cm}
 
 \begin{keepunit}
-The protocol calculates $\Delta b_{\overline{t-1}}^{\mathfrak{w}}$ for a given $\mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}}$, $\mathfrak{w}^{\text{min}(\pinto)}$, $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$, the Pinto supply at the end of the previous \term{Season} ($B_{t-1}$), such that $B_{t-1} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, the relative per \term{Well} minting cap ($\Delta b^{\text{MAX}^{\text{m}}}$), and the absolute per \term{Well} minting cap ($\Delta b^{\text{MAX}^{\text{b}}}$), such that $\Delta b^{\text{MAX}^{\text{m}}},\ \Delta b^{\text{MAX}^{\text{b}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, as:
+The protocol calculates $\Delta b_{\overline{t-1}}^{\mathfrak{w}}$ for a given $\mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}}$, $\mathfrak{w}^{\text{min}(\pinto)}$, $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$, the relative per \term{Well} minting cap ($\Delta b^{\text{MAX}^{\text{m}}}$), the Pinto supply at the end of the previous \term{Season} ($B_{t-1}$), and the absolute per \term{Well} minting cap ($\Delta b^{\text{MAX}^{\text{b}}}$), such that $\Delta b^{\text{MAX}^{\text{m}}},\ \Delta b^{\text{MAX}^{\text{b}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, as:
 
 \vspace{0.1cm}
 
@@ -309,7 +313,7 @@ The protocol calculates $\Delta b_{\overline{t-1}}^{\mathfrak{w}}$ for a given $
 
 \subsubsection{$\Delta B_{\overline{t-1}}$}
 
-The protocol calculates $\Delta B_{\overline{t-1}}$ for a given shortage or excess of Pinto in $\lambda$ over the previous \term{Season} ($\Delta b_{\overline{t-1}}^{\lambda}$), such that $\Delta b_{\overline{t-1}}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, $\forall \lambda \in$ \term{Minting Whitelist}, the total relative minting cap ($\Delta B^{\text{MAX}^{\text{m}}}$), and the total absolute minting cap ($\Delta b^{\text{MAX}^{\text{b}}}$), such that $\Delta B^{\text{MAX}^{\text{m}}},\ \Delta B^{\text{MAX}^{\text{b}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, as:
+The protocol calculates $\Delta B_{\overline{t-1}}$ for a given shortage or excess of Pinto in $\lambda$ over the previous \term{Season} ($\Delta b_{\overline{t-1}}^{\lambda}$), such that $\Delta b_{\overline{t-1}}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, $\forall \lambda \in$ \term{Minting Whitelist}, the total relative minting cap ($\Delta B^{\text{MAX}^{\text{m}}}$), $B_{t-1}$, and the total absolute minting cap ($\Delta B^{\text{MAX}^{\text{b}}}$), such that $\Delta B^{\text{MAX}^{\text{m}}},\ \Delta B^{\text{MAX}^{\text{b}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, as:
 
     $$
         \Delta B_{\overline{t-1}} = 

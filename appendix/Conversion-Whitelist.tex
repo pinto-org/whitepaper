@@ -12,6 +12,8 @@
 
 The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
 
+A maximum fractional loss of \term{Mown Stalk} can be specified for a \term{Conversion}, evaluated after all rewards and penalties. A negative maximum loss requires a corresponding increase in \term{Mown Stalk}. By default, no net loss is permitted except for Generalized \term{Convert}, which permits a loss of up to 100\%.
+
 %%%%%%%%%%%%%%%%%%%%%%% Lambda to Lambda %%%%%%%%%%%%%%%%%%%%%%%
 
 \subsubsection{$\lambda$ $\rightarrow$ $\lambda$}
@@ -58,6 +60,7 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
         
     Upon a $\lambda^{\circ}$ $\rightarrow$ $\lambda^{\circ}$ \term{Conversion}, the stored PDV of a $\lambda^{\circ}$ \term{Deposit} is updated.
 
+    \begin{keepunit}
     Upon a $\lambda^{\circ}$ $\rightarrow$ $\lambda^{\circ}$ \term{Conversion} during $t$, the number of \term{Stalk} of the output $\lambda^{\circ}$ \term{Deposit} initially \term{Deposited} during $i$ ($k_{t,i,t}^{\lambda^{\circ}}$), such that $k_{t,i,t}^{\lambda^{\circ}} \in \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$, is recalculated to account for the change in PDV of the \term{Deposit} as:
 
     $$
@@ -72,6 +75,7 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
                 \right) 
             \right)
     $$
+    \end{keepunit}
 
     The $i$ associated with a \term{Converted} \term{Deposit} is automatically updated to preserve the correct amount of \term{Mown Stalk} and rounded down.
 
@@ -92,24 +96,17 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
     
     \item \textbf{Convert Function:} N/A
 
-    \item \textbf{Mown Stalk Reward / Burn Function:} 
-
-    Upon a $\lambda \rightarrow \lambda'$ \term{Conversion} during $t$, the number of \term{Stalk} of the output $\lambda'$ \term{Deposit} initially \term{Deposited} during $i$ ($k_{t,i,t}^{\lambda'}$) is calculated to account for (1) the change in PDV of the \term{Deposit} and (2) the fraction of \term{Mown Stalk} retained ($g^{\lambda'^{*}}$), such that $k_{t,i,t}^{\lambda'} \in \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$ and $g^{\lambda'^{*}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$.
+    \item \textbf{Mown Stalk Reward / Burn Function:} Upon a $\lambda \rightarrow \lambda'$ \term{Conversion} during $t$, the number of \term{Stalk} of the output $\lambda'$ \term{Deposit} initially \term{Deposited} during $i$ ($k_{t,i,t}^{\lambda'}$), such that $k_{t,i,t}^{\lambda'} \in \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$, is calculated to account for (1) the change in PDV of the \term{Deposit} and (2) the fraction of \term{Mown Stalk} retained ($g^{\lambda'^{*}}$), such that $g^{\lambda'^{*}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$.
     
-    The \term{Mown Stalk} penalty is a function of 
-    (1) the PDV of the output $\lambda'$ \term{Deposit}, 
-    (2) the maximum change in current $\Delta b$ (\textit{i.e.}, $|\Delta b_{\Game} - \Delta b_{<\Game}|$) of (a) $\lambda$, (b) $\lambda'$ and (c) the sum of changes across all $\lambda \in \Lambda$, adjusted for the changes in current supplies of $\lambda$, $\lambda'$ and all $\lambda \in \Lambda$, respectively ($\Delta \mathfrak{B}^\text{max}$), 
-    (3) the maximum cumulative change in $\Delta b$ of (a) $\lambda$, (b) $\lambda'$ and (c) the sum of cumulative changes across all $\lambda \in \Lambda$, adjusted for the changes in supplies of $\lambda$, $\lambda'$ and all $\lambda \in \Lambda$, respectively, based on and relative to the inter-block MEV manipulation resistant last values in the Multi-Flow \term{Pump} for each $\lambda$ at the end of the previous block, ($\Delta \mathfrak{B}^{\text{max}^{\text{LAST}}}$), such that $\Delta \mathfrak{B}^\text{max},\ \Delta \mathfrak{B}^{\text{max}^{\text{LAST}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
+    The \term{Mown Stalk} penalty is a function of
+    (1) the PDV of the output $\lambda'$ \term{Deposit},
+    (2) the maximum movement away from the value target ($\Delta\mathfrak{B}^{\text{max}}$), and
+    (3) the per-block \term{Convert} capacity penalty ($\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$), such that $\Delta\mathfrak{B}^{\text{max}},\ \Delta\mathfrak{B}^{\text{max}^{\text{LAST}}} \in \{j\times10^{-6}\mid j\in\mathbb{N}\}$.
 
-    For an input \term{Well} no longer on the \term{Deposit Whitelist}, the protocol treats its post-\term{Conversion} $\Delta b$ as zero for these calculations. Its contribution to movement away from the value target is zero, and the magnitude of its pre-\term{Conversion} $\Delta b$ counts toward its per-\term{Well} \term{Convert} capacity, regardless of the amount \term{Converted}.
+    $\Delta\mathfrak{B}^{\text{max}}$ is based on (1) the movement away from the value target across all currently \term{Whitelisted} \term{Wells}, (2) the movement away from the value target in the input \term{Well}, and (3) the movement away from the value target in the output \term{Well}. Post-\term{Conversion} shortages and excesses are adjusted for changes in LP token supply.
 
-    $\Delta \mathfrak{B}^\text{max}$ is a function of 
-    (1) a function to determine the magnitude of the movement away from $\Delta b = 0$ given the $\Delta b$ before and after a transaction ($f^{\Delta b^{*}}$), such that $f^{\Delta b^{*}}\colon \{(j,\ j') \times 10^{-6} \mid j,\ j' \in \mathbb{Z}^{+} \} \rightarrow \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, 
-    (2) $\Delta b_{<\Game}^{\lambda}\ \forall\ \lambda \in \Lambda$, 
-    (3) $\Delta b_{\Game}^{\lambda}\ \forall\ \lambda \in \Lambda$, and 
-    (4) the current supply of $\lambda$ before and after the \term{Conversion} $\forall\ \lambda \in \Lambda$.
-
-    We define $f^{\Delta b^{*}}$ for a given $\Delta b$ before a transaction ($\Delta b_{<\Game}$) and $\Delta b$ after the transaction ($\Delta b_{\Game}$), such that $\Delta b_{<\Game},\ \Delta b_{\Game} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, as:
+    \begin{keepunit}
+    We define the function to determine the magnitude of the movement away from $\Delta b=0$ ($f^{\Delta b^{*}}$), such that $f^{\Delta b^{*}}\colon\{(j,\ j')\times10^{-6}\mid j,\ j'\in\mathbb{Z}\}\rightarrow\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given $\Delta b$ before the \term{Conversion} ($\Delta b_{<\Game}$) and $\Delta b$ after the \term{Conversion} ($\Delta b_{\Game}$), such that $\Delta b_{<\Game},\ \Delta b_{\Game}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$, as:
 
         $$
             f^{\Delta b^{*}}(\Delta b_{<\Game},\ \Delta b_{\Game}) =
@@ -126,140 +123,108 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
                         & \text{else }
             \end{cases}
         $$
-    
-    Therefore, we define $\Delta \mathfrak{B}^\text{max}$ for a given $f^{\Delta b^{*}}$, $\Delta b_{<\Game}^{\lambda}\ \forall\ \lambda \in \Lambda$, $\Delta b_{\Game}^{\lambda}\ \forall\ \lambda \in \Lambda$, and current supply of $\lambda$ before and after the \term{Conversion} $\forall\ \lambda \in \Lambda$ as:
-
-        \begin{align*}
-            \Delta \mathfrak{B}^\text{max} = 
-                \text{max} \Bigg(
-                    & f^{\Delta b^{*}}
-                    \left(
-                        \Delta b_{<\Game}^{\lambda},\ 
-                        \frac
-                        {\Delta b_{\Game}^{\lambda} \times
-                        \code{calcLpTokenSupply(}
-                            [\lambda_{<\Game}^{\pinto} ,\ 
-                            \lambda_{<\Game}^{\nonpinto}],\
-                            \lambda^{*} \code{)}}
-                                {\code{calcLpTokenSupply(}
-                                    [\lambda_{\Game}^{\pinto} ,\ 
-                                    \lambda_{\Game}^{\nonpinto}],\
-                                    \lambda^{*} \code{)}}
-                    \right),
-                    \\
-                    & f^{\Delta b^{*}}
-                    \left(
-                        \Delta b_{<\Game}^{\lambda'},\ 
-                        \frac
-                        {\Delta b_{\Game}^{\lambda'} \times
-                        \code{calcLpTokenSupply(}
-                            [{\lambda'}_{<\Game}^{\pinto} ,\ 
-                            {\lambda'}_{<\Game}^{\nonpinto}],\
-                            \lambda'^{*} \code{)}}
-                                {\code{calcLpTokenSupply(}
-                                    [{\lambda'}_{\Game}^{\pinto} ,\ 
-                                    {\lambda'}_{\Game}^{\nonpinto}],\
-                                    \lambda'^{*} \code{)}}
-                    \right),
-                    \\
-                    \sum_{\lambda \in \Lambda}
-                    & f^{\Delta b^{*}}
-                    \left(
-                        \Delta b_{<\Game}^{\lambda},\ 
-                        \frac
-                        {\Delta b_{\Game}^{\lambda} \times
-                        \code{calcLpTokenSupply(}
-                            [\lambda_{<\Game}^{\pinto} ,\ 
-                            \lambda_{<\Game}^{\nonpinto}],\
-                            \lambda^{*} \code{)}}
-                                {\code{calcLpTokenSupply(}
-                                    [\lambda_{\Game}^{\pinto} ,\ 
-                                    \lambda_{\Game}^{\nonpinto}],\
-                                    \lambda^{*} \code{)}}
-                    \right)
-                \Bigg)
-        \end{align*}
-
-    \newpage
-    $\Delta \mathfrak{B}^{\text{max}^{\text{LAST}}}$ is a function of (1) $f^{\Delta b^{*}}$, (2) the maximum remaining \term{Conversions} of $\lambda$ permitted before a penalty is accrued ($\lambda_{\Xi-1}^{\text{LAST}^{*}}$), such that $\lambda_{\Xi-1}^{\text{LAST}^{*}} \in \{j \times 10^{-\lambda} \mid j \in \mathbb{N} \}$, $\forall\ \lambda \in \Lambda$, and (3) $\Delta b_{\Game}^{\lambda}\ \forall\ \lambda \in \Lambda$.
-
-    In order to properly decrement $\lambda_{\Xi-1}^{\text{LAST}^{*}}$, at the beginning of each block Pinto stores the inter-block MEV manipulation resistant last values in the Multi-Flow \term{Pump} of $\lambda$ ($\Delta b_{\Xi-1}^{\lambda^{\text{LAST}}})$, such that $\Delta b_{\Xi-1}^{\lambda^{\text{LAST}}} \in \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \}$, $\forall\ \lambda \in \Lambda$ (\textit{i.e.}, $\lambda_{\Xi-1}^{\text{LAST}^{*}} = \Delta b_{\Xi-1}^{\lambda^{\text{LAST}}}$), and the sign of $\Delta b_{\Xi-1}^{\lambda^{\text{LAST}}}$ ($\lambda_{\Xi-1}^{\text{LAST}^{\text{SIGN}}}$), such that $\lambda_{\Xi-1}^{\text{LAST}^{\text{SIGN}}} \in \{1,\ 0\}$, $\forall\ \lambda \in \Lambda$, where 1 indicates a positive value and 0 indicates a negative value. 
-
-    Upon each successful \term{Conversion}, the protocol updates $\lambda_{\Xi-1}^{\text{LAST}^{*}}$ as:
-
-        \begin{adjustwidth}{-2cm}{-2cm}
-            $$
-            \lambda_{\Xi-1}^{\text{LAST}^{*}} = 
-                \begin{cases}
-                    \text{max}
-                    \left(
-                        0,\ 
-                        \left(
-                            |\lambda_{\Xi-1}^{\text{LAST}^{*}}| - 
-                            \frac{|(\Delta b_{\Game}^{\lambda} - \Delta b_{<\Game}^{\lambda})| \times 
-                            \code{calcLpTokenSupply(}
-                                [\lambda_{\pinto,\Game}^{\text{LAST}} ,\ 
-                                \lambda^{\text{LAST}}_{\nonpinto, \Game}],\
-                                \lambda^{*} \code{)}}
-                                    {\code{calcLpTokenSupply(}
-                                        [\lambda_{\Game}^{\pinto} ,\ 
-                                        \lambda_{\Game}^{\nonpinto}],\
-                                        \lambda^{*} \code{)}}
-                        \right)
-                    \right)
-                        & \text{if } \lambda_{\Xi-1}^{\text{LAST}^{\text{SIGN}}} == 1 \\
-                    
-                    \text{min}
-                    \left(
-                        0,\ 
-                        \left(
-                            |\lambda_{\Xi-1}^{\text{LAST}^{*}}| - 
-                            \frac{|(\Delta b_{\Game}^{\lambda} - \Delta b_{<\Game}^{\lambda})| \times 
-                            \code{calcLpTokenSupply(}
-                                [\lambda_{\pinto,\Game}^{\text{LAST}} ,\ 
-                                \lambda_{\nonpinto,\Game}^{\text{LAST}}],\
-                                \lambda^{*} \code{)}}
-                                    {\code{calcLpTokenSupply(}
-                                        [\lambda_{\Game}^{\pinto} ,\ 
-                                        \lambda_{\Game}^{\nonpinto}],\
-                                        \lambda^{*} \code{)}}
-                        \right)
-                        \times -1
-                    \right)
-                        & \text{else }
-                \end{cases}   
-            $$
-        \end{adjustwidth}
-    
-    Therefore, we define $\Delta \mathfrak{B}^{\text{max}^{\text{LAST}}}$ for a given $f^{\Delta b^{*}}$, $\lambda_{\Xi-1}^{\text{LAST}^{*}}\ \forall\ \lambda \in \Lambda$, and $\Delta b_{\Game}^{\lambda}\ \forall\ \lambda \in \Lambda$ as:
-
-        \begin{align*}
-            \Delta \mathfrak{B}^{\text{max}^{\text{LAST}}} = 
-                \text{max} \Bigg(
-                    & f^{\Delta b^{*}}
-                    (\lambda_{\Xi-1}^{\text{LAST}^{*}},\ \Delta b_{\Game}^{\lambda}),
-                    \\
-                    & f^{\Delta b^{*}}
-                    (\lambda_{\Xi-1}^{\text{LAST}^{*}},\ \Delta b_{\Game}^{\lambda'}),
-                    \\
-                    \sum_{\lambda \in \Lambda}
-                    & f^{\Delta b^{*}}
-                    (\lambda_{\Xi-1}^{\text{LAST}^{*}},\ \Delta b_{\Game}^{\lambda})
-                \Bigg)
-        \end{align*}
-
-    \begin{keepunit}
-    We define the fraction of \term{Mown Stalk} retained for a given $f^{L^{\lambda'}}(z^{\lambda'})$, $\Delta \mathfrak{B}^\text{max}$ and $\Delta \mathfrak{B}^{\text{max}^{\text{LAST}}}$ as:
-
-        $$
-             g^{\lambda'^{*}} =
-                 \frac{\text{max}(f^{L^{\lambda'}}(z^{\lambda'}) -
-                      (\Delta \mathfrak{B}^\text{max} + \Delta \mathfrak{B}^{\text{max}^{\text{LAST}}}),\ 0)}
-                      {f^{L^{\lambda'}}(z^{\lambda'})}
-        $$
     \end{keepunit}
 
-    Therefore, we define $k_{t,i,t}^{\lambda'}$ for a given $f^{L^{\lambda'}}(z^{\lambda'})$, $k^{\lambda'}$, $f^{L^{\lambda}}(z^{\lambda})$, $g^{\lambda'^{*}}$, and $c_{t}^{\lambda'}$ in every \term{Season} from when it was \term{Deposited} until $t$ as:
+    For a currently \term{Whitelisted} \term{Well} $\lambda$, the adjusted post-\term{Conversion} shortage or excess ($\Delta b_{\Game}^{\lambda^{\text{scaled}}}$), such that $\Delta b_{\Game}^{\lambda^{\text{scaled}}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$, is based on (1) $\Delta b_{\Game}^{\lambda}$, (2) the LP token supply before the \term{Conversion} ($N_{<\Game}^{\lambda}$), and (3) the LP token supply after the \term{Conversion} ($N_{\Game}^{\lambda}$), such that $N_{<\Game}^{\lambda},\ N_{\Game}^{\lambda}\in\{j\times10^{-\lambda}\mid j\in\mathbb{N}\}$.
+
+    \begin{keepunit}
+    We define $\Delta b_{\Game}^{\lambda^{\text{scaled}}}$ for a given $\Delta b_{\Game}^{\lambda}$, $N_{<\Game}^{\lambda}$ and $N_{\Game}^{\lambda}$ as:
+
+    $$
+    \Delta b_{\Game}^{\lambda^{\text{scaled}}}=
+    \begin{cases}
+    0 & \text{if }\Delta b_{\Game}^{\lambda}=0\\
+    \displaystyle\frac{\Delta b_{\Game}^{\lambda}\times N_{<\Game}^{\lambda}}{N_{\Game}^{\lambda}} & \text{else}
+    \end{cases}
+    $$
+    \end{keepunit}
+
+    The protocol uses zero shortages and excesses for \Pinto. For an input \term{Well} no longer on the \term{Deposit Whitelist}, its pre-\term{Conversion} shortage or excess is retained and its adjusted post-\term{Conversion} shortage or excess is zero.
+
+    \begin{keepunit}
+    Therefore, we define $\Delta\mathfrak{B}^{\text{max}}$ for a given $f^{\Delta b^{*}}$, $\Delta b_{<\Game}^{\lambda}$ and $\Delta b_{\Game}^{\lambda^{\text{scaled}}}$ for each currently \term{Whitelisted} \term{Well} and the input and output assets as:
+
+    \begin{align*}
+    \Delta\mathfrak{B}^{\text{max}}=\max\Bigg(&
+    f^{\Delta b^{*}}\left(\sum_{\lambda\in\Lambda}\Delta b_{<\Game}^{\lambda},\ \sum_{\lambda\in\Lambda}\Delta b_{\Game}^{\lambda^{\text{scaled}}}\right),\\
+    &f^{\Delta b^{*}}\left(\Delta b_{<\Game}^{\lambda},\ \Delta b_{\Game}^{\lambda^{\text{scaled}}}\right)
+    +f^{\Delta b^{*}}\left(\Delta b_{<\Game}^{\lambda'},\ \Delta b_{\Game}^{\lambda'^{\text{scaled}}}\right)\Bigg)
+    \end{align*}
+    \end{keepunit}
+
+    $\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$ is based on (1) movement toward the value target, (2) the overall and per-\term{Well} \term{Convert} capacities, and (3) the overall and per-\term{Well} \term{Convert} capacity use recorded earlier in the current block.
+
+    \begin{keepunit}
+    We define the function to determine the magnitude of the movement toward $\Delta b=0$ ($f^{\Delta b^{\text{toward}}}$), such that $f^{\Delta b^{\text{toward}}}\colon\{(j,\ j')\times10^{-6}\mid j,\ j'\in\mathbb{Z}\}\rightarrow\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given $\Delta b_{<\Game}$ and $\Delta b_{\Game}$ as:
+
+    $$
+    f^{\Delta b^{\text{toward}}}(\Delta b_{<\Game},\ \Delta b_{\Game})=
+    \begin{cases}
+    \max\left(|\Delta b_{<\Game}|-|\Delta b_{\Game}|,\ 0\right) & \text{if }0\leq\Delta b_{<\Game}\Delta b_{\Game}\\
+    |\Delta b_{<\Game}| & \text{else}
+    \end{cases}
+    $$
+    \end{keepunit}
+
+    We define the overall movement toward the value target ($\Delta\mathfrak{B}^{\text{toward}}$) and the movement toward the value target for an input or output asset $\lambda$ ($\Delta\mathfrak{b}^{\lambda^{\text{toward}}}$), such that $\Delta\mathfrak{B}^{\text{toward}},\ \Delta\mathfrak{b}^{\lambda^{\text{toward}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, as:
+
+    \begin{align*}
+    \Delta\mathfrak{B}^{\text{toward}}&=f^{\Delta b^{\text{toward}}}\left(\sum_{\lambda\in\Lambda}\Delta b_{<\Game}^{\lambda},\ \sum_{\lambda\in\Lambda}\Delta b_{\Game}^{\lambda^{\text{scaled}}}\right)\\
+    \Delta\mathfrak{b}^{\lambda^{\text{toward}}}&=f^{\Delta b^{\text{toward}}}\left(\Delta b_{<\Game}^{\lambda},\ \Delta b_{\Game}^{\lambda^{\text{scaled}}}\right)
+    \end{align*}
+
+    The \term{Convert} capacities are calculated using the inter-block MEV manipulation resistant capped reserves in each \term{Well}'s Multi Flow \term{Pump}. We denote the shortage or excess calculated using those reserves before and after the \term{Conversion} as $\Delta b_{<\Game}^{\lambda^{\text{cap}}}$ and $\Delta b_{\Game}^{\lambda^{\text{cap}}}$, such that $\Delta b_{<\Game}^{\lambda^{\text{cap}}},\ \Delta b_{\Game}^{\lambda^{\text{cap}}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$.
+
+    \begin{keepunit}
+    We define the overall capacity ($\mathfrak{B}^{\text{cap}}$) and capacity for $\lambda$ ($\mathfrak{b}^{\lambda^{\text{cap}}}$), such that $\mathfrak{B}^{\text{cap}},\ \mathfrak{b}^{\lambda^{\text{cap}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, as:
+
+    $$
+    \mathfrak{B}^{\text{cap}}=\left|\sum_{\lambda\in\Lambda}\Delta b_{<\Game}^{\lambda^{\text{cap}}}\right|,\qquad
+    \mathfrak{b}^{\lambda^{\text{cap}}}=\left|\Delta b_{\Game}^{\lambda^{\text{cap}}}\right|
+    $$
+    \end{keepunit}
+
+    The recorded overall capacity use ($\mathfrak{B}_{\Xi}^{\text{used}}$) and recorded capacity use for $\lambda$ ($\mathfrak{b}_{\Xi}^{\lambda^{\text{used}}}$), such that $\mathfrak{B}_{\Xi}^{\text{used}},\ \mathfrak{b}_{\Xi}^{\lambda^{\text{used}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, are zero at the beginning of each block. Their values before the current \term{Conversion} determine its capacity penalty.
+
+    \begin{keepunit}
+    We define the capacity penalty for an input or output asset $\lambda$ ($\Delta\mathfrak{b}^{\lambda^{\text{cap}}}$), such that $\Delta\mathfrak{b}^{\lambda^{\text{cap}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given $\mathfrak{b}_{\Xi}^{\lambda^{\text{used}}}$, $\Delta\mathfrak{b}^{\lambda^{\text{toward}}}$ and $\mathfrak{b}^{\lambda^{\text{cap}}}$ as:
+
+    $$
+    \Delta\mathfrak{b}^{\lambda^{\text{cap}}}=\begin{cases}
+    \max\left(\mathfrak{b}_{\Xi}^{\lambda^{\text{used}}}+\Delta\mathfrak{b}^{\lambda^{\text{toward}}}-\mathfrak{b}^{\lambda^{\text{cap}}},\ 0\right)&\text{if }0<\Delta\mathfrak{b}^{\lambda^{\text{toward}}}\\
+    0&\text{else}
+    \end{cases}
+    $$
+    \end{keepunit}
+
+    \begin{keepunit}
+    Therefore, we define $\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$ for a given $\Delta\mathfrak{B}^{\text{toward}}$, $\mathfrak{B}^{\text{cap}}$, $\mathfrak{B}_{\Xi}^{\text{used}}$, $\Delta\mathfrak{b}^{\lambda^{\text{cap}}}$ and $\Delta\mathfrak{b}^{\lambda'^{\text{cap}}}$ as:
+
+    $$
+    \Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}=
+    \max\left(\Delta\mathfrak{B}^{\text{toward}}-\max\left(\mathfrak{B}^{\text{cap}}-\mathfrak{B}_{\Xi}^{\text{used}},\ 0\right),\ 0\right)
+    +\Delta\mathfrak{b}^{\lambda^{\text{cap}}}+\Delta\mathfrak{b}^{\lambda'^{\text{cap}}}
+    $$
+    \end{keepunit}
+
+    Upon each successful \term{Conversion}, the protocol updates $\mathfrak{B}_{\Xi}^{\text{used}}$ and $\mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}$ for each input or output \term{Well} $\mathfrak{w}$ as follows. The sum counts the input and output separately if both are the same \term{Well}.
+
+    \begin{align*}
+    \mathfrak{B}_{\Xi}^{\text{used}}&=2\mathfrak{B}_{\Xi}^{\text{used}}+\Delta\mathfrak{B}^{\text{toward}}\\
+    \mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}&=\mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}+
+    \sum_{\substack{x\in(\lambda,\lambda')\\x=\mathfrak{w},\ 0<\Delta\mathfrak{b}^{x^{\text{toward}}}}}
+    \left(\mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}+\Delta\mathfrak{b}^{x^{\text{toward}}}\right)
+    \end{align*}
+
+    \begin{keepunit}
+    We define the fraction of \term{Mown Stalk} retained for a given $f^{L^{\lambda'}}(z^{\lambda'})$, $\Delta\mathfrak{B}^{\text{max}}$ and $\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$ as:
+
+    $$
+    g^{\lambda'^{*}}=\frac{\max\left(f^{L^{\lambda'}}(z^{\lambda'})-\max\left(\Delta\mathfrak{B}^{\text{max}},\ \Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}\right),\ 0\right)}{f^{L^{\lambda'}}(z^{\lambda'})}
+    $$
+    \end{keepunit}
+
+    Therefore, we define $k_{t,i,t}^{\lambda'}$ for a given $f^{L^{\lambda'}}(z^{\lambda'})$, $k^{\lambda'}$, $f^{L^{\lambda}}(z^{\lambda})$, $g^{\lambda'^{*}}$, and $c_{i}^{\lambda}$ in each \term{Season} from when the input \term{Deposit} was \term{Deposited} until $t$ as:
 
         \begin{adjustwidth}{-2cm}{-2cm}
         $$
@@ -290,7 +255,7 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
         $$
         \end{adjustwidth}
 
-    For a \Pinto\ to \term{Well} LP \term{Conversion}, the \term{Mown Stalk} resulting from this calculation is then subject to the penalty in the following subsection, using the output PDV and the number of \Pinto\ \term{Converted}.
+    For a \Pinto\ to \term{Well} LP \term{Conversion}, the \term{Mown Stalk} resulting from this calculation is then subject to the dynamic penalty in the following subsection, using the output PDV and the number of \Pinto\ \term{Converted}. For a \term{Well} LP to \Pinto\ \term{Conversion}, the resulting \term{Mown Stalk} is used as $\widehat{k}_t^{\mathfrak{U}}$ in the bonus calculation below. Generalized \term{Convert} does not increase \term{Mown Stalk} to prevent the output \term{Deposit} from \term{Germinating}.
 
     The $i$ associated with a \term{Converted} \term{Deposit} is automatically updated to preserve the correct amount of \term{Mown Stalk} and rounded down.
     
@@ -311,9 +276,9 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
     
     \item \textbf{To Token Address:} $\mathfrak{w}^{@}$ 
     
-    \item \textbf{Conditions:} \term{Deposited} \Pinto\ can be \term{Converted} to \term{Deposited} $\mathfrak{w}$ on the \term{Deposit Whitelist} if (1) $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}} > 0$ and (2) the change of $\Delta b$ in $\mathfrak{w}$ does not exceed $\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}$ (\textit{i.e.}, $|\Delta b_{<\Game} - \Delta b_{\Game}| \leq \mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}$).
+    \item \textbf{Conditions:} \term{Deposited} \Pinto\ can be \term{Converted} to \term{Deposited} $\mathfrak{w}$ on the \term{Deposit Whitelist} if $0<\Delta b_{<\Game}^{\mathfrak{w}}$, up to the number that returns the price of \Pinto1 to its value target.
     
-    \item \textbf{Convert Function:} The number of $\mathfrak{w}$ received for \term{Converting} \term{Deposited} Pinto within the \term{Silo} for a given Pinto contract address ($\PintoContract^{@}$, such that $\PintoContract^{@} \in \{j \in \mathbb{N} \mid j < 16^{40} \}$, $\PintoContract^{@} = \\ \text{0xD1A0D188E861ed9d15773a2F3574a2e94134bA8f}$) and minimum $\mathfrak{w}$ received ($\mathfrak{w}^{\text{min}}$), such that $\mathfrak{w}^{\text{min}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, is the result of calling the \term{Well Implementation} \code{sync} function on $\mathfrak{w}$ immediately after sending $z^{\pinto}$ to $\mathfrak{w}$, as:
+    \item \textbf{Convert Function:} The number of $\mathfrak{w}$ received for \term{Converting} a given number of \term{Deposited} Pinto within the \term{Silo} ($z^{\pinto}$), for a given Pinto contract address ($\PintoContract^{@}$, such that $\PintoContract^{@} \in \{j \in \mathbb{N} \mid j < 16^{40} \}$, $\PintoContract^{@} = \\ \text{0xD1A0D188E861ed9d15773a2F3574a2e94134bA8f}$) and minimum $\mathfrak{w}$ received ($\mathfrak{w}^{\text{min}}$), such that $\mathfrak{w}^{\text{min}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, is the result of calling the \term{Well Implementation} \code{sync} function on $\mathfrak{w}$ immediately after sending $z^{\pinto}$ to $\mathfrak{w}$, as:
     
         $$
             f^{\pinto \rightarrow \mathfrak{w}}(z^{\pinto}) = 
@@ -323,57 +288,13 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
                         \code{)}
         $$
 
-    Upon each successful \term{Conversion}, the protocol updates $\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}$ as:
-
-        \begin{adjustwidth}{-2cm}{-2cm}
-            $$
-            \mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}} = 
-                \begin{cases}
-                    \text{max}
-                    \left(
-                        0,\ 
-                        \left(
-                            |\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}| - 
-                            \frac{|(\Delta b_{\Game}^{\mathfrak{w}} - \Delta b_{<\Game}^{\mathfrak{w}})| \times 
-                            \code{calcLpTokenSupply(}
-                                [\mathfrak{w}_{\pinto,\Game}^{\text{LAST}} ,\ 
-                                \mathfrak{w}_{\nonpinto,\Game}^{\text{LAST}}],\
-                                \mathfrak{w}^{*} \code{)}}
-                                    {\code{calcLpTokenSupply(}
-                                        [\mathfrak{w}_{\Game}^{\pinto} ,\ 
-                                        \mathfrak{w}_{\Game}^{\nonpinto}],\
-                                        \mathfrak{w}^{*} \code{)}}
-                        \right)
-                    \right)
-                        & \text{if } \mathfrak{w}^{\text{LAST}^{\text{SIGN}}}_{\Xi-1} == 1 \\
-                        
-                    \text{min}
-                    \left(
-                        0,\ 
-                        \left(
-                            |\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}| - 
-                            \frac{|(\Delta b_{\Game}^{\mathfrak{w}} - \Delta b_{<\Game}^{\mathfrak{w}})| \times 
-                            \code{calcLpTokenSupply(}
-                                [\mathfrak{w}_{\pinto,\Game}^{\text{LAST}} ,\ 
-                                \mathfrak{w}_{\nonpinto,\Game}^{\text{LAST}}],\
-                                \mathfrak{w}^{*} \code{)}}
-                                    {\code{calcLpTokenSupply(}
-                                        [\mathfrak{w}_{\Game}^{\pinto} ,\ 
-                                        \mathfrak{w}_{\Game}^{\nonpinto}],\
-                                        \mathfrak{w}^{*} \code{)}}
-                        \right)
-                        \times -1
-                    \right)
-                        & \text{else}
-                \end{cases}   
-            $$
-        \end{adjustwidth}
+    Upon each successful \term{Conversion}, the protocol updates the recorded \term{Convert} capacity use as specified for Generalized \term{Convert}.
     
     The stored PDV of a \term{Converted} $\mathfrak{w}$ \term{Deposit} will only update if it increases above the previously stored value.
 
     The $i$ associated with a \term{Converted} $\mathfrak{w}$ \term{Deposit} is automatically updated to preserve the correct amount of \term{Mown Stalk} and rounded down.
 
-    \item \textbf{Mown Stalk Reward / Burn Function:} The penalty applies to the portion of \term{Converted} PDV below $P^{\mathfrak{D}}$. The protocol calculates this portion by adding the \term{Converted} \Pinto\ to the inter-block MEV manipulation resistant instantaneous reserves in the output \term{Well}'s Multi Flow \term{Pump}.
+    \item \textbf{Mown Stalk Reward / Burn Function:} The protocol first applies the \term{Mown Stalk} penalty specified for Generalized \term{Convert}, using the stored PDV of the output \term{Deposit}, and increases the remaining \term{Mown Stalk}, if necessary, to $\widehat{k}_t^{\mathfrak{w}^{\text{min}}}$. The dynamic penalty applies to the portion of \term{Converted} PDV below $P^{\mathfrak{D}}$. The protocol calculates this portion by adding the \term{Converted} \Pinto\ to the inter-block MEV manipulation resistant instantaneous reserves in the output \term{Well}'s Multi Flow \term{Pump}.
 
     The number of \Pinto\ in the output \term{Well} at $P^{\mathfrak{D}}$, keeping its inter-block MEV manipulation resistant instantaneous non-\Pinto\ reserves unchanged ($\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{\mathfrak{D}}}$), such that $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}^{\mathfrak{D}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, is calculated by the \term{Well Function} \code{calcReserveAtRatioLiquidity} function using the current USD price of the non-\Pinto\ asset.
 
@@ -430,11 +351,10 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
     
     \item \textbf{To Token Address:} $\Pinto^{@}$
     
-    \item \textbf{Conditions:} \term{Deposited} $\mathfrak{w}$ that is currently or previously \term{Whitelisted} can be \term{Converted} to \term{Deposited} \Pinto\ if (1) $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}} < 0$ and (2) the change of $\Delta b$ in $\mathfrak{w}$ does not exceed $\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}$ (\textit{i.e.}, $|\Delta b_{<\Game} - \Delta b_{\Game}| \leq \mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}$).
-    
-    For a \term{Well} no longer on the \term{Deposit Whitelist}, condition (2) instead requires the magnitude of its pre-\term{Conversion} $\Delta b$ to incur no per-\term{Well} capacity penalty.
+    \item \textbf{Conditions:} \term{Deposited} $\mathfrak{w}$ that is currently or previously \term{Whitelisted} can be \term{Converted} to \term{Deposited} \Pinto\ if $\Delta b_{<\Game}^{\mathfrak{w}}<0$, up to the number that returns the price of \Pinto1 to its value target.
 
-    \item \textbf{Convert Function:} The number of \Pinto\ received for \term{Converting} \term{Deposited} $\mathfrak{w}$ within the \term{Silo} for a given $\Pinto^{@}$, minimum number of \Pinto\ received ($\Pinto^{\text{min}}$), such that $\Pinto^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, $\PintoContract^{@}$ and \code{block.timestamp} is the result of calling the \term{Well Implementation} \code{removeLiquidityOneToken} function on $\mathfrak{w}$ as:
+    \begin{keepunit}
+    \item \textbf{Convert Function:} The number of \Pinto\ received for \term{Converting} a given number of \term{Deposited} $\mathfrak{w}$ within the \term{Silo} ($z^{\mathfrak{w}}$), for a given $\Pinto^{@}$, minimum number of \Pinto\ received ($\Pinto^{\text{min}}$), such that $\Pinto^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, $\PintoContract^{@}$ and \code{block.timestamp} is the result of calling the \term{Well Implementation} \code{removeLiquidityOneToken} function on $\mathfrak{w}$ as:
 
     $$
         f^{\mathfrak{w} \rightarrow \pinto}(z^{\mathfrak{w}}) = 
@@ -446,58 +366,57 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
                         \code{block.timestamp} 
                     \code{)}
     $$
+    \end{keepunit}
 
-    Upon each successful \term{Conversion}, the protocol updates $\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}$ as:
-
-    \begin{adjustwidth}{-2cm}{-2cm}
-    $$
-    \mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}} = 
-        \begin{cases}
-            \text{max}
-            \left(
-                0,\ 
-                \left(
-                    |\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}| - 
-                    \frac{|(\Delta b_{\Game}^{\mathfrak{w}} - \Delta b_{<\Game}^{\mathfrak{w}})| \times 
-                    \code{calcLpTokenSupply(}
-                        [\mathfrak{w}_{\pinto,\Game}^{\text{LAST}} ,\ 
-                        \mathfrak{w}_{\nonpinto,\Game}^{\text{LAST}}],\
-                        \mathfrak{w}^{*} \code{)}}
-                            {\code{calcLpTokenSupply(}
-                                [\mathfrak{w}_{\Game}^{\pinto} ,\ 
-                                \mathfrak{w}_{\Game}^{\nonpinto}],\
-                                \mathfrak{w}^{*} \code{)}}
-                \right)
-            \right)
-            & \text{if } \mathfrak{w}^{\text{LAST}^{\text{SIGN}}}_{\Xi-1} == 1 \\
-            
-            \text{min}
-                \left(
-                0,\ 
-                \left(
-                    |\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}| - 
-                    \frac{|(\Delta b_{\Game}^{\mathfrak{w}} - \Delta b_{<\Game}^{\mathfrak{w}})| \times 
-                    \code{calcLpTokenSupply(}
-                        [\mathfrak{w}_{\pinto,\Game}^{\text{LAST}} ,\ 
-                        \mathfrak{w}_{\nonpinto,\Game}^{\text{LAST}}],\
-                        \mathfrak{w}^{*} \code{)}}
-                            {\code{calcLpTokenSupply(}
-                                [\mathfrak{w}_{\Game}^{\pinto} ,\ 
-                                \mathfrak{w}_{\Game}^{\nonpinto}],\
-                                \mathfrak{w}^{*} \code{)}}
-                \right)
-                \times -1
-            \right)
-            & \text{else}
-        \end{cases}   
-    $$
-    \end{adjustwidth}
+    Upon each successful \term{Conversion}, the protocol updates the recorded \term{Convert} capacity use as specified for Generalized \term{Convert}.
 
     The stored PDV of a \term{Converted} $\Pinto$ \term{Deposit} will only update if it increases above the previously stored value.
 
     The $i$ associated with a \term{Converted} $\Pinto$ \term{Deposit} is automatically updated to preserve the correct amount of \term{Mown Stalk} and rounded down.
 
-    \item \textbf{Mown Stalk Reward / Burn Function:} N/A   
+    \begingroup\interlinepenalty=10000
+    \item \textbf{Mown Stalk Reward / Burn Function:} For a currently \term{Whitelisted} $\mathfrak{w}$, the protocol rewards a \term{Mown Stalk} bonus to the output \Pinto\ \term{Deposit} based on (1) the \term{Mown Stalk} before the bonus ($\widehat{k}_t^{\mathfrak{U}}$), such that $\widehat{k}_t^{\mathfrak{U}}\in\{j\times10^{-16}\mid j\in\mathbb{N}\}$, (2) $g_t^{\mathfrak{U}}$, (3) the stored PDV of the output \term{Deposit} ($L^{\pinto}$), such that $L^{\pinto}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^{+}\}$, (4) $L_t^{\mathfrak{U}}$, and (5) $l_t^{\mathfrak{U}}$.
+    \par\endgroup
+
+    \begin{keepunit}
+    The protocol first applies the \term{Mown Stalk} penalty specified for Generalized \term{Convert}, using $L^{\pinto}$ as the output PDV, and ensures that the output \term{Deposit} is not \term{Germinating}. We define $\widehat{k}_t^{\mathfrak{U}}$ for a given $g^{\pinto^{*}}$, the number of \term{Mown Stalk} before the \term{Conversion} ($\widehat{k}_t^{\mathfrak{U}^{\text{in}}}$), such that $\widehat{k}_t^{\mathfrak{U}^{\text{in}}}\in\{j\times10^{-16}\mid j\in\mathbb{N}\}$, and $\widehat{k}_t^{\pinto^{\text{min}}}$ as:
+
+    $$
+    \widehat{k}_t^{\mathfrak{U}}=\max\left(g^{\pinto^{*}}\widehat{k}_t^{\mathfrak{U}^{\text{in}}},\ \widehat{k}_t^{\pinto^{\text{min}}}\right)
+    $$
+    \end{keepunit}
+
+    \begin{keepunit}
+    We define the PDV eligible for the bonus before applying the \term{Mown Stalk} limit ($L^{\pinto^{\mathfrak{U}}}$), such that $L^{\pinto^{\mathfrak{U}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given $L^{\pinto}$, $L_t^{\mathfrak{U}}$ and $l_t^{\mathfrak{U}}$ as:
+
+    $$
+    L^{\pinto^{\mathfrak{U}}}=\min\left(L^{\pinto},\ \max\left(L_t^{\mathfrak{U}}-l_t^{\mathfrak{U}},\ 0\right)\right)
+    $$
+    \end{keepunit}
+
+    \begin{keepunit}
+    We define the capacity used by the bonus ($\Delta l_t^{\mathfrak{U}}$), such that $\Delta l_t^{\mathfrak{U}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given $L^{\pinto^{\mathfrak{U}}}$, $\widehat{k}_t^{\mathfrak{U}}$ and $g_t^{\mathfrak{U}}$ as:
+
+    $$
+    \Delta l_t^{\mathfrak{U}}=\begin{cases}
+    \displaystyle\min\left(L^{\pinto^{\mathfrak{U}}},\ 10^{-6}\left\lfloor\frac{10^6\widehat{k}_t^{\mathfrak{U}}}{g_t^{\mathfrak{U}}}\right\rfloor\right)&\text{if }\mathfrak{w}\in\Lambda\ \text{\&\&}\ 0<g_t^{\mathfrak{U}}\\
+    0&\text{else}
+    \end{cases}
+    $$
+    \end{keepunit}
+
+    \begin{keepunit}
+    Therefore, we define the \term{Mown Stalk} rewarded by the bonus ($\Delta\widehat{k}_t^{\mathfrak{U}}$), such that $\Delta\widehat{k}_t^{\mathfrak{U}}\in\{j\times10^{-16}\mid j\in\mathbb{N}\}$, for a given $\widehat{k}_t^{\mathfrak{U}}$, $g_t^{\mathfrak{U}}$, $L^{\pinto^{\mathfrak{U}}}$ and $\Delta l_t^{\mathfrak{U}}$ as:
+
+    $$
+    \Delta\widehat{k}_t^{\mathfrak{U}}=\begin{cases}
+    \min\left(\widehat{k}_t^{\mathfrak{U}},\ g_t^{\mathfrak{U}}L^{\pinto^{\mathfrak{U}}}\right)&\text{if }0<\Delta l_t^{\mathfrak{U}}\\
+    0&\text{else}
+    \end{cases}
+    $$
+    \end{keepunit}
+
+    The output \Pinto\ \term{Deposit} receives $\widehat{k}_t^{\mathfrak{U}}+\Delta\widehat{k}_t^{\mathfrak{U}}$ \term{Mown Stalk}, and the protocol increases $l_t^{\mathfrak{U}}$ by $\Delta l_t^{\mathfrak{U}}$.
     
 \end{enumerate}
 

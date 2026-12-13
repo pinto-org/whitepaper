@@ -247,16 +247,16 @@
 
         \normalsize{\href{https://pinto.money/}{pinto.money}}
 
-        \footnotesize{Whitepaper Version:} {\normalsize{1.2.4}}
+        \footnotesize{Whitepaper Version:} {\normalsize{1.2.5}}
 
         \vspace{-0.25cm}
-        \footnotesize{Published:} {\normalsize{November 17, 2026}}
+        \footnotesize{Published:} {\normalsize{December 12, 2026}}
 
         \vspace{-0.25cm}
-        \footnotesize{Code Version:} \href{https://github.com/pinto-org/protocol/releases/tag/v1.2.5}{\normalsize{1.2.5}}\footnote{\href{https://github.com/pinto-org/protocol/releases/tag/v1.2.5}{github.com/pinto-org/protocol/releases/tag/v1.2.5}}
+        \footnotesize{Code Version:} \href{https://github.com/pinto-org/protocol/releases/tag/v1.2.6}{\normalsize{1.2.6}}\footnote{\href{https://github.com/pinto-org/protocol/releases/tag/v1.2.6}{github.com/pinto-org/protocol/releases/tag/v1.2.6}}
 
         \vspace{-0.25cm}
-        \footnotesize{Deployed:} {\normalsize{September 8, 2025}}
+        \footnotesize{Deployed:} {\normalsize{October 23, 2025}}
         
         \vspace{0.1cm}
 
@@ -370,7 +370,7 @@ We define a \term{Season} ($t$), such that $t \in \mathbb{Z}^{+}$, as an approxi
 
 Pinto only accepts one \code{gm} function call per \term{Season}. Pinto accepts the first \code{gm} function call provided that the timestamp in the Base block containing it is sufficiently distant from the timestamp in the Base block containing the Pinto deployment ($E_{1}$).
 
-The minimum timestamp Pinto accepts a \code{gm} function call for a given $t$ ($E_{t}^{\text{min}}$), $\forall\ E_{t}^{\text{min}}$ such that $1 < t$, and $E_{1}$ is:
+We define the minimum timestamp at which Pinto accepts a \code{gm} function call for $t$ ($E_{t}^{\text{min}}$), such that $E_{t}^{\text{min}} \in \mathbb{Z}^{+}$, for a given $E_{1}$ and $t$ such that $1 < t$ as:
 
     $$
         E_{t}^{\text{min}} = 
@@ -382,7 +382,7 @@ The cost to execute the \code{gm} function changes depending on the traffic on t
 
 To encourage regular \code{gm} function calls even during periods of congestion on the Base network while minimizing cost, the Pinto reward for successfully calling the \code{gm} function for $t$ ($a_{t}$), starts at $\sun$, such that $a_{t},\ \sun \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, and compounds 2.01\% every additional 2 seconds that elapse past $E_{t}^{\text{min}}$ for 300 seconds.
 
-Therefore, we define $a_{t}$ for a given timestamp of the current block ($E_{\Xi}$) and $E_{t}^{\text{min}}$ as:
+Therefore, we define $a_{t}$ for a given $\sun$, the timestamp of the current block ($E_{\Xi}$) and $E_{t}^{\text{min}}$ as:
 
     $$ 
         a_{t} = \sun \times 1.0201^{\text{min}(
@@ -436,14 +436,14 @@ Removing an asset from $\Lambda$ prevents new \term{Deposits} and \term{Conversi
 
 In order for a given $\lambda$ to be added to $\Lambda$, the protocol requires 
 (1) its token address, 
-(2) a function to calculate the flash-loan-resistant Pinto-Denominated-Value (PDV) of a given number of \term{Deposited} $\lambda$, ($f^{L^{\lambda}}(z^{\lambda})$), such that $f^{L^{\lambda}}\colon \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \} \rightarrow \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, where $z^{\lambda}$ is the number of $\lambda$ \term{Deposited}, 
+(2) a function to calculate the flash-loan-resistant Pinto-Denominated-Value (PDV) of a given number of \term{Deposited} $\lambda$ ($f^{L^{\lambda}}(z^{\lambda})$), such that $f^{L^{\lambda}}\colon \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \} \rightarrow \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, where $z^{\lambda}$ is the number of $\lambda$ \term{Deposited}, such that $z^{\lambda} \in \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \}$, 
 (3) the number of \term{Stalk} per PDV of $\lambda$ \term{Deposited} ($k^{\lambda}$), such that $k^{\lambda} \in \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$, 
-(4) the initial number of \term{Seeds} per PDV of $\lambda$ \term{Deposited} ($c_{\circ}^{\lambda}$),
+(4) the initial number of \term{Seeds} per PDV of $\lambda$ \term{Deposited} ($c_{\circ}^{\lambda}$), such that $c_{\circ}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$,
 (5) the initial \term{LP Seed Gauge Points} of $\lambda$ ($\mathscr{L}_{\circ}^{\lambda}$), such that $\mathscr{L}_{\circ}^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$,
-(6) a function to calculate the \term{LP Seed Gauge Points} of $\lambda$ ($f^{\mathscr{L}^{\lambda}}$), 
+(6) a function to calculate the \term{LP Seed Gauge Points} of $\lambda$ ($f^{\mathscr{L}^{\lambda}}$), such that $f^{\mathscr{L}^{\lambda}} \colon \mathbb{U} \rightarrow \{j \times 10^{-18} \mid j \in \mathbb{N} \}$,
 (7) a function to calculate the USD price of the non-Pinto asset in $\lambda$ ($f^{\$^{\lambda}}$), such that $f^{\$^{\lambda}} \colon \mathbb{U} \rightarrow \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$,
-(8) a function to calculate the \term{Liquidity Weight} of $\lambda$ ($f^{\mathscr{W}^{\lambda}}$), such that $f^{\mathscr{L}^{\lambda}},\ f^{\mathscr{W}^{\lambda}} \colon \mathbb{U} \rightarrow \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, and
-(9) the optimal percent of \term{Deposited} LP PDV of $\lambda$ ($\mathscr{B}^{\lambda^{*}}$), such that $z^{\lambda},\ c_{\circ}^{\lambda},\ \mathscr{B}^{\lambda^{*}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
+(8) a function to calculate the \term{Liquidity Weight} of $\lambda$ ($f^{\mathscr{W}^{\lambda}}$), such that $f^{\mathscr{W}^{\lambda}} \colon \mathbb{U} \rightarrow \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, and
+(9) the optimal percent of \term{Deposited} LP PDV of $\lambda$ ($\mathscr{B}^{\lambda^{*}}$), such that $\mathscr{B}^{\lambda^{*}} \in \{j \times 10^{-8} \mid j \in \mathbb{Z}^{+} \}$.
 
 %%%%%%%%%%%%%%%%%%%%%%% Earned Pinto %%%%%%%%%%%%%%%%%%%%%%%
 
@@ -492,7 +492,7 @@ In order for a given \term{Conversion} to be added to the \term{Conversion White
 (2) the to token address, 
 (3) a list of conditions under which the \term{Conversion} is permitted and 
 (4) a function to determine the number of $\lambda'$ received for \term{Converting} a given number of $\lambda$ ($f^{\lambda \rightarrow \lambda'}(z^{\lambda})$), such that $f^{\lambda \rightarrow \lambda'}\colon \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \} \rightarrow \{j \times 10^{-\lambda'} \mid j \in \mathbb{Z}^{+} \}$, where $z^{\lambda}$ is the number of $\lambda$ \term{Converted} and/or 
-(5) a function to determine the number of \term{Mown Stalk} rewarded or burned for \term{Converting} a given number of $\lambda$ to $\lambda'$ ($f^{\lambda \rightarrow \lambda'}(z^{\lambda} \rightarrow z^{\lambda'})$), such that $f^{\lambda \rightarrow \lambda'}\colon \{j \times 10^{-\lambda} \rightarrow j' \times 10^{-\lambda'} \mid j,\ j' \in \mathbb{Z}^{+} \} \rightarrow \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$, where $z^{\lambda}$ is the number of $\lambda$ \term{Converted} and where $z^{\lambda'}$ is the number of $\lambda$ output by the \term{Conversion}. 
+(5) a function to determine the number of \term{Mown Stalk} rewarded or burned for \term{Converting} a given number of $\lambda$ to $\lambda'$ ($f^{\lambda \rightarrow \lambda'}(z^{\lambda} \rightarrow z^{\lambda'})$), such that $f^{\lambda \rightarrow \lambda'}\colon \{j \times 10^{-\lambda} \rightarrow j' \times 10^{-\lambda'} \mid j,\ j' \in \mathbb{Z}^{+} \} \rightarrow \{j \times 10^{-16} \mid j \in \mathbb{N} \}$, where $z^{\lambda'}$ is the number of $\lambda'$ received, such that $z^{\lambda'} \in \{j \times 10^{-\lambda'} \mid j \in \mathbb{Z}^{+} \}$. 
 
 %%%%%%%%%%%%%%%%%%%%%%% Stalk System %%%%%%%%%%%%%%%%%%%%%%%
 
@@ -530,9 +530,9 @@ The distribution of \term{Seeds} across $\lambda$ during $t$ is a function of (1
 
 A \term{Stalkholder's} total \term{Stalk} is the sum of the \term{Stalk} for each of their \term{Deposits} that are not \term{Germinating}.
 
-When a \term{Stalkholder} \term{Deposits} $\lambda$ during $i$, they update their total number of $\lambda$ \term{Deposited} during \term{Season} $i$ ($Z_{i}^{\lambda}$), such that $Z_{i}^{\lambda} \in \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \}$,  and its total PDV ($L_{i}^{\lambda}$), such that $L_{i}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, as $Z_{i}^{\lambda} \mathrel{+}= z^{\lambda}$ and $L_{i}^{\lambda} \mathrel= f^{L^{\lambda}}(Z_{i}^{\lambda})$, where $z^{\lambda}$ is the number of $\lambda$ \term{Deposited}. 
+When a \term{Stalkholder} \term{Deposits} $\lambda$ during \term{Season} $i$, they update their total number of $\lambda$ \term{Deposited} during \term{Season} $i$ ($Z_{i}^{\lambda}$), such that $Z_{i}^{\lambda} \in \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \}$, and its total PDV ($L_{i}^{\lambda}$), such that $L_{i}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, as $Z_{i}^{\lambda} \mathrel{+}= z^{\lambda}$ and $L_{i}^{\lambda} \mathrel= f^{L^{\lambda}}(Z_{i}^{\lambda})$, where $z^{\lambda}$ is the number of $\lambda$ \term{Deposited}. 
 
-The number of \term{Stalk} for a given $\lambda$ \term{Deposit} are determined by its PDV, $k^{\lambda}$,  \term{Season} of \term{Deposit}, the last \term{Season} the \term{Stalkholder} \term{Mowed} $\lambda$ \term{Deposits} ($\varkappa^{\lambda}$), such that $\varkappa^{\lambda} \in \mathbb{Z}^{+}$,  and the number of \term{Seeds} per PDV of $\lambda$ \term{Deposited} during $t$ ($c_{t}^{\lambda}$), such that $c_{t}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$,  in every \term{Season} from when it was \term{Deposited} until $\varkappa^{\lambda}$.
+The number of \term{Stalk} for a given $\lambda$ \term{Deposit} are determined by its PDV, $k^{\lambda}$, the \term{Season} of \term{Deposit}, the last \term{Season} the \term{Stalkholder} \term{Mowed} $\lambda$ \term{Deposits} ($\varkappa^{\lambda}$), and the number of \term{Seeds} per PDV of $\lambda$ \term{Deposited} during $t$ ($c_{t}^{\lambda}$), such that $c_{t}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$,  in every \term{Season} from when it was \term{Deposited} until $\varkappa^{\lambda}$.
 
 \begin{keepunit}
 The number of \term{Stalk} during $t$ for a given $\lambda$ \term{Deposit} \term{Deposited} during $i$ and last \term{Mowed} during $\varkappa^{\lambda}$ ({$k_{t,i,\varkappa^{\lambda}}^{\lambda}$}), such that $k_{t,i,\varkappa^{\lambda}}^{\lambda} \in \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$, is:
@@ -623,10 +623,10 @@ When a \term{Stalkholder} \term{Converts} multiple $\lambda$ \term{Deposits}, th
 
 A \term{Stalkholder's} total \term{Seeds} is the sum of the \term{Seeds} for each of their \term{Deposits}.
 
-For $\lambda \in \Lambda^{\text{all}}$ and $\lambda \notin \Lambda$, $c_{t}^{\lambda}=10^{-6}$. For $\lambda \in \Lambda$, the number of \term{Seeds} per PDV during $t$ are determined by (1) the total \term{Seeds} that \term{Season} ($\mathbf{C}_{t}$), (2) the \term{Seed Gauge Points} of $\lambda$ ($\mathscr{S}_{t}^{\lambda}$), (3) $\mathbf{L}_{t}^{\lambda}$, and (4) the total \term{Seed Gauge Points} ($\mathscr{S}_{t}$), such that $\mathbf{C}_{t}, \mathscr{S}_{t}^{\lambda},\ \mathscr{S}_{t} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
+For $\lambda \in \Lambda^{\text{all}}$ and $\lambda \notin \Lambda$, $c_{t}^{\lambda}=10^{-6}$. For $\lambda \in \Lambda$, the number of \term{Seeds} per PDV during $t$ are determined by (1) the total \term{Seeds} that \term{Season} ($\mathbf{C}_{t}$), such that $\mathbf{C}_{t} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, (2) the \term{Seed Gauge Points} of $\lambda$ ($\mathscr{S}_{t}^{\lambda}$), such that $\mathscr{S}_{t}^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, (3) $\mathbf{L}_{t}^{\lambda}$, and (4) the total \term{Seed Gauge Points} ($\mathscr{S}_{t}$), such that $\mathscr{S}_{t} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$.
 
 \begin{keepunit}
-We define $\mathbf{C}_{t}$ for a given initial ($\overline{\mathbf{C}}^{\circ}$) and minimum average \term{Seeds} per PDV ($\overline{\mathbf{C}}^{\text{min}}$), such that $\overline{\mathbf{C}}^{\circ},\ \overline{\mathbf{C}}^{\text{min}} \in \{j \times 10^{-12} \mid j \in \mathbb{Z}^{+} \}$, total PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$ ($\mathbf{L}_{t}^{\lambda}$), such that $\mathbf{L}_{t}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, $\forall\ \lambda \in \Lambda^{\text{all}}$, $\widehat{\mathbf{K}_{t}}$ and $\mathscr{T}$ as: 
+We define $\mathbf{C}_{t}$ for a given initial average \term{Seeds} per PDV ($\overline{\mathbf{C}}^{\circ}$), total PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $i$ ($\mathbf{L}_{i}^{\lambda}$), $\mathscr{T}$, $\widehat{\mathbf{K}_{t}}$, the corresponding PDV at the beginning of $t$ ($\mathbf{L}_{t}^{\lambda}$), such that $\mathbf{L}_{i}^{\lambda},\ \mathbf{L}_{t}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}\ \forall\ \lambda \in \Lambda^{\text{all}}$, and minimum average \term{Seeds} per PDV ($\overline{\mathbf{C}}^{\text{min}}$), such that $\overline{\mathbf{C}}^{\circ},\ \overline{\mathbf{C}}^{\text{min}} \in \{j \times 10^{-12} \mid j \in \mathbb{Z}^{+} \}$, as: 
 
     $$ 
         \mathbf{C}_{t} = 
@@ -655,20 +655,21 @@ We define $\mathbf{C}_{t}$ for a given initial ($\overline{\mathbf{C}}^{\circ}$)
     $$
 \end{keepunit}
 
-The \term{Seed Gauge Points} of $\lambda$ during $t$ are a function of $\mathscr{C}_{t}$, the \term{LP Seed Gauge Points} per PDV of $\lambda$ during $t$ ($\mathscr{V}_{t}^{\lambda}$), such that $\mathscr{V}_{t}^{\lambda} \in \{j \times 10^{-12} \mid j \in \mathbb{Z}^{+} \}\ \forall\ \lambda$, and $\mathbf{L}_{t}^{\lambda}$.
+The \term{Seed Gauge Points} of $\lambda$ during $t$ are a function of $\mathscr{C}_{t}$, the \term{LP Seed Gauge Points} per PDV of $\lambda$ during $t$ ($\mathscr{V}_{t}^{\lambda}$), such that $\mathscr{V}_{t}^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}\ \forall\ \lambda$, and $\mathbf{L}_{t}^{\lambda}$.
 
 
 
-The \term{Crop Ratio} is a function of the \term{Crop Scalar} ($\mathscr{X}_{t}$), such that $\mathscr{X}_{t} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, the minimum \term{Crop Ratio} ($\mathscr{C}^{\text{min}}$), the maximum \term{Crop Ratio} ($\mathscr{C}^{\text{max}}$), the \term{Rain} \term{Crop Ratio} ($\mathscr{C}^{\text{rain}}$), such that $\mathscr{C}^{\text{min}},\ \mathscr{C}^{\text{max}},\ \mathscr{C}^{\text{rain}} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, the liquidity and time weighted average price of \Pinto1 over the previous \term{Season} ($P_{\overline{t-1}}$) compared to the protocol value target ($V$), such that $P_{\overline{t-1}},\ V \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, the \term{Pod Rate} at the end of the previous \term{Season} ($R_{t-1}^{D}$), and the level below which debt is considered excessively low ($R^{D^{\text{lower}}}$), such that $R_{t-1}^{D},\ R^{D^{\text{lower}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
+The \term{Crop Ratio} is a function of the minimum \term{Rain} \term{Crop Ratio} ($\mathscr{C}^{\text{rain}}$), the \term{Crop Scalar} ($\mathscr{X}_{t}$), such that $\mathscr{X}_{t} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, the maximum \term{Crop Ratio} ($\mathscr{C}^{\text{max}}$), the protocol value target ($V$) compared to the liquidity and time weighted average price of \Pinto1 over the previous \term{Season} ($P_{\overline{t-1}}$), the \term{Pod Rate} at the end of the previous \term{Season} ($R_{t-1}^{D}$), the level below which debt is considered excessively low ($R^{D^{\text{lower}}}$), the optimal \term{Liquidity to Supply Ratio} ($R^{W^{*}}$), such that $V,\ P_{\overline{t-1}},\ R^{W^{*}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, the \term{Liquidity to Supply Ratio} at the end of the previous \term{Season} ($R_{t-1}^{W}$), such that $R_{t-1}^{D},\ R^{D^{\text{lower}}},\ R_{t-1}^{W} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, and the minimum \term{Crop Ratio} ($\mathscr{C}^{\text{min}}$), such that $\mathscr{C}^{\text{rain}},\ \mathscr{C}^{\text{max}},\ \mathscr{C}^{\text{min}} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$.
 
 \begin{keepunit}
-We define $\mathscr{C}_{t}$ for a given $\mathscr{C}^{\text{rain}}$, $V$, $P_{\overline{t-1}}$, $R_{t-1}^{D}$, $R^{D^{\text{lower}}}$, $\mathscr{C}^{\text{min}}$, $\mathscr{X}_{t}$ and $\mathscr{C}^{\text{max}}$ as:
+We define $\mathscr{C}_{t}$ for a given $\mathscr{C}^{\text{rain}}$, $\mathscr{X}_{t}$, $\mathscr{C}^{\text{max}}$, $V$, $P_{\overline{t-1}}$, $R_{t-1}^{D}$, $R^{D^{\text{lower}}}$, $R^{W^{*}}$, $R_{t-1}^{W}$ and $\mathscr{C}^{\text{min}}$ as:
 
     $$ 
         \mathscr{C}_{t} = 
         \begin{cases}
-            {\mathscr{C}^{\text{rain}}} 
-                & \text{if} \; V < P_{\overline{t-1}} \mkern6mu \&\& \mkern6mu R_{t-1}^{D} < R^{D^{\text{lower}}} \\
+            {\mathscr{C}^{\text{rain}} + \mathscr{X}_{t}\ * \ (\mathscr{C}^{\text{max}} - \mathscr{C}^{\text{rain}})}
+                & \text{if} \; V < P_{\overline{t-1}} \mkern6mu \&\& \mkern6mu R_{t-1}^{D} < R^{D^{\text{lower}}}
+                  \mkern6mu \&\& \mkern6mu R^{W^{*}} \leq R_{t-1}^{W} \\
             
             {\mathscr{C}^{\text{min}} + \mathscr{X}_{t}\ * \ (\mathscr{C}^{\text{max}} - \mathscr{C}^{\text{min}})} 
                 & \text{else}
@@ -676,8 +677,45 @@ We define $\mathscr{C}_{t}$ for a given $\mathscr{C}^{\text{rain}}$, $V$, $P_{\o
     $$
 \end{keepunit}
 
+The \term{LP Seed Gauge Points} of $\lambda$ during $t$ ($\mathscr{L}_t^{\lambda}$), such that $\mathscr{L}_t^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, are normalized using a maximum total \term{LP Seed Gauge Points} ($\mathscr{L}^{\text{max}}$), such that $\mathscr{L}^{\text{max}} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$. When there is only one LP token on the \term{Deposit Whitelist}, its \term{LP Seed Gauge Points} are $\mathscr{L}^{\text{max}}$.
+
+When there are multiple LP tokens on the \term{Deposit Whitelist}, $\mathscr{L}_t^{\lambda}$ is based on (1) $f^{\mathscr{L}^{\lambda}}$, (2) $\mathscr{L}^{\text{max}}$, and (3) the optimal percent of \term{Deposited} LP PDV of $\lambda$ relative to the LP tokens with nonzero \term{Deposited} PDV at the beginning of $t$ ($\mathscr{B}_t^{\lambda^{*}}$), such that $\mathscr{B}_t^{\lambda^{*}} \in \{j \times 10^{-8} \mid j \in \mathbb{N} \}$.
+
 \begin{keepunit}
-We define $\mathscr{V}_{t}^{\lambda}$ for a given \term{LP Seed Gauge Points} of $\lambda$ during $t$ ($\mathscr{L}_{t}^{\lambda}$), such that $\mathscr{L}_{t}^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, and $\mathbf{L}_{t}^{\lambda}$ as:
+We define $\mathscr{B}_t^{\lambda^{*}}$ for a given $\mathscr{B}^{\lambda^{*}}$ and $\mathbf{L}_t^{\lambda}$ as:
+
+    $$
+        \mathscr{B}_t^{\lambda^{*}} =
+        \frac{\mathscr{B}^{\lambda^{*}}}
+        {\displaystyle\sum_{\lambda'\in\Lambda,\ \lambda'\neq\pinto,\ 0<\mathbf{L}_t^{\lambda'}}\mathscr{B}^{\lambda'^{*}}}
+    $$
+\end{keepunit}
+
+\begin{keepunit}
+We define the \term{LP Seed Gauge Points} of $\lambda$ before normalization during $t$ ($\widehat{\mathscr{L}}_t^{\lambda}$), such that $\widehat{\mathscr{L}}_t^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, for a given $f^{\mathscr{L}^{\lambda}}$, $\mathscr{L}^{\text{max}}$, $\mathscr{B}^{\lambda^{*}}$, $\mathbf{L}_t^{\lambda}$ and the percent of \term{Deposited} LP PDV of $\lambda$ during $t$ ($\mathscr{B}^{\lambda}$), such that $\mathscr{B}^{\lambda} \in \{j \times 10^{-8} \mid j \in \mathbb{N} \}$, as:
+
+    $$
+        \widehat{\mathscr{L}}_t^{\lambda} =
+        \begin{cases}
+            \min\left(f^{\mathscr{L}^{\lambda}},\ \frac{2\times\mathscr{L}^{\text{max}}\times\mathscr{B}^{\lambda^{*}}}{\displaystyle\sum_{\lambda'\in\Lambda,\ \lambda'\neq\pinto,\ 0<\mathbf{L}_t^{\lambda'}}\mathscr{B}^{\lambda'^{*}}}\right)
+                & \text{if}\;0<\mathscr{B}^{\lambda}\\
+            0 & \text{else}
+        \end{cases}
+    $$
+\end{keepunit}
+
+\begin{keepunit}
+Therefore, we define $\mathscr{L}_t^{\lambda}$ for a given $\widehat{\mathscr{L}}_t^{\lambda}$ and $\mathscr{L}^{\text{max}}$ as:
+
+    $$
+        \mathscr{L}_t^{\lambda}=
+        \frac{\widehat{\mathscr{L}}_t^{\lambda}\times\mathscr{L}^{\text{max}}}
+             {\displaystyle\sum_{\lambda'\in\Lambda,\ \lambda'\neq\pinto}\widehat{\mathscr{L}}_t^{\lambda'}}
+    $$
+\end{keepunit}
+
+\begin{keepunit}
+We define $\mathscr{V}_{t}^{\lambda}$ for a given $\mathscr{L}_{t}^{\lambda}$ and $\mathbf{L}_{t}^{\lambda}$ as:
 
     $$
         \mathscr{V}_{t}^{\lambda} = 
@@ -707,6 +745,14 @@ We define the \term{Seed Gauge Points} of $\lambda$ during $t$ as:
 \end{keepunit}
 
 \begin{keepunit}
+We define $\mathscr{S}_t$ for a given $\mathscr{L}^{\text{max}}$ and $\mathscr{S}_t^{\pinto}$ as:
+
+    $$
+        \mathscr{S}_t=\mathscr{L}^{\text{max}}+\mathscr{S}_t^{\pinto}
+    $$
+\end{keepunit}
+
+\begin{keepunit}
 Therefore, for $\lambda \in \Lambda$, we define $c_{t}^{\lambda}$ given $\mathbf{C}_{t}$, $\mathscr{S}_{t}^{\lambda}$, $\mathbf{L}_{t}^{\lambda}$ and $\mathscr{S}_{t}$ as: 
 
     $$
@@ -717,7 +763,7 @@ Therefore, for $\lambda \in \Lambda$, we define $c_{t}^{\lambda}$ given $\mathbf
 
 \end{keepunit}
 
-The number of \term{Seeds} for a given $\lambda$ \term{Deposit} are determined by its PDV when \term{Deposited} and $c_{t}^{\lambda}$.
+The number of \term{Seeds} for a given $\lambda$ \term{Deposit} are determined by $c_{t}^{\lambda}$ and its PDV when \term{Deposited}.
 
 \begin{keepunit}
 Therefore, the number of \term{Seeds} during $t$ for a given $\lambda$ \term{Deposit} \term{Deposited} during $i$ ($C_{t,i}^{\lambda}$), such that $C_{t,i}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, is:
@@ -770,7 +816,7 @@ We define \term{Soil} ($S$), such that $S \in \{j \times 10^{-6} \mid j \in \mat
 
 \vspace{-0.2cm}
 
-When the protocol is willing to borrow more Pinto to remove them from the Pinto supply, it creates more \term{Soil}. The protocol changes the \term{Minimum Soil} ($S_{t_{q}}^{\text{min}}$), such that $S_{t_{q}}^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, in each interval $q$, such that $q \in \mathbb{Z}^{+}$, of the \term{Morning} of $t$ according to the target maintenance mechanism. During the \term{Morning} of each \term{Season}, a Dutch auction determines the \term{Minimum Soil}.\fref{en.wikipedia.org/wiki/Dutch\_auction} 
+When the protocol is willing to borrow more Pinto to remove them from the Pinto supply, it creates more \term{Soil}. The protocol changes the \term{Minimum Soil} ($S_{t_{q}}^{\text{min}}$), such that $S_{t_{q}}^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, in each interval $q$, such that $q \in \mathbb{N}$, of the \term{Morning} of $t$ according to the target maintenance mechanism. During the \term{Morning} of each \term{Season}, a Dutch auction determines the \term{Minimum Soil}.\fref{en.wikipedia.org/wiki/Dutch\_auction} 
 
 %%%%%%%%%%%%%%%%%%%%%%% Pods %%%%%%%%%%%%%%%%%%%%%%%
 
@@ -809,7 +855,7 @@ In the future, when the liquidity and time weighted average price of \Pinto1 is 
 \subsection{Temperature}
 \vspace*{-1mm}
 
-We define the \term{Temperature} ($h$), such that $h \in \mathbb{Z}^{+}$, as the percentage of additional Pinto ultimately \term{Harvested} from 1 \term{Sown} \Pinto.
+We define the \term{Temperature} ($h$), such that $h \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, as the percentage of additional Pinto ultimately \term{Harvested} from 1 \term{Sown} \Pinto.
 
 \begin{keepunit}
 The number of \term{Pods} ($d$) that \term{Yield} from a given number of \term{Sown} \Pinto\ ($u$), such that $d,\ u \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, \term{Sown} with a given $h$ is:
@@ -829,7 +875,7 @@ The protocol changes the \term{Maximum Temperature} it is willing to offer each 
 
 Pinto faces the fundamental limitation that it cannot fix the price of \Pinto1 at its value target, but instead must encourage widespread participation in target maintenance through protocol-native financial incentives. Stability is a function of how frequently and regularly the price of \Pinto1 crosses, and the magnitudes of price deviations from, its value target. The protocol attempts to regularly cross the price of \Pinto1 over its value target during both long run decreases and increases in demand for Pinto.
 
-The protocol has six primary target maintenance tools available: (1) increase the Pinto supply, (2) change the \term{Soil} supply, (3) change the \term{Maximum Temperature}, (4) change the \term{Crop Ratio}, (5) change the \term{Mown Stalk} penalty, and (6) \term{Flood} (defined below). At the beginning of every \term{Season}, the protocol evaluates its position (\textit{i.e.}, price, debt level and liquidity level) and current state (\textit{i.e.}, direction and acceleration) with respect to ideal equilibrium, and dynamically adjusts the Pinto supply, \term{Soil} supply, \term{Maximum Temperature}, \term{Crop Ratio} and \term{Mown Stalk} penalty to move closer to ideal equilibrium.
+The protocol has seven primary target maintenance tools available: (1) increase the Pinto supply, (2) change the \term{Soil} supply, (3) change the \term{Maximum Temperature}, (4) change the \term{Crop Ratio}, (5) change the \term{Mown Stalk} penalty, (6) change the \term{Mown Stalk} bonus, and (7) \term{Flood} (defined below). At the beginning of every \term{Season}, the protocol evaluates its position (\textit{i.e.}, price, debt level and liquidity level) and current state (\textit{i.e.}, direction and acceleration) with respect to ideal equilibrium, and dynamically adjusts the Pinto supply, \term{Soil} supply, \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus to move closer to ideal equilibrium.
 
 %%%%%%%%%%%%%%%%%%%%%%% Ideal Equilibrium %%%%%%%%%%%%%%%%%%%%%%%
 
@@ -837,9 +883,9 @@ The protocol has six primary target maintenance tools available: (1) increase th
 
 Pinto derive their value from the credit of the protocol and liquidity they trade against. The protocol only fails if it can no longer attract creditors and there is no liquidity trading against Pinto. A healthy level of debt and liquidity attracts creditors and liquidity. Therefore, in addition to the Pinto price, the target maintenance mechanism considers the protocol debt and liquidity levels (defined below). 
 
-The protocol is in ideal equilibrium when the Pinto price and protocol debt and liquidity levels are at their optimal levels, and the demand for \term{Soil} is steady (defined below). The protocol affects the supply of and demand for Pinto to return to ideal equilibrium in response to the Pinto price, the protocol debt and liquidity levels, and changing demand for \term{Soil}, by adjusting the Pinto supply, \term{Soil} supply, \term{Maximum Temperature}, \term{Crop Ratio} and \term{Mown Stalk} penalty. 
+The protocol is in ideal equilibrium when the Pinto price and protocol debt and liquidity levels are at their optimal levels, and the demand for \term{Soil} is steady (defined below). The protocol affects the supply of and demand for Pinto to return to ideal equilibrium in response to the Pinto price, the protocol debt and liquidity levels, and changing demand for \term{Soil}, by adjusting the Pinto supply, \term{Soil} supply, \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus. 
 
-Pinto supply increases and \term{Soil} supply changes primarily affect the Pinto supply. \term{Maximum Temperature}, \term{Crop Ratio} and \term{Mown Stalk} penalty changes primarily affect demand for Pinto. In order to make the proper adjustments, the protocol closely monitors the states of both the Pinto and \term{Soil} markets.
+Pinto supply increases and \term{Soil} supply changes primarily affect the Pinto supply. \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus changes primarily affect demand for Pinto. In order to make the proper adjustments, the protocol closely monitors the states of both the Pinto and \term{Soil} markets.
 
 In practice, maintaining ideal equilibrium is impossible. Deviations from ideal equilibrium along each axis are normal and expected. As the protocol grows, the durations and magnitudes of deviations should decrease. 
 
@@ -879,7 +925,7 @@ The protocol requires two $P$ levels to be set: (1) $P^{*}$, the optimal price (
 
 \subsection{Debt Level}\label{sec:debt-level}
 
-The \term{Pod Rate} ($R^{D}$), such that $R^{D} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, represents the protocol debt level relative to the Pinto supply.
+The \term{Pod Rate} ($R^{D}$) represents the protocol debt level relative to the Pinto supply.
 
 The protocol does not consider \term{Burnt} \Pinto, \term{Sown} \Pinto\  nor \term{Unharvestable Pods}, but does consider \term{Harvestable Pods}, as part of the total Pinto supply.
 
@@ -920,9 +966,9 @@ The protocol requires four $R^{D}$ levels to be set: (1) $R^{D^{\text{lower}}}$,
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Liquidity Level %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\subsection{Liquidity Level}
+\newpage\subsection{Liquidity Level}
 
-The \term{Liquidity Rate} ($R^{W}$), such that $R^{W} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, represents the protocol liquidity level relative to the Pinto supply.
+The \term{Liquidity Rate} ($R^{W}$) represents the protocol liquidity level relative to the Pinto supply.
 
 The total non-Pinto USD-denominated value of liquidity in the \term{Silo} ($W$), such that $W \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, is a function of $f^{\mathscr{W}^{\lambda}}$, the function to calculate the time weighted average non-Pinto USD-denominated value in a given number of \term{Deposited} $\lambda$ ($f^{\$}(z^{\lambda})$), such that $f^{\$}\colon \{j \times 10^{-\lambda} \mid j \in \mathbb{Z}^{+} \} \rightarrow \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, and $\mathbf{L}_{t}^{\lambda}$.
 
@@ -959,7 +1005,7 @@ Therefore, we define $R^{W}$ for a given $W$ and $B$ as:
  
 
 \begin{keepunit}
-The protocol requires three $R^{W}$ levels to be set: (1) $R^{W^{\text{lower}}}$, below which liquidity is considered excessively low, (2) $R^{W^{*}}$, an optimal level of liquidity, and (3) $R^{W^{\text{upper}}}$, above or equal to which liquidity is considered excessively high, such that $R^{W^{\text{lower}}},\ R^{W^{*}},\ R^{W^{\text{upper}}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$. When $R^{W^{\text{lower}}} \leq R^{W} < R^{W^{\text{upper}}}$ and $R^{W} \neq R^{W^{*}}$ (\textit{i.e.}, not optimal), $R^{W}$ is considered reasonable.
+The protocol requires three $R^{W}$ levels to be set: (1) $R^{W^{\text{lower}}}$, below which liquidity is considered excessively low, (2) $R^{W^{*}}$, an optimal level of liquidity, and (3) $R^{W^{\text{upper}}}$, above or equal to which liquidity is considered excessively high, such that $R^{W^{\text{lower}}},\ R^{W^{\text{upper}}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$. When $R^{W^{\text{lower}}} \leq R^{W} < R^{W^{\text{upper}}}$ and $R^{W} \neq R^{W^{*}}$ (\textit{i.e.}, not optimal), $R^{W}$ is considered reasonable.
 
 \begin{figure}[H]
     \centering
@@ -1096,9 +1142,21 @@ In order to properly classify its acceleration, the protocol must accurately mea
 
 The number of \term{Sown} \Pinto\ each \term{Season} ($u_{t}$), such that $u_{t} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, indicates demand for \term{Soil} over the course of that \term{Season}. The rate of change of $u_{t}$ from \term{Season} to \term{Season} ($\frac{\partial u_{t}}{\partial t}$), such that $\frac{\partial u_{t}}{\partial t} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, indicates changing demand for \term{Soil}.
 
-The protocol requires a minimum number of \term{Sown} \Pinto\ ($u^{\text{min}}$), such that $u^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, below which demand for \term{Soil} is considered decreasing. When $u_{t-1} \geq u^{\text{min}}$, the protocol measures changing demand for \term{Soil} as follows.
+The protocol requires a minimum number of \term{Sown} \Pinto\ during the previous \term{Season} ($u_t^{\text{min}}$), such that $u_t^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, below which demand for \term{Soil} is considered decreasing.
 
-When $u_{t-1} \geq u^{\text{min}}$ and $u_{t-2}=0$, demand for \term{Soil} is considered increasing.
+$u_t^{\text{min}}$ is based on (1) the initial \term{Soil} issued in the previous \term{Season}, measured at the \term{Maximum Temperature} ($S_{t-1}^{\text{start}}$), (2) a fixed threshold ($u^{\text{min}^{\text{b}}}$), such that $S_{t-1}^{\text{start}},\ u^{\text{min}^{\text{b}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, and (3) a fraction of initial \term{Soil} ($u^{\text{min}^{\text{m}}}$), such that $u^{\text{min}^{\text{m}}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
+
+\begin{keepunit}
+We define $u_t^{\text{min}}$ for a given $S_{t-1}^{\text{start}}$, $u^{\text{min}^{\text{b}}}$ and $u^{\text{min}^{\text{m}}}$ as:
+
+    $$
+        u_t^{\text{min}} = \min\left(S_{t-1}^{\text{start}},\ \max\left(u^{\text{min}^{\text{b}}},\ u^{\text{min}^{\text{m}}} \times S_{t-1}^{\text{start}}\right)\right)
+    $$
+\end{keepunit}
+
+When $u_{t-1}=0$, demand for \term{Soil} is considered decreasing. When $0 < u_{t-1}$ and $u_t^{\text{min}} \leq u_{t-1}$, the protocol measures changing demand for \term{Soil} as follows.
+
+When $0 < u_{t-1}$, $u_t^{\text{min}} \leq u_{t-1}$ and $u_{t-2}=0$, demand for \term{Soil} is considered increasing.
 
 \begin{keepunit}
 We define $\frac{\partial u_{t}}{\partial t}$ over the previous two \term{Seasons}, $u_{t-1}$ and $u_{t-2}$, respectively, for $u_{t-2}>0$, as:
@@ -1130,7 +1188,7 @@ The protocol requires two $\frac{\partial u_{t}}{\partial t}$ levels to be set: 
 
 However, when Pinto are \term{Sown} in all \term{Soil} in a \term{Season}, $\frac{\partial u_{t}}{\partial t}$ can inaccurately measure changing demand for \term{Soil}.
 
-The protocol determines whether Pinto are \term{Sown} in all \term{Soil} using the initial \term{Soil} issued in $t$, measured at the \term{Maximum Temperature} ($S_t^{\text{start}}$), and a maximum threshold for remaining \term{Soil} ($S^{\text{all}^{\text{max}}}$), such that $S_t^{\text{start}},\ S^{\text{all}^{\text{max}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
+The protocol determines whether Pinto are \term{Sown} in all \term{Soil} using $S_t^{\text{start}}$ and a maximum threshold for remaining \term{Soil} ($S^{\text{all}^{\text{max}}}$), such that $S^{\text{all}^{\text{max}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
 
 \begin{keepunit}
 We define the threshold for all \term{Soil} ($S_t^{\text{all}}$), such that $S_t^{\text{all}} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, as:
@@ -1144,7 +1202,7 @@ When a \term{Sow} leaves less than $S_t^{\text{all}}$ \term{Soil} remaining, mea
 
 The first time Pinto are \term{Sown} in all \term{Soil} in a \term{Season}, after one or more \term{Seasons} where Pinto were not \term{Sown} in all \term{Soil}, demand for \term{Soil} is considered increasing. When Pinto are \term{Sown} in all \term{Soil} in consecutive \term{Seasons} (\textit{i.e.}, $t-1$ and $t-2$), the difference in time it took for the Pinto to be \term{Sown} in all \term{Soil} over the previous two \term{Seasons} ($\Delta E_{t}^{u}$), such that $\Delta E_{t}^{u} \in \mathbb{Z}$, can provide a more accurate measurement.
 
-In order to measure $\Delta E_{t}^{u}$, the protocol logs the time of the first \term{Sow} such that Pinto are \term{Sown} in all \term{Soil} in each \term{Season} ($\Delta E_{t}^{u^{\text{first}}}$), such that $\Delta E_{t}^{u^{\text{first}}} \in \mathbb{N}$, as the difference between the Base timestamp of the first \term{Sow} in $t$ such that Pinto are considered \term{Sown} in all \term{Soil} ($E_{t}^{u^{\text{first}}}$) and the Base timestamp of the successful \code{gm} transaction that began $t$ ($E_{t}^{\text{start}}$), such that $E_{t}^{\text{start}} \in \mathbb{Z}^{+}$.
+In order to measure $\Delta E_{t}^{u}$, the protocol logs the time of the first \term{Sow} such that Pinto are \term{Sown} in all \term{Soil} in each \term{Season} ($\Delta E_{t}^{u^{\text{first}}}$), such that $\Delta E_{t}^{u^{\text{first}}} \in \mathbb{N}$, as the difference between the Base timestamp of the first \term{Sow} in $t$ such that Pinto are considered \term{Sown} in all \term{Soil} ($E_{t}^{u^{\text{first}}}$) and the Base timestamp of the successful \code{gm} transaction that began $t$ ($E_{t}^{\text{start}}$), such that $E_{t}^{u^{\text{first}}},\ E_{t}^{\text{start}} \in \mathbb{Z}^{+}$.
 
 \begin{keepunit}
 We define $\Delta E_{t}^{u^{\text{first}}}$ for a given $E_{t}^{u^{\text{first}}}$ and $E_{t}^{\text{start}}$ as:
@@ -1155,10 +1213,10 @@ We define $\Delta E_{t}^{u^{\text{first}}}$ for a given $E_{t}^{u^{\text{first}}
     $$
 \end{keepunit}
 
-If Pinto were \term{Sown} in all \term{Soil} in the first 20 minutes of the previous \term{Season} (\textit{i.e.}, $\Delta E_{t-1}^{u^{\text{first}}} < \Delta E_{t-1}^{u^{\text{first}^{\text{max}}}}$), demand for \term{Soil} is considered increasing. If Pinto were \term{Sown} in all \term{Soil} in both $t-1$ and $t-2$, but $\Delta E_{t-1}^{u^{\text{first}^{\text{max}}}} \leq \Delta E_{t-1}^{u^{\text{first}}}$, at the beginning of $t$ the protocol compares $\Delta E_{t-1}^{u^{\text{first}}}$ with $\Delta E_{t-2}^{u^{\text{first}}}$ to calculate $\Delta E_{t}^{u}$.
+If Pinto were \term{Sown} in all \term{Soil} in the first 20 minutes of the previous \term{Season} (\textit{i.e.}, $\Delta E_{t-1}^{u^{\text{first}}} < \Delta E_{t-1}^{u^{\text{first}^{\text{max}}}}$, such that $\Delta E_{t-1}^{u^{\text{first}^{\text{max}}}} \in \mathbb{Z}^{+}$), demand for \term{Soil} is considered increasing. If Pinto were \term{Sown} in all \term{Soil} in both $t-1$ and $t-2$, but $\Delta E_{t-1}^{u^{\text{first}^{\text{max}}}} \leq \Delta E_{t-1}^{u^{\text{first}}}$, at the beginning of $t$ the protocol compares $\Delta E_{t-2}^{u^{\text{first}}}$ with $\Delta E_{t-1}^{u^{\text{first}}}$ to calculate $\Delta E_{t}^{u}$.
 
 \begin{keepunit}
-We define $\Delta E_{t}^{u}$ for a given $\Delta E_{t-1}^{u^{\text{first}}}$ and $\Delta E_{t-2}^{u^{\text{first}}}$ as:
+We define $\Delta E_{t}^{u}$ for a given $\Delta E_{t-2}^{u^{\text{first}}}$ and $\Delta E_{t-1}^{u^{\text{first}}}$ as:
 
     $$
         \Delta E_{t}^{u} =
@@ -1250,7 +1308,7 @@ We define an optimal state of the protocol as accelerating toward ideal equilibr
     \label{Optimal State}
 \end{figure}
 
-\end{minipage}
+\end{minipage}\par\penalty0
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Pinto Supply %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1272,7 +1330,7 @@ We define $m_{t}$ for a given $\Delta B_{\overline{t-1}}$ and $a_{t}$ as:
 
 The distribution of the additional mint is dependent on $\Delta B_{\overline{t-1}}$, $D$ and $B$. If $0 < \frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000} < D$ (\textit{i.e.}, there are at least $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ \term{Unharvestable Pods}), $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ \term{Pods} \term{Ripen} and become \term{Harvestable}, up to $\frac{\Delta B_{\overline{t-1}}\ \times\ 30}{1000}$ newly minted Pinto are distributed to the Pinto development budget or to repay Beanstalk debt, and the remaining newly minted Pinto are distributed to \term{Stalkholders}. If $0 < D < \frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ (\textit{i.e.}, there are less \term{Unharvestable Pods} than $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$), $D$ \term{Pods} \term{Ripen} and become \term{Harvestable}, up to $\frac{\Delta B_{\overline{t-1}}\ \times\ 30}{1000}$ newly minted Pinto are distributed to the Pinto development budget or to repay Beanstalk debt, and the remaining newly minted Pinto are distributed to \term{Stalkholders}.
 
-In a \term{Flood} (defined below), the number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season} ($\Delta D_{t}$), such that $\Delta D_{t} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, is based on the maximum percent of the Pinto supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood} ($D^{F}$), such that $D^{F} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
+In a \term{Flood} (defined below), the number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season} ($\Delta D_{t}$) is based on the maximum percent of the Pinto supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood} ($D^{F}$), such that $\Delta D_{t},\ D^{F} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
 
 \begin{minipage}{\textwidth}
 Therefore, we define $\Delta D_{t}$ for a given $\Delta B_{\overline{t-1}}$, $B$, $D^{F}$ and $D$ as:
@@ -1302,28 +1360,19 @@ Therefore, we define $\Delta D_{t}$ for a given $\Delta B_{\overline{t-1}}$, $B$
 
 \subsection{Soil Supply}
 
-Pinto is willing to issue debt every \term{Season}. When $V \leq P_{\overline{t-1}}$, the \term{Soil} supply is based on (1) the number of \term{Pods} that \term{Ripen} and became \term{Harvestable} at the beginning of the \term{Season}, (2) the \term{Temperature} in each interval of the \term{Morning} of $t$ ($h_{t_{q}}$), such that $h_{t_{q}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, and (3) the \term{Till Scalar} ($\mathscr{P}$), such that $\mathscr{P} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$. When $P_{\overline{t-1}} < V$, the \term{Soil} supply is also based on (4) the sum of shortages and excesses of Pinto across liquidity pools on the \term{Minting Whitelist} calculated using the inter-block MEV manipulation resistant instantaneous reserves in Multi Flow \term{Pump} ($\Delta B_{\Xi-1}^{\text{EMA}}$), such that $\Delta B_{\Xi-1}^{\text{EMA}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, (5) $\Delta B_{\overline{t-1}}$, (6) the \term{Furrow Scalar} ($\mathscr{F}$), such that $\mathscr{F} \in \{j \times 10^{-18} \mid j \in \mathbb{Z} \}$, (7) $W$, (8) the \term{Soil Diffusion Period} ($\mathscr{R}$), such that $\mathscr{R} \in \mathbb{Z}^{+}$, (9) the \term{Cultivation Factor} during $t$ ($\mathfrak{C}_{t}$), such that $\mathfrak{C}_{t} \in \{j \times 10^{-8} \mid j \in \mathbb{Z}^{+} \}$, and (10) the minimum \term{Soil} issued ($\overline{S}^{\text{min}}$), such that $\overline{S}^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
+Pinto is willing to issue debt every \term{Season}. When $V \leq P_{\overline{t-1}}$, the \term{Soil} supply is based on (1) the \term{Till Scalar} ($\mathscr{P}$), such that $\mathscr{P} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, (2) $\Delta D_{t}$, and (3) the \term{Temperature} in each interval of the \term{Morning} of $t$ ($h_{t_{q}}$). When $P_{\overline{t-1}} < V$, the \term{Soil} supply is also based on (4) the sum of shortages and excesses of Pinto across liquidity pools on the \term{Minting Whitelist} calculated using the inter-block MEV manipulation resistant instantaneous reserves in Multi Flow \term{Pump} ($\Delta B_{\Xi-1}^{\text{EMA}}$), such that $\Delta B_{\Xi-1}^{\text{EMA}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, (5) $\Delta B_{\overline{t-1}}$, (6) the \term{Furrow Scalar} ($\mathscr{F}$), such that $\mathscr{F} \in \{j \times 10^{-18} \mid j \in \mathbb{Z} \}$, (7) $W$, (8) the \term{Soil Diffusion Period} ($\mathscr{R}$), such that $\mathscr{R} \in \mathbb{Z}^{+}$, (9) the \term{Cultivation Factor} during $t$ ($\mathfrak{C}_{t}$), such that $\mathfrak{C}_{t} \in \{j \times 10^{-8} \mid j \in \mathbb{Z}^{+} \}$, and (10) the minimum \term{Soil} issued ($\overline{S}^{\text{min}}$), such that $\overline{S}^{\text{min}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
 
-We define the \term{Till Scalar} for a given $R^{D^{\text{upper}}}$, $R_{t-1}^{D}$, $R^{D^{*}}$ and $R^{D^{\text{lower}}}$ as:
+\begin{keepunit}
+We define the \term{Till Scalar} for a given $R_{t-1}^{D}$, $R^{D^{\text{upper}}}$ and $R^{D^{\text{lower}}}$ as:
 
     $$
-        \mathscr{P} = 
-            \begin{cases} 
-                0.25
-                    & \text{if} \; R^{D^{\text{upper}}} \leq R_{t-1}^{D} \vspace{.3cm} \\ 
-
-                0.5
-                    & \text{if} \; R^{D^{*}} \leq R_{t-1}^{D} < R^{D^{\text{upper}}} \vspace{.3cm} \\ 
-                    
-                1
-                    & \text{if} \; R^{D^{\text{lower}}} \leq R_{t-1}^{D} < R^{D^{*}} \vspace{.3cm} \\ 
-                    
-                1.2
-                    & \text{else} 
-            \end{cases}
+        \mathscr{P} = 1.2 - 0.95 \times
+        \frac{\max\left(\min\left(R_{t-1}^{D},\ R^{D^{\text{upper}}}\right)-R^{D^{\text{lower}}},\ 0\right)}
+             {R^{D^{\text{upper}}}-R^{D^{\text{lower}}}}
     $$
+\end{keepunit}
 
-We define $S_{t_{q}}^{\text{min}}$ for a given $f^{\mathscr{P}}(R_{t-1}^{D})$, $\Delta D_{t}$ and $h_{t_{q}}$ as:
+We define $S_{t_{q}}^{\text{min}}$ for a given $\mathscr{P}$, $\Delta D_{t}$ and $h_{t_{q}}$ as:
 
 \vspace*{2mm}
 
@@ -1358,8 +1407,6 @@ The protocol calculates the \term{Maximum Soil} ($S_{t_{q}}^{\text{max}}$), such
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Temperature %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newpage
-
 \subsection{Temperature}
 \vspace*{1.4mm}
 
@@ -1376,7 +1423,7 @@ The \term{Maximum Temperature} change at the beginning of $t$ is determined by $
 \vspace*{1.4mm}
 
 \begin{samepage}
-The protocol changes the \term{Maximum Temperature} in both a relative ($H^{m}$), such that $H^{m} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, and absolute manner ($H^{b}$), such that $H^{b} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, at the beginning of $t$ as:
+At the beginning of $t$, the protocol adjusts the \term{Maximum Temperature} based on an absolute change ($H^{b}$), such that $H^{b} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, a multiplier ($H^{m}$), such that $H^{m} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, and $H_{t-1}$ as:
 
 \vspace*{1.4mm}
 
@@ -1415,6 +1462,8 @@ $H^{m}$ and $H^{b}$ are shown in Figures \ref{Max Temp Changes Excessively Low L
     \label{Max Temp Changes Reasonably Low Liquidity}
 \end{figure}
 
+\clearpage
+
 \begin{figure}[h!]
     \centering
     \advance\leftskip-1cm
@@ -1423,8 +1472,6 @@ $H^{m}$ and $H^{b}$ are shown in Figures \ref{Max Temp Changes Excessively Low L
     \caption{Maximum Temperature Changes From $P_{\overline{t-1}}$, Demand for Soil Changes and $R_{t-1}^{D}$ with a Reasonably High $R_{t-1}^{W}$}
     \label{Max Temp Changes Reasonably High Liquidity}
 \end{figure}
-
-\clearpage
 
 \begin{figure}[h!]
     \centering
@@ -1435,12 +1482,14 @@ $H^{m}$ and $H^{b}$ are shown in Figures \ref{Max Temp Changes Excessively Low L
     \label{Max Temp Changes Excessively High Liquidity}
 \end{figure}
 
+\clearpage
+
 %%%%%%%%%%%%%%%%%%% Morning %%%%%%%%%%%%%%%%%%%
 
 \subsubsection{Morning}
 \vspace{-0.025cm}
 
-The \term{Temperature} increases logarithmically in each interval of the \term{Morning} of $t$ based on $H_{t}$, the number of intervals in the \term{Morning} ($\mathfrak{Q}$), such that $\mathfrak{Q} \in \mathbb{Z}^{+}$, and a control variable ($\sigma$), such that $\sigma \in \{j \times 10^{-\infty} \mid j \in \mathbb{Z}^{+} \}$, as:
+The \term{Temperature} increases logarithmically in each interval of the \term{Morning} of $t$ based on $H_{t}$, the number of intervals in the \term{Morning} ($\mathfrak{Q}$), such that $\mathfrak{Q} \in \mathbb{Z}^{+}$, a control variable ($\sigma$), such that $\sigma \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, and $q$ as:
 
 \vspace{-0.025cm}
 
@@ -1489,6 +1538,8 @@ $$
 $\mathscr{X}^{m}$ and $\mathscr{X}^{b}$ are shown in Figures \ref{Crop Scalar Changes Excessively Low Liquidity}, \ref{Crop Scalar Changes Reasonably Low Liquidity}, \ref{Crop Scalar Changes Reasonably High Liquidity} and \ref{Crop Scalar Changes Excessively High Liquidity} as ($\mathscr{X}^{m}$, $\mathscr{X}^{b}$).
 \end{keepunit}
 
+\clearpage
+
 %%%%%%%%%%%%%%%%%%% Crop Scalar Change Figures %%%%%%%%%%%%%%%%%%%
 
 \begin{figure}[h!]
@@ -1533,7 +1584,7 @@ $\mathscr{X}^{m}$ and $\mathscr{X}^{b}$ are shown in Figures \ref{Crop Scalar Ch
 
 \subsection{Mown Stalk Penalty}\label{sec:mown-stalk-penalty}
 
-The protocol applies a 100\% \term{Mown Stalk} penalty to the portion of \term{Converted} PDV that moves the price of \Pinto1 in currently \term{Whitelisted} \term{Wells} farther from its value target, whether above or below it. 
+The protocol applies a 100\% \term{Mown Stalk} penalty to the portion of \term{Converted} PDV that moves the price of \Pinto1 in currently \term{Whitelisted} \term{Wells} farther from its value target, whether above or below it.
 
 \begin{keepunit}
 Additionally, unless the inter-block MEV manipulation resistant instantaneous price of \Pinto1 in the output \term{Well}, after accounting for the \term{Converted} \Pinto, is above the penalty price ($P^{\mathfrak{D}}$), such that $P^{\mathfrak{D}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, the protocol applies a dynamic \term{Mown Stalk} penalty for \term{Converting} \term{Deposited} \Pinto\ to \term{Deposited} LP tokens during $t$ ($g_t^{\mathfrak{D}}$), such that $g_t^{\mathfrak{D}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$. This dynamic penalty applies only to the portion of \term{Converted} PDV below $P^{\mathfrak{D}}$.
@@ -1618,7 +1669,7 @@ We define $\mathfrak{D}_{t}$ for a given $\mathfrak{D}_{t-1}$, $\Delta B_{\overl
 $\mathfrak{D}_{t}$ was initialized to $0$ at the time of PI-7\fref{pinto.money/pi-7} deployment (\textit{i.e.}, $t$ = $3020$), and reset to $0$ at the time of PI-11\fref{pinto.money/pi-11} deployment.
 
 \begin{keepunit}
-Therefore, we define $g_t^{\mathfrak{D}}$ for a given $\Delta B_{\overline{t-1}}$, $M_{t-1}^{\mathfrak{D}^{*}}$, $M_{t-1}^{\mathfrak{D}}$, $g_{t-1}^{\mathfrak{D}}$, $R_{t-1}^{W}$, $R^{W^{\text{lower}}}$, $\mathfrak{D}^{\text{max}}$ and $\mathfrak{D}_{t}$ as:
+Therefore, we define $g_t^{\mathfrak{D}}$ for a given $\Delta B_{\overline{t-1}}$, $M_{t-1}^{\mathfrak{D}}$, $M_{t-1}^{\mathfrak{D}^{*}}$, $g_{t-1}^{\mathfrak{D}}$, $R_{t-1}^{W}$, $R^{W^{\text{lower}}}$, $\mathfrak{D}^{\text{max}}$ and $\mathfrak{D}_{t}$ as:
 
     $$
         g_t^{\mathfrak{D}} =
@@ -1636,6 +1687,75 @@ If the \term{Mown Stalk} before this dynamic penalty is at least the minimum \te
 $g_t^{\mathfrak{D}}$ was initialized to $0$ at the time of PI-7\fref{pinto.money/pi-7} deployment (\textit{i.e.}, $t$ = $3020$), and reset to $0$ at the time of PI-11\fref{pinto.money/pi-11} deployment.
 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Mown Stalk Bonus %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Mown Stalk Bonus}\label{sec:mown-stalk-bonus}
+
+The protocol rewards a dynamic \term{Mown Stalk} bonus for \term{Converting} \term{Deposited} LP tokens currently on the \term{Deposit Whitelist} to \term{Deposited} \Pinto. The bonus is limited by the available capacity and cannot exceed the \term{Mown Stalk} before the bonus is applied.
+
+The \term{Mown Stalk} bonus per PDV during $t$ ($g_t^{\mathfrak{U}}$), such that $g_t^{\mathfrak{U}} \in \{j \times 10^{-10} \mid j \in \mathbb{N}\}$, and the maximum PDV capacity for the bonus during $t$ ($L_t^{\mathfrak{U}^{\text{max}}}$), such that $L_t^{\mathfrak{U}^{\text{max}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N}\}$, are updated at the beginning of each \term{Season}. If $0<\Delta B_{\overline{t-1}}$, both are set to $0$. The maximum capacity is determined by the \term{Convert Up Bonus Gauge} (see Appendix).
+
+\begin{keepunit}
+The PDV capacity released during $t$ ($L_t^{\mathfrak{U}}$), such that $L_t^{\mathfrak{U}} \in \{j \times 10^{-6} \mid j \in \mathbb{N}\}$, increases linearly from $0$ to $L_t^{\mathfrak{U}^{\text{max}}}$ over the capacity release period in seconds ($E^{\mathfrak{U}^{\text{max}}}$), such that $E^{\mathfrak{U}^{\text{max}}} \in \mathbb{Z}^{+}$, after the beginning of $t$.
+
+We define $L_t^{\mathfrak{U}}$ for a given $L_t^{\mathfrak{U}^{\text{max}}}$, $E_{\Xi}$, $E_t^{\text{start}}$ and $E^{\mathfrak{U}^{\text{max}}}$ as:
+
+$$
+L_t^{\mathfrak{U}}=L_t^{\mathfrak{U}^{\text{max}}}\times\min\left(\frac{E_{\Xi}-E_t^{\text{start}}}{E^{\mathfrak{U}^{\text{max}}}},1\right)
+$$
+\end{keepunit}
+
+The PDV capacity used during $t$ ($l_t^{\mathfrak{U}}$), such that $l_t^{\mathfrak{U}} \in \{j \times 10^{-6} \mid j \in \mathbb{N}\}$, is deducted from $L_t^{\mathfrak{U}}$ to determine the remaining capacity. The PDV capacity used by each \term{Conversion} is specified in the \term{Conversion Whitelist} (see Appendix).
+
+$g_t^{\mathfrak{U}}$ was initialized to $0.2027670666$, and $L_t^{\mathfrak{U}^{\text{max}}}$ and $l_t^{\mathfrak{U}}$ to $0$, at the time of PI-13\fref{pinto.money/pi-13} deployment.
+
+The \term{Mown Stalk} bonus per PDV during $t$ is based on (1) $\Delta B_{\overline{t-1}}$, (2) $g_{t-1}^{\mathfrak{U}}$, (3) the change in the bonus per PDV ($\Delta g_t^{\mathfrak{U}}$), such that $\Delta g_t^{\mathfrak{U}}\in\{j\times10^{-10}\mid j\in\mathbb{N}\}$, (4) changing demand for \term{Conversions} that receive the bonus, (5) capacity utilization in the previous \term{Season}, (6) the highest number of \term{Seeds} per PDV among currently \term{Whitelisted} LP tokens ($c_t^{\text{LP}^{\text{max}}}$), such that $c_t^{\text{LP}^{\text{max}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, and (7) $c_t^{\pinto}$.
+
+\begin{keepunit}
+We define $\Delta g_t^{\mathfrak{U}}$ for a given $c_t^{\pinto}$, $c_t^{\text{LP}^{\text{max}}}$ and $g_{t-1}^{\mathfrak{U}}$ as:
+
+$$
+\Delta g_t^{\mathfrak{U}}=
+\begin{cases}
+\displaystyle\frac{c_t^{\pinto}-c_t^{\text{LP}^{\text{max}}}}{10000}
+ & \text{if }c_t^{\text{LP}^{\text{max}}}\leq c_t^{\pinto}\\[3mm]
+\displaystyle\frac{g_{t-1}^{\mathfrak{U}}}{100} & \text{else}
+\end{cases}
+$$
+\end{keepunit}
+
+When $l_{t-2}^{\mathfrak{U}}=0$, demand for \term{Conversions} that receive the bonus is considered increasing if $0<l_{t-1}^{\mathfrak{U}}$, and decreasing otherwise.
+
+\begin{keepunit}
+For $0<l_{t-2}^{\mathfrak{U}}$, we define the rate of change in $l_t^{\mathfrak{U}}$ over the previous two \term{Seasons} ($\frac{\partial l_t^{\mathfrak{U}}}{\partial t}$), such that $\frac{\partial l_t^{\mathfrak{U}}}{\partial t}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, as:
+
+$$
+\frac{\partial l_t^{\mathfrak{U}}}{\partial t}=\frac{l_{t-1}^{\mathfrak{U}}}{l_{t-2}^{\mathfrak{U}}}
+$$
+\end{keepunit}
+
+Demand for \term{Conversions} that receive the bonus is considered decreasing when $\frac{\partial l_t^{\mathfrak{U}}}{\partial t}<0.95$, increasing when $1.05<\frac{\partial l_t^{\mathfrak{U}}}{\partial t}$, and steady otherwise.
+
+The protocol considers the capacity filled when $95\%$ or more of $L_t^{\mathfrak{U}^{\text{max}}}$ is used, mostly filled when at least $80\%$ but less than $95\%$ is used, and not filled otherwise. If $L_t^{\mathfrak{U}^{\text{max}}}=0$, the capacity is considered not filled.
+
+\begin{keepunit}
+Therefore, we define $g_t^{\mathfrak{U}}$ as:
+
+$$
+g_t^{\mathfrak{U}}=
+\begin{cases}
+0 & \text{if }0<\Delta B_{\overline{t-1}}\\[1mm]
+\max(g_{t-1}^{\mathfrak{U}}-\Delta g_t^{\mathfrak{U}},0)
+ & \text{else if demand is increasing }||\text{ capacity was filled}\\[1mm]
+g_{t-1}^{\mathfrak{U}}+\Delta g_t^{\mathfrak{U}}
+ & \text{else if demand is decreasing }\&\&c_t^{\text{LP}^{\text{max}}}\leq c_t^{\pinto}\\[1mm]
+g_{t-1}^{\mathfrak{U}} & \text{else}
+\end{cases}
+$$
+\end{keepunit}
+
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Flood %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{keepunit}
@@ -1648,7 +1768,7 @@ During long run increases in demand for Pinto, at the beginning of each \term{Se
 
 \vspace{-0.05cm}
 
-If $V < P_{\overline{t-1}}$ and $R_{t-1}^{D} < R^{D^{\text{lower}}}$, it is \term{Raining}. If it has \term{Rained} for $F$, such that $F \in \mathbb{Z}^{+}$, consecutive full \term{Seasons} and at the beginning of the next \term{Season} it is still \term{Raining}, it \term{Floods}. 
+If $V < P_{\overline{t-1}}$, $R_{t-1}^{D} < R^{D^{\text{lower}}}$ and $R^{W^{*}} \leq R_{t-1}^{W}$, it is \term{Raining}. If it has \term{Rained} for $F$, such that $F \in \mathbb{Z}^{+}$, consecutive full \term{Seasons} and at the beginning of the next \term{Season} it is still \term{Raining}, it \term{Floods}. 
 
 \vspace{-0.05cm}
 

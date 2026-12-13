@@ -17,7 +17,7 @@ The following PDV function can be used by assets on the \term{Deposit Whitelist}
 
 \subsubsection{$f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$}
 
-The PDV of a number of \term{Well} LP tokens is calculated using the using the inter-block MEV manipulation resistant instantaneous Pinto reserves ($\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$), such that $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, and non-Pinto reserves ($\mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}$), such that $\mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}} \in \{j \times 10^{-\nonpinto} \mid j \in \mathbb{Z}^{+} \}$, in the Multi Flow \term{Pump} of $\mathfrak{w}$ in the current transaction.
+The PDV of a given number of \term{Well} LP tokens ($z^{\mathfrak{w}}$), such that $z^{\mathfrak{w}} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, is calculated using the inter-block MEV manipulation resistant instantaneous Pinto reserves ($\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$) and non-Pinto reserves ($\mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}$) in the Multi Flow \term{Pump} of $\mathfrak{w}$ in the current transaction.
         
 The protocol calculates the inter-block MEV manipulation resistant derivative of the $\mathfrak{w}$ LP token supply with respect to Pinto ($\frac{\partial \mathfrak{w}}{\partial \pinto}$), such that $\frac{\partial \mathfrak{w}}{\partial \pinto} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, by calling the \term{Well Function} \code{calcLpTokenSupply} function with $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, $\mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}$ and $\mathfrak{w}^{*}$ as:
 
@@ -33,7 +33,7 @@ The protocol calculates the inter-block MEV manipulation resistant derivative of
                 \mathfrak{w}^{*} \code{)}
     $$
 
-Therefore, we define $f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$ for a given $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, $\mathfrak{w}^{\text{min}(\pinto)}$ and $\frac{\partial \mathfrak{w}}{\partial \pinto}$ as:
+Therefore, we define $f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$ for a given $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, $\mathfrak{w}^{\text{min}(\pinto)}$, $z^{\mathfrak{w}}$ and $\frac{\partial \mathfrak{w}}{\partial \pinto}$ as:
 
     $$
         f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}}) =

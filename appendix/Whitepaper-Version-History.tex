@@ -94,7 +94,7 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Updated \hyperlink{subsubsection.5.1.4}{Section 5.1.4} to reflect that in order for a given \term{Conversion} to be added to the \term{Conversion Whitelist}, the protocol requires $f^{\lambda \rightarrow \lambda'}(z^{\lambda})$ and/or $f^{\lambda \rightarrow \lambda'}(z^{\lambda} \rightarrow z^{\lambda'})$, as amended by \href{https://pinto.money/pi-7}{PI-7}.\footnote{\href{https://pinto.money/pi-7}{pinto.money/pi-7}} 
         \item Updated $P^{\text{upper}}$ in the \hyperlink{subsection.12.1}{Current Parameters}, as amended by \href{https://pinto.money/pi-7}{PI-7}.
         \item Added $\mathfrak{D}^{\text{max}}$ to the \hyperlink{subsection.12.1}{Current Parameters}, as amended by \href{https://pinto.money/pi-7}{PI-7}.
-        \item Added \hyperlink{subsubsection.12.3.2}{Section 12.3.2} to reflect the introduction of the \term{Blight Factor} \term{Gauge Implementation} and associated \term{Mown Stalk} penalty, as amended by \href{https://pinto.money/pi-7}{PI-7}.
+        \item Added \href{https://github.com/pinto-org/whitepaper/blob/master/version-history/pinto1_2_0.pdf}{Section 12.3.2} to reflect the introduction of the \term{Blight Factor} \term{Gauge Implementation} and associated \term{Mown Stalk} penalty, as amended by \href{https://pinto.money/pi-7}{PI-7}.
         \item Updated the \term{Mown Stalk} Reward / Burn Function in \href{https://github.com/pinto-org/whitepaper/blob/master/version-history/pinto1_2_0.pdf}{Sections 12.10.3} and \href{https://github.com/pinto-org/whitepaper/blob/master/version-history/pinto1_2_0.pdf}{12.10.4} to reflect the introduction of the \term{Mown Stalk} penalty for \term{Converting} \term{Deposited} \Pinto\ to \term{Deposited} LP tokens, as amended by \href{https://pinto.money/pi-7}{PI-7}.
         \item Added \term{Blight Factor}, $g^{\mathfrak{D}^{*}}$, $\mathfrak{D}_{t}$ and $\mathfrak{D}^{\text{max}}$ to the \href{https://github.com/pinto-org/whitepaper/blob/master/version-history/pinto1_2_0.pdf}{Glossary}. 
     \end{itemize}
@@ -121,7 +121,7 @@ The following is a complete version history of this whitepaper. Unless otherwise
     \begin{itemize}
         \item Updated \hyperlink{subsection.7.8}{Section 7.8} to reflect the threshold for Pinto being \term{Sown} in all \term{Soil}, as amended by \href{https://pinto.money/pi-10}{PI-10}.\footnote{\href{https://pinto.money/pi-10}{pinto.money/pi-10}}
         \item Corrected the decimal precision for $\mathfrak{C}_t$ in \hyperlink{subsection.7.12}{Section 7.12}.
-        \item Added \hyperref[sec:mown-stalk-penalty]{Section 7.15} to describe the \term{Mown Stalk} penalty as part of target maintenance, moving its definition from \hyperlink{subsubsection.12.3.2}{Section 12.3.2}.
+        \item Added \hyperref[sec:mown-stalk-penalty]{Section 7.15} to describe the \term{Mown Stalk} penalty as part of target maintenance, moving its definition from \href{https://github.com/pinto-org/whitepaper/blob/master/version-history/pinto1_2_2.pdf}{Section 12.3.2}.
         \item Updated the \term{Mown Stalk} penalty in \hyperref[sec:mown-stalk-penalty]{Section 7.15} to use $R^{W^{\text{lower}}}$, as amended by \href{https://pinto.money/pi-10}{PI-10}.
         \item Corrected the zero-\term{Blight Factor} and zero-liquidity behavior of the \term{Mown Stalk} penalty ratio in \hyperref[sec:mown-stalk-penalty]{Section 7.15}.
         \item Corrected the price used for the \term{Mown Stalk} penalty exemption in \hyperref[sec:mown-stalk-penalty]{Section 7.15}.
@@ -162,10 +162,39 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Removed $P_{\Xi-1}^{\lambda'^{\text{EMA}}}$ and corrected $g^{\lambda'^{*}}$ and $\lambda$ in the \hyperlink{subsection.12.16}{Glossary}.
         \item Updated \term{Gauge Implementation}, \term{Blight Factor} and $g_t^{\mathfrak{D}}$, and removed $g^{\mathfrak{D}^{*}}$, in the \hyperlink{subsection.12.16}{Glossary}.
     \end{itemize}
-    \item 1.2.4 (November 17, 2026)
+    \item \href{https://github.com/pinto-org/whitepaper/blob/main/version-history/pinto1_2_4.pdf}{1.2.4} (November 17, 2026)
     \begin{itemize}
         \item Updated $R^{W^{\text{lower}}}$ in the \hyperlink{subsection.12.1}{Current Parameters}, as amended by \href{https://pinto.money/pi-12}{PI-12}.\footnote{\href{https://pinto.money/pi-12}{pinto.money/pi-12}}
         \item Added links to the whitepapers for versions 1.2.1 and 1.2.2 in the Whitepaper Version History.
+    \end{itemize}
+
+    \item 1.2.5 (December 12, 2026)
+    \begin{itemize}
+        \item Updated the \term{LP Seed Gauge Points} calculation in \hyperlink{subsection.5.5}{Section 5.5} to normalize the points across LP tokens, as amended by \href{https://pinto.money/pi-13}{PI-13}.\footnote{\href{https://pinto.money/pi-13}{pinto.money/pi-13}}
+        \item Corrected the range of the \term{LP Seed Gauge Point Function} in \hyperlink{subsubsection.5.1.1}{Section 5.1.1}.
+        \item Corrected the range of the \term{Mown Stalk} reward or burn function in \hyperlink{subsubsection.5.1.4}{Section 5.1.4}.
+        \item Corrected the decimal precision of $\mathscr{S}_t^{\lambda}$, $\mathscr{S}_t$ and $\mathscr{V}_t^{\lambda}$ in \hyperlink{subsection.5.5}{Section 5.5}.
+        \item Corrected the \term{Rain} \term{Crop Ratio} calculation in \hyperlink{subsection.5.5}{Section 5.5}.
+        \item Updated the \term{Rain} conditions in \hyperlink{subsection.5.5}{Section 5.5} and \hyperlink{subsection.7.17}{Section 7.17} to require optimal or higher liquidity, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Updated the minimum number of \term{Sown} \Pinto\ used to measure demand for \term{Soil} in \hyperlink{subsection.7.8}{Section 7.8}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Updated the \term{Till Scalar} calculation in \hyperlink{subsection.7.12}{Section 7.12} to interpolate between its bounds, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Added \hyperref[sec:mown-stalk-bonus]{Section 7.16} to describe the \term{Mown Stalk} bonus for \term{Converting} \term{Deposited} LP tokens to \term{Deposited} \Pinto, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Updated the \term{Morning} parameters and the minimum number of \term{Sown} \Pinto\ in the \hyperlink{subsection.12.1}{Current Parameters}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Added the maximum total \term{LP Seed Gauge Points} and \term{Mown Stalk} bonus parameters to the \hyperlink{subsection.12.1}{Current Parameters}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Removed the fixed per-token \term{LP Seed Gauge Points} maximum from the \hyperlink{subsection.12.1}{Current Parameters}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Added the \hyperref[sec:convert-up-bonus-gauge]{Convert Up Bonus Gauge} to calculate the maximum PDV capacity for the \term{Mown Stalk} bonus, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Updated the \hyperlink{subsection.12.6}{LP Seed Gauge Point Function} to use the normalized optimal LP PDV percentages and remove its fixed maximum, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Corrected the decimal precision of LP PDV percentages and the boundary conditions in the \hyperlink{subsection.12.6}{LP Seed Gauge Point Function}.
+        \item Added a maximum fractional loss of \term{Mown Stalk} to the \hyperlink{subsection.12.11}{Conversion Whitelist}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Updated Generalized \term{Convert} in the \hyperlink{subsection.12.11}{Conversion Whitelist} to use the greater of the movement-away and capacity penalties, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Corrected the recorded \term{Convert} capacity calculation in the \hyperlink{subsection.12.11}{Conversion Whitelist}.
+        \item Updated ordinary \term{Conversions} in the \hyperlink{subsection.12.11}{Conversion Whitelist} to apply movement-away and capacity penalties while retaining the minimum \term{Mown Stalk}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Corrected the price conditions for ordinary \term{Conversions} in the \hyperlink{subsection.12.11}{Conversion Whitelist}.
+        \item Added the application of the \term{Mown Stalk} bonus to the \hyperlink{subsection.12.11}{Conversion Whitelist}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Added the normalized \term{LP Seed Gauge Points}, \term{Mown Stalk} bonus and \term{Convert} capacity variables to the \hyperlink{subsection.12.16}{Glossary}.
+        \item Updated the minimum number of \term{Sown} \Pinto\ and \term{Rain} definitions in the \hyperlink{subsection.12.16}{Glossary}.
+        \item Removed the fixed per-token \term{LP Seed Gauge Points} maximum and obsolete \term{Convert} capacity variables from the \hyperlink{subsection.12.16}{Glossary}.
+        \item Added a link to the whitepaper for version 1.2.4 and corrected the historical Blight Factor Gauge links in the Whitepaper Version History.
     \end{itemize}
 \end{itemize}
 \end{document}

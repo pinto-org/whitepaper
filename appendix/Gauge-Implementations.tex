@@ -12,7 +12,7 @@
 
 \subsection{Gauge Implementations}
 
-The following \term{Gauge Implementation} is used throughout this whitepaper.
+The following \term{Gauge Implementations} are used throughout this whitepaper.
 
 %%%%%%%%%%%%%%%%%%%%%% Cultivation Factor %%%%%%%%%%%%%%%%%%%%%%
 
@@ -83,5 +83,81 @@ Therefore, we define $\mathfrak{C}_{t}$ as:
     $$
 \end{keepunit}
 
+%%%%%%%%%%%%%%%%%%%%%% Convert Up Bonus Gauge %%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Convert Up Bonus Gauge}\label{sec:convert-up-bonus-gauge}
+
+The maximum PDV capacity for the \term{Mown Stalk} bonus during $t$ is based on (1) $\Delta B_{\overline{t-1}}$, (2) the largest time weighted average excess of \Pinto\ since the last \term{Season} with $0<\Delta B_{\overline{t-1}}$ ($B_t^{\mathfrak{U}}$), such that $B_t^{\mathfrak{U}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, (3) the fraction of that excess used to calculate the capacity, the \term{Convert Capacity Factor} during $t$ ($\mathfrak{U}_t$), such that $\mathfrak{U}_t\in\{j\times10^{-8}\mid j\in\mathbb{N}\}$, (4) the target number of \term{Seasons} to remove that excess through \term{Conversions} ($T_t^{\mathfrak{U}}$), and (5) the minimum value of $L_t^{\mathfrak{U}^{\text{max}}}$ ($L^{\mathfrak{U}^{\text{min}}}$), such that $T_t^{\mathfrak{U}},\ L^{\mathfrak{U}^{\text{min}}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^{+}\}$.
+
+\begin{keepunit}
+We define $B_t^{\mathfrak{U}}$ for a given $\Delta B_{\overline{t-1}}$ and $B_{t-1}^{\mathfrak{U}}$ as:
+
+$$
+B_t^{\mathfrak{U}}=
+\begin{cases}
+0 & \text{if }0<\Delta B_{\overline{t-1}}\\
+\max(-\Delta B_{\overline{t-1}},B_{t-1}^{\mathfrak{U}}) & \text{else}
+\end{cases}
+$$
+\end{keepunit}
+
+The \term{Convert Capacity Factor} during $t$ is based on (1) $\Delta B_{\overline{t-1}}$, (2) $\mathfrak{U}_{t-1}$, (3) the change in the \term{Convert Capacity Factor} ($\Delta\mathfrak{U}_t$), such that $\Delta\mathfrak{U}_t\in\{j\times10^{-8}\mid j\in\mathbb{Z}^{+}\}$, (4) capacity utilization in the previous \term{Season}, (5) changing demand for \term{Conversions} that receive the bonus, (6) the last \term{Mown Stalk} bonus per PDV recorded when $\Delta B_{\overline{t-1}}\leq0$, capacity was at least mostly filled in the previous \term{Season} and demand was steady or increasing ($g_t^{\mathfrak{U}^{*}}$), such that $g_t^{\mathfrak{U}^{*}}\in\{j\times10^{-10}\mid j\in\mathbb{N}\}$, and (7) $g_{t-1}^{\mathfrak{U}}$.
+
+\begin{keepunit}
+We define $\Delta\mathfrak{U}_t$ for a given $R_{t-1}^{W}$, $R^{W^{\text{upper}}}$ and $R^{W^{\text{lower}}}$ as:
+
+$$
+\Delta\mathfrak{U}_t=0.005+\frac{\max(\min(R_{t-1}^{W},R^{W^{\text{upper}}})-R^{W^{\text{lower}}},0)}{R^{W^{\text{upper}}}-R^{W^{\text{lower}}}}\times0.01
+$$
+\end{keepunit}
+
+\begin{keepunit}
+We define $g_t^{\mathfrak{U}^{*}}$ for a given $g_{t-1}^{\mathfrak{U}}$, $\Delta B_{\overline{t-1}}$, capacity utilization in the previous \term{Season}, changing demand for \term{Conversions} that receive the bonus and $g_{t-1}^{\mathfrak{U}^{*}}$ as:
+
+\noindent\makebox[\linewidth][c]{$\displaystyle
+ g_t^{\mathfrak{U}^{*}}=\left\{\begin{array}{@{}l@{\quad}r@{}}
+ g_{t-1}^{\mathfrak{U}} & \text{if }\Delta B_{\overline{t-1}}\leq0\ \&\&\ \text{capacity was at least mostly filled}\ \&\&\ \text{demand is not decreasing}\\[2mm]
+ g_{t-1}^{\mathfrak{U}^{*}} & \text{else}
+ \end{array}\right.
+$}
+\end{keepunit}
+
+\begin{keepunit}
+We define $\mathfrak{U}_t$ as:
+
+\noindent\makebox[\linewidth][c]{$\displaystyle
+ \mathfrak{U}_t=\left\{\begin{array}{@{}l@{\quad}r@{}}
+ 0 & \text{if }0<\Delta B_{\overline{t-1}}\\[2mm]
+ \mathrlap{\min(1,\mathfrak{U}_{t-1}+\Delta\mathfrak{U}_t)} & \text{else if capacity was filled}\\[2mm]
+ & \text{else if capacity was not filled}\ \&\&\ (\text{demand is not decreasing }||\ g_t^{\mathfrak{U}^{*}}\leq g_{t-1}^{\mathfrak{U}})\\[-1mm]
+ \mathrlap{\displaystyle\max\left(0.01,\mathfrak{U}_{t-1}-\frac{0.0001}{\Delta\mathfrak{U}_t}\right)} & \\[3mm]
+ \mathfrak{U}_{t-1} & \text{else}
+ \end{array}\right.
+$}
+\end{keepunit}
+
+\begin{keepunit}
+We define $T_t^{\mathfrak{U}}$ for a given $R_{t-1}^{D}$, $R^{D^{\text{upper}}}$ and $R^{D^{\text{lower}}}$ as:
+
+$$
+T_t^{\mathfrak{U}}=1000-\frac{\max(\min(R_{t-1}^{D},R^{D^{\text{upper}}})-R^{D^{\text{lower}}},0)}{R^{D^{\text{upper}}}-R^{D^{\text{lower}}}}\times750
+$$
+\end{keepunit}
+
+\begin{keepunit}
+Therefore, we define $L_t^{\mathfrak{U}^{\text{max}}}$ for a given $\Delta B_{\overline{t-1}}$, $B_t^{\mathfrak{U}}$, $\mathfrak{U}_t$, $T_t^{\mathfrak{U}}$ and $L^{\mathfrak{U}^{\text{min}}}$ as:
+
+$$
+L_t^{\mathfrak{U}^{\text{max}}}=
+\begin{cases}
+0 & \text{if }0<\Delta B_{\overline{t-1}}\\[1mm]
+\displaystyle\max\left(\frac{B_t^{\mathfrak{U}}\times\mathfrak{U}_t}{T_t^{\mathfrak{U}}},L^{\mathfrak{U}^{\text{min}}}\right) & \text{else}
+\end{cases}
+$$
+\end{keepunit}
+
+$B_t^{\mathfrak{U}}$, $\mathfrak{U}_t$ and $g_t^{\mathfrak{U}^{*}}$ were initialized to $267245.36$, $0.01$ and $0$, respectively, at the time of PI-13 deployment.
+
 \endgroup
+
 \end{document}

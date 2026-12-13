@@ -33,6 +33,8 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Cancel} - Revoke an offer to buy or sell \term{Pods};
     \item[] \term{Conversion} - Exchange one \term{Deposited} $\lambda$ for another within the \term{Silo};
     \item[] \term{Conversion Whitelist} - The whitelist that permissions \term{Conversions} within the \term{Silo};
+    \item[] \term{Convert Capacity Factor} - The fraction of the excess of \Pinto\ used to calculate the maximum PDV capacity for the \term{Mown Stalk} bonus;
+    \item[] \term{Convert Up Bonus Gauge} - The \term{Gauge Implementation} that determines the \term{Mown Stalk} bonus per PDV and its maximum PDV capacity;
     \item[] \term{Crop Ratio} - Determines the ratio between (1) the \term{Seeds} per \Pinto\ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$ and (2) the \term{Seeds} per PDV of the $\lambda$ with the highest \term{LP Seed Gauge Points} per PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$;
     \item[] \term{Crop Scalar} - The value adjusted by the target maintenance mechanism in order to change the \term{Crop Ratio};
     \item[] \term{Cultivation Factor} - The value that causes the \term{Soil} issued to increase, remain unchanged or decrease based on \term{Soil} sales, changing demand for \term{Soil} and the \term{Cultivation Temperature};
@@ -90,7 +92,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Pod Order} - An offer to buy \term{Pods};
     \item[] \term{Pod Rate} - The protocol debt level relative to the \Pinto\ supply;
     \item[] \term{Pods} - The protocol-native debt asset, redeemable for \Pinto1 each once they \term{Ripen};
-    \item[] \term{Raining} - $V < P_{\overline{t-1}}$ and $R_{t-1}^{D} < R^{D^{\text{lower}}}$;
+    \item[] \term{Raining} - $V < P_{\overline{t-1}}$, $R_{t-1}^{D} < R^{D^{\text{lower}}}$ and $R^{W^{*}} \leq R_{t-1}^{W}$;
     \item[] \term{Ripen} - Become \term{Harvestable};
     \item[] \term{Season} - Protocol-native discrete time;
     \item[] \term{Seed} - An illiquid token that \term{Grows} $\frac{1}{10000}$ \term{Stalk} each \term{Season};
@@ -131,6 +133,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $a_{t}$ - The reward for successfully calling the \code{gm} function for $t$;
     \item[] $B$ - The total \Pinto\ supply;
     \item[] $B_{t-1}$ - The \Pinto\ supply at the end of the previous \term{Season};
+    \item[] $B_t^{\mathfrak{U}}$ - The largest time weighted average excess of \Pinto\ since the last \term{Season} with $0<\Delta B_{\overline{t-1}}$;
     \item[] $\Delta B_{\overline{t-1}}$ - The sum of time weighted average shortages or excess of \Pinto\ across liquidity pools on the \term{Minting Whitelist} over the previous \term{Season};
     \item[] $\Delta B_{\Xi-1}^{\text{EMA}}$ - The sum of shortages and excesses of \Pinto\ across liquidity pools on the \term{Minting Whitelist} calculated using the inter-block MEV manipulation resistant instantaneous reserves in Multi Flow \term{Pump};
     \item[] $\Delta B_{\Game}$ - The sum of differences between the optimal number of \Pinto\ and the number of \Pinto\ in each liquidity pool on the \term{Flood Whitelist} in the current transaction;
@@ -140,13 +143,18 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\Delta b_{\overline{t-1}}^{\lambda}$ - The time weighted average shortage or excess of \Pinto\ in $\lambda$ over the previous \term{Season};
     \item[] $\Delta b_{\Game}^{\mathfrak{w}}$ - The excess or shortage of \Pinto\ in a \term{Well} at the end of the current transaction;
     \item[] $\Delta b_{\Game}^{\lambda}$ - The excess or shortage of \Pinto\ in $\lambda$ at the end of the current transaction;
+    \item[] $\Delta b_{\Game}^{\lambda^{\text{cap}}}$ - The shortage or excess of \Pinto\ in $\lambda$ calculated from capped reserves after the \term{Conversion};
+    \item[] $\Delta b_{\Game}^{\lambda^{\text{scaled}}}$ - The post-\term{Conversion} shortage or excess of \Pinto\ in $\lambda$, adjusted for changes in LP token supply;
     \item[] $\Delta b_{<\Game}^{\mathfrak{w}}$ - The excess or shortage of \Pinto\ in a \term{Well} at the beginning of the current transaction;
+    \item[] $\Delta b_{<\Game}^{\lambda}$ - The excess or shortage of \Pinto\ in $\lambda$ at the beginning of the current transaction;
+    \item[] $\Delta b_{<\Game}^{\lambda^{\text{cap}}}$ - The shortage or excess of \Pinto\ in $\lambda$ calculated from capped reserves before the \term{Conversion};
     \item[] $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{LAST}}}$ - The excess or shortage of \Pinto\ in a \term{Well} at the end of the last block;
     \item[] $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}}$ - The excess or shortage of \Pinto\ in a \term{Well} based on the inter-block MEV manipulation resistant instantaneous reserves in the Multi Flow \term{Pump} of the \term{Well};
     \item[] $\Delta b_{\Xi-1}^{\lambda^{\text{EMA}}}$ - The shortage or excess of \Pinto\ in $\lambda$ calculated using the inter-block MEV manipulation resistant instantaneous reserves in Multi Flow \term{Pump};
     \item[] $\Delta b^{\text{MAX}^{\text{b}}}$ - The absolute per \term{Well} minting cap
     \item[] $\Delta b^{\text{MAX}^{\text{m}}}$ - The relative per \term{Well} minting cap;
     \item[] $f^{\Delta b^{*}}$ - The function to determine the magnitude of the movement away from $\Delta b = 0$ given the $\Delta b$ before and after a transaction;
+    \item[] $f^{\Delta b^{\text{toward}}}$ - The function to determine the magnitude of the movement toward $\Delta b=0$ given the $\Delta b$ before and after a \term{Conversion};
     \item[] $\mathbf{C}_{t}$ - The total \term{Seeds} during $t$;
     \item[] $\overline{\mathbf{C}}^{\circ}$ - The initial average \term{Seeds} per PDV issued in the \term{Silo};
     \item[] $\overline{\mathbf{C}}^{\text{min}}$ - The minimum average \term{Seeds} per PDV issued in the \term{Silo};
@@ -154,6 +162,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $C_{t,i}^{\lambda}$ - The number of \term{Seeds} during $t$ for a given $\lambda$ \term{Deposit} \term{Deposited} during $i$;
     \item[] $c_{\circ}^{\lambda}$ - The initial number of \term{Seeds} per PDV of $\lambda$ \term{Deposited};
     \item[] $c_{t}^{\lambda}$ - The \term{Seeds} during $t$ for a given \term{Deposit};
+    \item[] $c_t^{\text{LP}^{\text{max}}}$ - The highest number of \term{Seeds} per PDV among currently \term{Whitelisted} LP tokens during $t$;
     \item[] $\Delta D_{t}$ - The number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season};
     \item[] $D$ - The total number of \term{Unharvestable Pods};
     \item[] $D^{F}$ - The maximum percent of the \Pinto\ supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood};
@@ -164,6 +173,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $E_t^{\text{start}}$ - The Base timestamp of the successful \code{gm} transaction that began $t$;
     \item[] $E_{\Xi}$ - The timestamp of the current block;
     \item[] $E_\Psi$ - The timestamp in which the protocol last \term{Unpaused};
+    \item[] $E^{\mathfrak{U}^{\text{max}}}$ - The period in seconds over which PDV capacity for the \term{Mown Stalk} bonus is released;
     \item[] $E_{t}^{u^{\text{first}}}$ - The Base timestamp of the first \term{Sow} in $t$ such that \Pinto\ are considered \term{Sown} in all \term{Soil};
     \item[] $\Delta E_{t}^{u}$ - The difference in time it took for the \Pinto\ to be \term{Sown} in all \term{Soil} over the previous two \term{Seasons};
     \item[] $\Delta E_{t}^{u^{\text{first}}}$ - The elapsed time until the first \term{Sow} such that \Pinto\ are \term{Sown} in all \term{Soil} in \term{Season} $t$;
@@ -173,8 +183,11 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $F$ - The number of consecutive full \term{Seasons} it must \term{Rain} in order to \term{Flood} at the beginning of the next \term{Season};
     \item[] $G_{t}$ - A \term{Stalkholder's} total \term{Grown Stalk} that can be \term{Mown} during $t$;
     \item[] $g_{t,i,\varkappa^{\lambda}}^{\lambda}$ - The \term{Grown Stalk} from \term{Seeds} from $\lambda$ \term{Deposits} that can be \term{Mown} during $t$ to start earning \Pinto\ seigniorage for a given \term{Deposit} of a \term{Stalkholder} that last \term{Mowed} their \term{Grown Stalk} from $\lambda$ \term{Deposits} in $\varkappa^{\lambda}$;
-    \item[] $g^{\lambda'^{*}}$ - The fraction of \term{Mown Stalk} retained in Generalized \term{Convert};
+    \item[] $g^{\lambda'^{*}}$ - The fraction of \term{Mown Stalk} retained after the Generalized \term{Convert} penalty;
     \item[] $g_t^{\mathfrak{D}}$ - The dynamic \term{Mown Stalk} penalty during $t$;
+    \item[] $g_t^{\mathfrak{U}}$ - The \term{Mown Stalk} bonus per PDV during $t$;
+    \item[] $g_t^{\mathfrak{U}^{*}}$ - The last \term{Mown Stalk} bonus per PDV recorded when $\Delta B_{\overline{t-1}}\leq0$, capacity was at least mostly filled in the previous \term{Season} and demand was steady or increasing;
+    \item[] $\Delta g_t^{\mathfrak{U}}$ - The change in the \term{Mown Stalk} bonus per PDV during $t$;
     \item[] $H_{t}$ - The \term{Maximum Temperature} during $t$;
     \item[] $H_t^{\mathfrak{C}}$ - The \term{Cultivation Temperature} during \term{Season} $t$;
     \item[] $H^{b}$ - Absolute change to the \term{Maximum Temperature};
@@ -189,6 +202,9 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\widehat{k}_t^{\pinto}$ - The \term{Mown Stalk} immediately before applying the penalty for a \Pinto\ to $\mathfrak{w}$ \term{Conversion} in \term{Season} $t$;
     \item[] $\widehat{k}_t^{\mathfrak{w}}$ - The \term{Mown Stalk} retained by the output $\mathfrak{w}$ \term{Deposit} after the penalty for a \Pinto\ to $\mathfrak{w}$ \term{Conversion} in \term{Season} $t$ is applied;
     \item[] $\widehat{k}_t^{\mathfrak{w}^{\mathfrak{D}}}$ - The portion of \term{Mown Stalk} subject to the penalty for a \Pinto\ to $\mathfrak{w}$ \term{Conversion} in \term{Season} $t$;
+    \item[] $\widehat{k}_t^{\mathfrak{U}}$ - The \term{Mown Stalk} before applying the bonus for a \term{Well} LP to \Pinto\ \term{Conversion} in \term{Season} $t$;
+    \item[] $\widehat{k}_t^{\mathfrak{U}^{\text{in}}}$ - The \term{Mown Stalk} before a \term{Well} LP to \Pinto\ \term{Conversion} in \term{Season} $t$;
+    \item[] $\Delta\widehat{k}_t^{\mathfrak{U}}$ - The \term{Mown Stalk} rewarded by the bonus for a \term{Well} LP to \Pinto\ \term{Conversion} in \term{Season} $t$;
     \item[] $\widehat{k}_t^{\lambda^{\text{min}}}$ - The minimum \term{Mown Stalk} required for a given output $\lambda$ \term{Deposit} to not be \term{Germinating} in \term{Season} $t$;
     \item[] $\mathbf{L}_{t}^{\pinto}$ - The total \Pinto\ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$;
     \item[] $\mathbf{L}_{t}^{\lambda}$ - The total PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$;
@@ -196,14 +212,24 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $L_{i}^{\lambda}$ - The total PDV of $Z_{i}^{\lambda}$ when \term{Deposited};
     \item[] $f^{L^{\lambda}}(z^{\lambda})$ - The function to calculate the flash-loan-resistant PDV of a given number of \term{Deposited} $\lambda$;
     \item[] $f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$ - The function to calculate the flash-loan-resistant PDV of a given number of \term{Deposited} $\mathfrak{w}$;
+    \item[] $L^{\pinto}$ - The stored PDV of the output \Pinto\ \term{Deposit};
+    \item[] $L^{\pinto^{\mathfrak{U}}}$ - The PDV eligible for the bonus before applying the \term{Mown Stalk} limit;
     \item[] $L^{\mathfrak{w}}$ - The stored PDV of the output \term{Well} LP \term{Deposit} in a \Pinto\ to \term{Well} LP \term{Conversion};
     \item[] $L^{\mathfrak{w}^{\mathfrak{D}}}$ - The portion of $L^{\mathfrak{w}}$ subject to the \term{Mown Stalk} penalty;
+    \item[] $L_t^{\mathfrak{U}}$ - The PDV capacity released for the \term{Mown Stalk} bonus during $t$;
+    \item[] $L_t^{\mathfrak{U}^{\text{max}}}$ - The maximum PDV capacity for the \term{Mown Stalk} bonus during $t$;
+    \item[] $L^{\mathfrak{U}^{\text{min}}}$ - The minimum value of $L_t^{\mathfrak{U}^{\text{max}}}$;
+    \item[] $l_t^{\mathfrak{U}}$ - The PDV capacity used for the \term{Mown Stalk} bonus during $t$;
+    \item[] $\Delta l_t^{\mathfrak{U}}$ - The capacity used by the bonus for a \term{Well} LP to \Pinto\ \term{Conversion} in \term{Season} $t$;
+    \item[] $\frac{\partial l_t^{\mathfrak{U}}}{\partial t}$ - The rate of change in $l_t^{\mathfrak{U}}$ over the previous two \term{Seasons};
     \item[] $M$ - The total \Pinto\ minted over all \term{Seasons};
     \item[] $M_t^{\mathfrak{D}}$ - The \Pinto\ tracked toward the minting threshold in \term{Season} $t$;
     \item[] $M_t^{\mathfrak{D}^{*}}$ - The minting threshold for the \term{Mown Stalk} penalty in \term{Season} $t$;
     \item[] $M_t^{\mathfrak{D}^{\text{run}}}$ - The amount accumulated to calculate the minting threshold in \term{Season} $t$;
     \item[] $m_{t}$ - The number of \Pinto\ that the protocol mints at the beginning of each \term{Season};
     \item[] $N$ - The total \term{Burnt} \Pinto\ over all \term{Seasons};
+    \item[] $N_{<\Game}^{\lambda}$ - The LP token supply of $\lambda$ before the \term{Conversion};
+    \item[] $N_{\Game}^{\lambda}$ - The LP token supply of $\lambda$ after the \term{Conversion};
     \item[] $P$ - The price;
     \item[] $P_{\overline{t-1}}$ - The inferred liquidity and time weighted average price of \Pinto1 compared to $V$ over the previous \term{Season};
     \item[] $P_{\overline{t-1}}^{\mathfrak{C}}$ - The time weighted average price of \Pinto1 over the previous \term{Season}, capped at $1$, in the \term{Well} whose non-\Pinto\ USD-denominated liquidity, weighted by $f^{\mathscr{W}^{\lambda}}$, is greatest;
@@ -232,11 +258,14 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $S_{t_{q}}^{\text{max}}$ - The \term{Maximum Soil} in interval $q$ of $t$;
     \item[] $S_{t_{q}}^{\text{min}}$ - The \term{Minimum Soil} in interval $q$ of $t$;
     \item[] $\overline{S}^{\text{min}}$ - The minimum \term{Soil} issued when $\Delta B_{\Xi-1}^{\text{EMA}} < 0$ and $\Delta B_{\overline{t-1}} < 0$;
+    \item[] $T_t^{\mathfrak{U}}$ - The target number of \term{Seasons} to remove $B_t^{\mathfrak{U}}$ through \term{Conversions};
     \item[] $t$ - The current \term{Season};
     \item[] $U$ - The total \term{Sown} \Pinto\ over all \term{Seasons};
     \item[] $u$ - The number of \term{Sown} \Pinto;
     \item[] $u_{t}$ - The number of \term{Sown} \Pinto\ during $t$;
-    \item[] $u^{\text{min}}$ - The minimum number of \term{Sown} \Pinto\ below which demand for \term{Soil} is considered decreasing;
+    \item[] $u_t^{\text{min}}$ - The minimum number of \term{Sown} \Pinto\ during the previous \term{Season} below which demand for \term{Soil} is considered decreasing;
+    \item[] $u^{\text{min}^{\text{b}}}$ - The fixed threshold used to calculate $u_t^{\text{min}}$;
+    \item[] $u^{\text{min}^{\text{m}}}$ - The fraction of initial \term{Soil} used to calculate $u_t^{\text{min}}$;
     \item[] $\frac{\partial u_{t}}{\partial t}$ - The rate of change of $u_{t}$ over the previous two \term{Seasons};
     \item[] $\frac{\partial u_{t}}{\partial t}^{\text{lower}}$ - The level below which demand for \term{Soil} is considered decreasing;
     \item[] $\frac{\partial u_{t}}{\partial t}^{\text{upper}}$ - The level above or equal to which demand for \term{Soil} is considered increasing;
@@ -253,14 +282,23 @@ The following variables and terms are used throughout this whitepaper:
 
 \begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
 
-    \item[] $\Delta \mathfrak{B}^\text{max}$ - The maximum change in current $\Delta b$ of (a) $\lambda$, (b) $\lambda'$ and (c) the sum of changes across all $\lambda \in \Lambda$, adjusted for the changes in current supplies of $\lambda$, $\lambda'$ and all $\lambda \in \Lambda$, respectively;
-    \item[] $\Delta \mathfrak{B}^{\text{max}^{\text{LAST}}}$ - The maximum cumulative change in $\Delta b$ of (a) $\lambda$, (b) $\lambda'$ and (c) the sum of cumulative changes across all $\lambda \in \Lambda$, adjusted for the changes in supplies of $\lambda$, $\lambda'$ and all $\lambda \in \Lambda$, respectively, based on and relative to the inter-block MEV manipulation resistant last values in the Multi-Flow \term{Pump} for each $\lambda$ at the end of the previous block;
+    \item[] $\Delta\mathfrak{B}^{\text{max}}$ - The maximum movement away from the value target for a \term{Conversion};
+    \item[] $\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$ - The per-block \term{Convert} capacity penalty;
+    \item[] $\mathfrak{B}^{\text{cap}}$ - The overall \term{Convert} capacity calculated from capped reserves;
+    \item[] $\mathfrak{B}_{\Xi}^{\text{used}}$ - The recorded overall \term{Convert} capacity use in the current block;
+    \item[] $\Delta\mathfrak{B}^{\text{toward}}$ - The overall movement toward the value target for a \term{Conversion};
+    \item[] $\mathfrak{b}^{\lambda^{\text{cap}}}$ - The \term{Convert} capacity for $\lambda$ calculated from capped reserves;
+    \item[] $\mathfrak{b}_{\Xi}^{\lambda^{\text{used}}}$ - The recorded \term{Convert} capacity use for $\lambda$ in the current block;
+    \item[] $\Delta\mathfrak{b}^{\lambda^{\text{cap}}}$ - The capacity penalty for an input or output asset $\lambda$;
+    \item[] $\Delta\mathfrak{b}^{\lambda^{\text{toward}}}$ - The movement toward the value target for an input or output asset $\lambda$;
     \item[] $\mathfrak{C}_{t}$ - The \term{Cultivation Factor} during $t$;
     \item[] $\Delta \mathfrak{C}_{t}$ - The change in \term{Cultivation Factor} during $t$;
     \item[] $\mathfrak{D}_{t}$ - The \term{Blight Factor} during $t$;
     \item[] $\mathfrak{D}^{\text{max}}$ - The maximum \term{Blight Factor};
     \item[] $\mathfrak{K}$ - The lookback period in seconds of $f^{\$^{\lambda'}}(\mathfrak{K})$;
     \item[] $\mathfrak{Q}$ - The number of intervals in the \term{Morning};
+    \item[] $\mathfrak{U}_t$ - The \term{Convert Capacity Factor} during $t$;
+    \item[] $\Delta\mathfrak{U}_t$ - The change in the \term{Convert Capacity Factor} during $t$;
     \item[] $\mathfrak{w}$ - A \term{Well};
     \item[] $\mathfrak{w}_{\Game}^{\pinto^{*}}$ - The optimal number of \Pinto\ in $\mathfrak{w}$ at the end of the current transaction;
     \item[] $\mathfrak{w}_{\Game}^{\pinto}$ - The number of \Pinto\ in $\mathfrak{w}$ at the end of the current transaction;
@@ -278,7 +316,6 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\mathfrak{w}_{\overline{t-1}}^{{\pinto}^{*}}$ - The optimal time weighted average number of \Pinto\ in $\mathfrak{w}$ over the previous \term{Season};
     \item[] $\mathfrak{w}_{\pinto,{t-1}_0,\Game}^{\text{SMA}}$ - The inter-block MEV manipulation resistant TWA \Pinto\ reserves in the Multi Flow \term{Pump} of $\mathfrak{w}$ from the beginning of the previous \term{Season} to the current transaction;
     \item[] $\mathfrak{w}_{\nonpinto,{t-1}_0,\Game}^{\text{SMA}}$ - The inter-block MEV manipulation resistant TWA non-\Pinto\ reserves in the Multi Flow \term{Pump} of $\mathfrak{w}$ from the beginning of the previous \term{Season} to the current transaction;
-    \item[] $\mathfrak{w}_{\Xi-1}^{\text{LAST}^{*}}$ - The maximum remaining \term{Conversions} of $\mathfrak{w}$ permitted before a penalty is accrued;
     \item[] $\mathfrak{w}^{@}$ - The \term{Well} token address;
     \item[] $\mathfrak{w}^{*}$ - The data associated with the \term{Well Function} of $\mathfrak{w}$;
     \item[] $\mathfrak{w}^{\text{min}}$ - The minimum number of $\mathfrak{w}$ received from a \term{Conversion};
@@ -292,16 +329,19 @@ The following variables and terms are used throughout this whitepaper:
 
 \begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
     \item[] $\mathscr{B}^{\lambda^{*}}$ - The optimal percent of \term{Deposited} PDV of $\lambda$;
+    \item[] $\mathscr{B}_t^{\lambda^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda$ relative to the LP tokens with nonzero \term{Deposited} PDV at the beginning of $t$;
     \item[] $\mathscr{B}^{\lambda'^{*}}$ - The optimal percent of \term{Deposited} PDV of $\lambda'$;
+    \item[] $\mathscr{B}^{\lambda}$ - The percent of \term{Deposited} LP PDV of $\lambda$ during $t$;
     \item[] $\mathscr{B}^{\lambda'}$ - The percent of \term{Deposited} PDV of $\lambda'$;
     \item[] $\mathscr{C}_{t}$ - The \term{Crop Ratio} during $t$;
     \item[] $\mathscr{C}^{\text{max}}$ - The maximum \term{Crop Ratio};
     \item[] $\mathscr{C}^{\text{min}}$ - The minimum \term{Crop Ratio};
-    \item[] $\mathscr{C}^{\text{rain}}$ - The \term{Crop Ratio} when it is \term{Raining};
+    \item[] $\mathscr{C}^{\text{rain}}$ - The minimum \term{Crop Ratio} when it is \term{Raining};
     \item[] $\mathscr{F}$ - The \term{Furrow Scalar};
     \item[] $\mathscr{L}_{t}^{\lambda}$ - The \term{LP Seed Gauge Points} of $\lambda$ during $t$;
+    \item[] $\widehat{\mathscr{L}}_{t}^{\lambda}$ - The \term{LP Seed Gauge Points} of $\lambda$ before normalization during $t$;
+    \item[] $\mathscr{L}^{\text{max}}$ - The maximum total \term{LP Seed Gauge Points} used for normalization;
     \item[] $\mathscr{L}_{\circ}^{\lambda}$ - The initial \term{LP Seed Gauge Points} of $\lambda$;
-    \item[] $\mathscr{L}^{\lambda'^{\text{max}}}$ - The maximum \term{LP Seed Gauge Points} of $\lambda'$;
     \item[] $\mathscr{L}^{\lambda'^{\text{close}}}$ - The percent level below which the \term{LP Seed Gauge Points} of $\lambda'$ is considered close to optimal;
     \item[] $\mathscr{L}^{\lambda'^{\text{far}}}$ - The percent level above $\mathscr{L}^{\lambda^{\text{close}}}$ and below which the \term{LP Seed Gauge Points} of $\lambda'$ is considered far from optimal;
     \item[] $\mathscr{L}^{\lambda'^{\text{vfar}}}$ - The percent level above which the \term{LP Seed Gauge Points} of $\lambda'$ is considered very far from optimal;
@@ -332,10 +372,9 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\lambda$ - \Pinto\ and other currently or previously \term{Whitelisted} assets;
     \item[] $\lambda_{\nonpinto,{t-1}_0,\Game}^{\text{SMA}}$ - The inter-block MEV manipulation resistant TWA non-\Pinto\ reserves in the Multi Flow \term{Pump} of $\lambda$ from the beginning of the previous \term{Season} to the current transaction;
     \item[] $\lambda_{\lambda,{t-1}_0,\Game}^{\text{SMA}}$ - The inter-block MEV manipulation resistant TWA number of $\lambda$ LP tokens from the beginning of the previous \term{Season} to the current transaction;
-    \item[] $\lambda_{\Xi-1}^{\text{LAST}^{*}}$ - The maximum remaining \term{Conversions} of $\lambda$ permitted before a penalty is accrued;
     \item[] $\lambda^{\rho}$ - The LP token supply change cap per block set in Multi Flow;
     \item[] $f^{\lambda \rightarrow \lambda'}(z^{\lambda})$ - The function to determine the number of $\lambda'$ received for \term{Converting} a given number of $\lambda$;
-    \item[] $f^{\lambda \rightarrow \lambda'}(z^{\lambda} \rightarrow z^{\lambda'})$ - The function to determine the number of \term{Mown Stalk} burned for \term{Converting} a given number of $\lambda$ to $\lambda'$;
+    \item[] $f^{\lambda \rightarrow \lambda'}(z^{\lambda} \rightarrow z^{\lambda'})$ - The function to determine the number of \term{Mown Stalk} rewarded or burned for \term{Converting} a given number of $\lambda$ to $\lambda'$;
     \item[] $\mu^{\mathfrak{D}}$ - The supply scalar used to increase the minting threshold for the \term{Mown Stalk} penalty;
     \item[] $\sigma$ - A control variable used to calculate the \term{Temperature} during the \term{Morning};
     \item[] $\rho$ - The exchange rate cap per block set in Multi Flow; and
