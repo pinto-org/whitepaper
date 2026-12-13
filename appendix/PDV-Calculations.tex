@@ -24,11 +24,11 @@ The protocol calculates the inter-block MEV manipulation resistant derivative of
     $$
         \frac{\partial \mathfrak{w}}{\partial \pinto} = 
             \code{calcLpTokenSupply(}
-                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}},\ 
+                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}} - 1,\ 
                     \mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}],\ 
                 \mathfrak{w}^{*} \code{)} - 
             \code{calcLpTokenSupply(}
-                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}} - 1,\ 
+                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}},\ 
                     \mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}],\ 
                 \mathfrak{w}^{*} \code{)}
     $$

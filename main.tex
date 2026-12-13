@@ -950,7 +950,7 @@ The protocol requires two $P$ levels to be set: (1) $P^{*}$, the optimal price (
 
 \subsection{Debt Level}\label{sec:debt-level}
 
-The \term{Pod Rate} ($R^{D}$) represents the debt level of the \term{Field} relative to the Pinto supply. It excludes \term{Pods} in the separate \term{Field} used to repay Beanstalk debt (see \hyperlink{subsection.7.11}{Section 7.11}).
+The \term{Pod Rate} ($R^{D}$) represents the protocol debt level relative to the Pinto supply.
 
 The protocol does not consider \term{Burnt} \Pinto, \term{Sown} \Pinto\  nor \term{Unharvestable Pods}, but does consider \term{Harvestable Pods}, as part of the total Pinto supply.
 
@@ -963,7 +963,7 @@ We define the total Pinto supply ($B$) for a given total Pinto minted over all \
 \end{keepunit}
 
 \begin{keepunit}
-We define $R^{D}$ for a given total number of \term{Unharvestable Pods} in the \term{Field} ($D$), such that $D \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, and $B$ as:
+We define $R^{D}$ for a given the total number of \term{Unharvestable Pods} ($D$), such that $D \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$, and $B$ as:
 
     $$
         R^{D} = \frac{D}{B}
@@ -1337,82 +1337,49 @@ We define an optimal state of the protocol as accelerating toward ideal equilibr
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Pinto Supply %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newpage
 \begin{samepage}
 \subsection{Pinto Supply}
 
-At the beginning of each \term{Season}, if $V < P_{\overline{t-1}}$, the protocol increases the Pinto supply based on $\Delta B_{\overline{t-1}}$ in addition to the reward for successfully calling the \code{gm} function. The protocol allocates this additional mint among (1) \term{Stalkholders}, (2) \term{Pod} holders in the \term{Field}, (3) the Pinto development budget\fref{basescan.org/address/0xb0cdb715D8122bd976a30996866Ebe5e51bb18b0} and (4) holders of claims on Beanstalk debt\fref{pinto.money/repay-beanstalk-debt}.
+At the beginning of each \term{Season}, if $V < P_{\overline{t-1}}$, the protocol increases the Pinto supply based on $\Delta B_{\overline{t-1}}$ in addition to the reward for successfully calling the \code{gm} function. Up to 48.5\% of the additional Pinto supply increase is used to pay off \term{Pods}, up to 3\% of the additional Pinto supply increase is distributed to the Pinto development budget\fref{basescan.org/address/0xb0cdb715D8122bd976a30996866Ebe5e51bb18b0} or to repay Beanstalk debt\fref{pinto.money/repay-beanstalk-debt}, and the remainder is distributed to \term{Stalkholders}. If the Pinto supply is less than 1 billion, 3\% is distributed to the Pinto development budget. If the Pinto supply is greater than 1 billion, up to 3\% is distributed to repay Beanstalk debt.
+
 \end{samepage}
 
-\begin{keepunit}
-At the beginning of each \term{Season}, the protocol mints $m_t$ Pinto, such that $m_t \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+}\}$. Except in a \term{Flood} (see \hyperlink{subsection.7.17}{Section 7.17}), we define $m_t$ for a given $\Delta B_{\overline{t-1}}$ and $a_t$ as:
+At the beginning of each \term{Season}, the protocol mints $m_{t}$ Pinto, such that $m_{t} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
+
+We define $m_{t}$ for a given $\Delta B_{\overline{t-1}}$ and $a_{t}$ as:
 
     $$
-        m_t = \text{max}(0,\ \Delta B_{\overline{t-1}}) + a_t
-    $$
-\end{keepunit}
-
-When $0 < \Delta B_{\overline{t-1}}$, part of the additional mint funds the Pinto development budget up to a supply of 1 billion Pinto and Beanstalk repayments thereafter. When the supply crosses 1 billion, the portion up to 1 billion determines the budget weight and the remainder determines the repayment weights.
-
-\begin{keepunit}
-The multiplier for the Pinto development budget during $t$ ($R_t^{\text{budget}}$), such that $R_t^{\text{budget}} \in \{j \times 10^{-18} \mid j \in \mathbb{N}\}$, is based on (1) the Pinto supply above which the protocol allocates part of the additional mint to Beanstalk repayments ($B^{\text{rep}}$), (2) $\Delta B_{\overline{t-1}}$ and (3) the Pinto supply immediately after the additional mint and before the reward for calling \code{gm} ($B_t^{\text{mint}}$), such that $B^{\text{rep}},\ B_t^{\text{mint}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+}\}$.
-
-When $0<\Delta B_{\overline{t-1}}$, we define $R_t^{\text{budget}}$ for a given $B^{\text{rep}}$, $\Delta B_{\overline{t-1}}$ and $B_t^{\text{mint}}$ as:
-
-    $$
-        R_t^{\text{budget}} =
-        \begin{cases}
-           0 & \text{if } B^{\text{rep}} + \Delta B_{\overline{t-1}} < B_t^{\text{mint}} \\[4pt]
-           1 & \text{else if } B_t^{\text{mint}} + \Delta B_{\overline{t-1}}\leq B^{\text{rep}} \\[4pt]
-           10^{-18}\left\lfloor 10^{18}\times
-              \frac{B^{\text{rep}}+\Delta B_{\overline{t-1}}-B_t^{\text{mint}}}{\Delta B_{\overline{t-1}}}\right\rfloor
-              & \text{else}
-        \end{cases}
-    $$
-\end{keepunit}
-
-The multiplier for Beanstalk repayments is $\text{max}(0,\ 1-R_t^{\text{budget}})$. When $B_t^{\text{mint}} < B^{\text{rep}} < B_t^{\text{mint}}+\Delta B_{\overline{t-1}}$, $R_t^{\text{budget}}$ exceeds 1. The budget remains limited to 3\% of the additional mint and no Pinto are allocated to repayments.
-
-The protocol allocates the additional mint in proportion to the following weights:
-
-\begin{enumerate}[topsep=0pt,itemsep=2pt]
-    \item 48.5 for \term{Stalkholders};
-    \item 48.5 for the \term{Field} if any \term{Unharvestable Pods} remain, and 0 otherwise;
-    \item $3\times R_t^{\text{budget}}$ for the Pinto development budget; and
-    \item The weight of each outstanding Beanstalk debt multiplied by $\text{max}(0,\ 1-R_t^{\text{budget}})$.
-\end{enumerate}
-
-The repayment \term{Field}, \term{Silo} and \term{Barn} account for Beanstalk's debts to \term{Pod} holders, depositors and holders of \term{Fertilizer}, respectively. \term{Fertilizer} represents a claim on repayments of debt incurred to recapitalize Beanstalk. Before applying the multiplier, the weights of the outstanding debts are:
-
-\begin{enumerate}[topsep=0pt,itemsep=2pt]
-    \item For the repayment \term{Field}, 1 while both the repayment \term{Silo} and repayment \term{Barn} are owed Pinto, 1.5 once the \term{Barn} is repaid while the \term{Silo} is still owed Pinto and 3 once the \term{Silo} is repaid;
-    \item For the repayment \term{Silo}, 1 while the \term{Barn} is owed Pinto and 1.5 once the \term{Barn} is repaid; and
-    \item For the repayment \term{Barn}, 1.
-\end{enumerate}
-
-The protocol limits the \term{Field} allocation to the number of \term{Unharvestable Pods} remaining and the budget to 3\% of the additional mint. It limits each repayment to the lesser of (1) the outstanding debt and (2) its weight before applying the multiplier, expressed as a percent of the additional mint. The protocol rounds each allocation down to the nearest $10^{-6}$ Pinto. When an allocation exceeds its limit, the protocol fixes it at the limit and divides the remainder among the other recipients in proportion to their weights. It repeats this process until no allocation exceeds its limit.
-
-As configured at PI-15\fref{pinto.money/pi-15} deployment, a positive allocation to the repayment \term{Field} prevents the \code{gm} function call from succeeding. The repayment \term{Barn} cannot receive its allocation. If the call otherwise succeeds, the protocol skips this payment without redistributing it. For the rights of holders of repayment claims, see \hyperlink{subsection.8.5}{Section 8.5}.
-
-\begin{keepunit}
-For each \Pinto1 allocated to the \term{Field}, 1 \term{Pod} becomes \term{Harvestable}. The number of \term{Pods} that \term{Ripen} in the \term{Field} at the beginning of $t$ ($\Delta D_t$) is the sum of (1) the number that \term{Ripen} in a \term{Flood} ($\Delta D_t^F$) and (2) the number of Pinto allocated to the \term{Field} from the additional mint ($\Delta D_t^{\text{mint}}$), such that $\Delta D_t,\ \Delta D_t^F,\ \Delta D_t^{\text{mint}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$. This excludes the repayment \term{Field}.
-
-The protocol calculates $\Delta D_t^F$ before minting Pinto in the \term{Flood}. We define $\Delta D_t^F$ for a given $D$, $B$ and the maximum percent of the Pinto supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood} ($D^F$), such that $D^F\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, as:
-
-    $$
-        \Delta D_t^F =
-        \begin{cases}
-            \text{min}\left(D,\ 10^{-6}\left\lfloor10^6\times B\times D^F\right\rfloor\right) & \text{if } \term{Flooding}\\
-            0 & \text{else}
-        \end{cases}
+        m_{t} = 
+            \text{max}(0,\ \Delta B_{\overline{t-1}}) + a_{t}
     $$
 
-Therefore, we define $\Delta D_t$ for a given $\Delta D_t^F$ and $\Delta D_t^{\text{mint}}$ as:
+The distribution of the additional mint is dependent on $\Delta B_{\overline{t-1}}$, $D$ and $B$. If $0 < \frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000} < D$ (\textit{i.e.}, there are at least $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ \term{Unharvestable Pods}), $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ \term{Pods} \term{Ripen} and become \term{Harvestable}, up to $\frac{\Delta B_{\overline{t-1}}\ \times\ 30}{1000}$ newly minted Pinto are distributed to the Pinto development budget or to repay Beanstalk debt, and the remaining newly minted Pinto are distributed to \term{Stalkholders}. If $0 < D < \frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ (\textit{i.e.}, there are less \term{Unharvestable Pods} than $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$), $D$ \term{Pods} \term{Ripen} and become \term{Harvestable}, up to $\frac{\Delta B_{\overline{t-1}}\ \times\ 30}{1000}$ newly minted Pinto are distributed to the Pinto development budget or to repay Beanstalk debt, and the remaining newly minted Pinto are distributed to \term{Stalkholders}.
+
+In a \term{Flood} (defined below), the number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season} ($\Delta D_{t}$) is based on the maximum percent of the Pinto supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood} ($D^{F}$), such that $\Delta D_{t},\ D^{F} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
+
+\begin{minipage}{\textwidth}
+Therefore, we define $\Delta D_{t}$ for a given $\Delta B_{\overline{t-1}}$, $B$, $D^{F}$ and $D$ as:
 
     $$
-        \Delta D_t = \Delta D_t^F + \Delta D_t^{\text{mint}}
+        \Delta D_{t} =
+            \begin{cases}
+               {\text{min}\left(
+                    \frac{\Delta B_{\overline{t-1}}\ \times\ 485}
+                            {1000} + B \times D^{F},\ 
+                        D\right)}\
+                    & \text{if } \term{Flooding} \\
+
+               {\text{min}\left(
+                    \text{max}\left
+                        (0,\ 
+                        \frac{\Delta B_{\overline{t-1}}\ \times\ 485}
+                                {1000}\right),\ 
+                            D\right)}
+                    & \text{else }   
+            \end{cases}
     $$
-\end{keepunit}
+
+\end{minipage}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Soil Supply %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1837,27 +1804,25 @@ If $V < P_{\overline{t-1}}$, $R_{t-1}^{D} < R^{D^{\text{lower}}}$ and $R^{W^{*}}
 
 \vspace{-0.05cm}
 
-At the beginning of each \term{Season} in which it \term{Floods}, the protocol can mint additional Pinto and sell them directly in the pools on the \term{Flood Whitelist} with a shortage of Pinto at the time of the \term{Flood}. Proceeds from the sale are distributed to \term{Stalkholders} at the beginning of $t$ in proportion to their \term{Stalk} holdings when it began to \term{Rain} that they still have. At the beginning of each \term{Season} in which it \term{Floods}, up to 0.1\% of the Pinto supply worth of \term{Pods} in the \term{Field} \term{Ripen} and become \term{Harvestable}.
+At the beginning of each \term{Season} in which it \term{Floods}, the protocol mints additional Pinto and sells them directly in the pools on the \term{Flood Whitelist} with the highest shortage of Pinto at the end of the previous \term{Season}. Proceeds from the sale are distributed to \term{Stalkholders} at the beginning of $t$ in proportion to their \term{Stalk} holdings when it began to \term{Rain} that they still have. At the beginning of each \term{Season} in which it Floods, up to 0.1\% of the Pinto supply worth of \term{Pods} that grew from Pinto \term{Sown} before it began to \term{Rain} \term{Ripen} and become \term{Harvestable}.
 
 \vspace{-0.05cm}
 
-The number of Pinto minted and sold in a \term{Flood} at the beginning of $t$ ($m_t^{\text{sale}}$), such that $m_t^{\text{sale}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, depends on the sum of differences between the optimal number of Pinto and the number of Pinto in each liquidity pool on the \term{Flood Whitelist} in the current transaction ($\Delta B_{\Game}$), such that $\Delta B_{\Game}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$. When $\Delta B_{\Game}<0$ or no eligible \term{Stalk} remains, $m_t^{\text{sale}}=0$.
-
-Otherwise, the protocol divides the total excess of Pinto in pools above their optimal number of Pinto equally among pools with a shortage, rounding down to the nearest $10^{-6}$ Pinto. Beginning with the smallest shortage, if a pool's share exceeds its shortage, the protocol divides the difference equally among the remaining pools, rounding down each time. The protocol mints and sells into each pool the amount, if any, by which its shortage exceeds its share.
+The number of Pinto that are minted and sold to return the price of \Pinto1 to its value target is calculated from the sum of differences between the optimal number of Pinto and the number of Pinto in each liquidity pool on the \term{Flood Whitelist} in the current transaction ($\Delta B_{\Game}$), such that $\Delta B_{\Game} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$. For each marginal Pinto minted to be sold, the protocol sells it into the pool with the highest shortage of Pinto until all Pinto are sold.
 
 \vspace{-0.05cm}
 
 \begin{keepunit}
-Therefore, in a \term{Flood}, we define $m_{t}$ for a given $\Delta D_t^F$, $a_{t}$, $\Delta B_{\overline{t-1}}$ and $m_t^{\text{sale}}$ as:
+In a \term{Flood}, $m_{t}$ for a given $D$, $B$, $D^{F}$, $a_{t}$, $\Delta B_{\overline{t-1}}$ and $\Delta B_{\Game}$ is:
 
 \vspace{-0.05cm}
 
     $$
         m_{t} = 
-            \Delta D_t^F + 
+            \text{min}(D, B \times D^{F}) + 
             a_{t} + 
             \Delta B_{\overline{t-1}} + 
-            m_t^{\text{sale}}
+            \Delta B_{\Game}
     $$
 
 \vspace{-0.05cm}
@@ -1867,33 +1832,34 @@ Thus, the protocol attempts to regularly cross the price of \Pinto1 over its val
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   Toolshed   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newpage
 \section{Toolshed}
-\vspace{-0.05cm}
+\vspace{0.1cm}
 
 The \term{Toolshed} offers a suite of tools that decrease friction to using the protocol and participating in target maintenance.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Pod Market %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\vspace{-0.05cm}
+\vspace{0.1cm}
 \subsection{Pod Market}
-\vspace{-0.05cm}
+\vspace{0.1cm}
 
 The \term{Pod Market} is a peer-to-peer marketplace that allows \term{Pods} to be bought and sold in a trustless fashion without trading fees. Specifications of the \term{Pod Market} are outside the scope of this whitepaper. For information on the \term{Pod Market}, refer to the Appendix.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Depot %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\vspace{-0.05cm}
+\vspace{0.1cm}
+\enlargethispage{\baselineskip}
+\newpage
 \subsection{Depot}
-\vspace{-0.05cm}
+\vspace{0.1cm}
 
 Complex interactions with Base-native protocols can be tedious, cumbersome and expensive. The \term{Depot} facilitates complex, gas-efficient interactions with other Base-native protocols in a single transaction. Any external protocol with a \term{Pipeline} to the \term{Depot} can be used through the protocol in a single transaction. \term{Pipelines} to the \term{Depot} can be added and removed via the \term{PCM}. The specifications of specific \term{Pipelines} are outside the scope of this whitepaper. For information on the \term{Depot}, refer to the Appendix.
 
 %%%%%%%%%%%%%%%%%%%%%%%% Farm Balances %%%%%%%%%%%%%%%%%%%%%%%%
 
-\vspace{-0.05cm}
+\vspace{0.1cm}
 \subsection{Farm Balances}
-\vspace{-0.05cm}
+\vspace{0.1cm}
 
 \term{Farm Balances} are assets stored on the \term{Farm} that are not \term{Deposited} in the \term{Silo} or locked in \term{Pod Orders}. \term{Farm Balances} enable the protocol to store any ERC-20 token on behalf of a user.
 
@@ -1901,49 +1867,15 @@ All interactions with the protocol that use a user's ERC-20 tokens can use token
 
 %%%%%%%%%%%%%%%%%%%%%%%% Tractor %%%%%%%%%%%%%%%%%%%%%%%%
 
-\vspace{-0.05cm}
+\vspace{0.1cm}
 \subsection{Tractor}
-\vspace{-0.05cm}
+\vspace{0.1cm}
 
 \term{Tractor} is a peer-to-peer transaction marketplace that allows third parties to perform pre-authorized actions through the protocol on behalf of a user. Specifications of \term{Tractor} are outside the scope of this whitepaper.
-
-%%%%%%%%%%%%%%%%%%%%%%%% Beanstalk Repayments %%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{Beanstalk Repayments}\label{sec:beanstalk-repayments}
-
-Three types of transferable claims represent Beanstalk debt. The initial claims are based on balances at Arbitrum block 276,160,746. The number of Pinto allocated to each type of claim is defined in \hyperlink{subsection.7.11}{Section 7.11}.
-
-\subsubsection{Repayment Field}
-
-Beanstalk \term{Pod} holders received \term{Plots} in a separate \term{Field} (the repayment \term{Field}). Its outstanding debt is the number of positions in its own \term{Pod Line} that have yet to become \term{Harvestable}. For each \Pinto1 received, the next \term{Pod} in this \term{Pod Line} becomes \term{Harvestable}. Holders can transfer their \term{Plots} and \term{Harvest} their \term{Harvestable Pods} for \Pinto1 each. No Pinto can be \term{Sown} in the repayment \term{Field}.
-
-\newpage
-\subsubsection{Repayment Silo}
-
-Holders of Beanstalk's Unripe assets received urBDV, an ERC-20 token representing a claim on Pinto based on the Bean-denominated value of those assets if fully recapitalized. Each urBDV entitles its holder to a pro rata share of the Pinto received by the repayment \term{Silo}. The outstanding debt is the number of urBDV issued less the number of Pinto received.
-
-Each time the repayment \term{Silo} receives Pinto, the cumulative number of Pinto per urBDV increases by the number received divided by the urBDV supply. A holder can claim the sum of (1) the Pinto previously credited to them and not yet claimed and (2) the increase in cumulative Pinto per urBDV since their accrued Pinto were last calculated multiplied by the sum of their urBDV \term{Wallet} and \term{Farm Balances}.
-
-Before a transfer of urBDV between wallets, the repayment \term{Silo} credits both parties with the Pinto earned on their respective balances. Previously credited Pinto remain with the holder who earned them. At the time of PI-15 deployment, transfers between \term{Farm Balances} did not update either party's accrued Pinto.
-
-A holder can claim all of their earned Pinto to a recipient's \term{Wallet} or \term{Farm Balance}. A holder who transfers their entire urBDV balance retains any credited Pinto but must hold urBDV again to claim them.
-
-\subsubsection{Repayment Barn}
-
-Holders of Beanstalk \term{Fertilizer} received an equivalent amount of \term{Fertilizer} in the repayment \term{Barn}. Each unit of \term{Fertilizer} earns an equal share of Pinto received by the repayment \term{Barn} until the cumulative number of Pinto per unit reaches the amount specified by its ID. The outstanding debt is the sum of the amounts remaining to be earned by all units of \term{Fertilizer}.
-
-The repayment \term{Barn} divides the Pinto received equally among active units of \term{Fertilizer} until the first ID is fully repaid. It then divides the remaining Pinto among the remaining active units, repeating this process until all of the Pinto are allocated or all of the \term{Fertilizer} is repaid. Any amount too small to divide equally is added to the next repayment.
-
-A holder can claim the Pinto earned by their \term{Fertilizer} for one or more IDs to their \term{Wallet} or \term{Farm Balance}. Before a transfer, the repayment \term{Barn} credits each party's \term{Farm Balance} with the Pinto earned on that party's balance of each ID being transferred.
-
-\subsubsection{Contract Accounts}
-
-An eligible contract acting from its own address on Base can claim its repayment \term{Plots}, urBDV and \term{Fertilizer} together once, specifying a nonzero recipient address. A contract receiving \term{Fertilizer} must be able to receive ERC-1155 tokens. At the time of PI-15 deployment, contracts could not designate a recipient on Base from Ethereum.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   Economics   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \vspace{0.1cm}
-\newpage
 \section{Economics}
 \vspace{0.1cm}
 
@@ -2001,7 +1933,6 @@ There are a wide variety of opportunities Pinto has to compete with for creditor
 
 %%%%%%%%%%%%%%% Low Friction %%%%%%%%%%%%%%%
 
-\newpage
 \subsection{Low Friction}
 
 Minimizing the cost of using Pinto and barriers to the \term{Farm} maximizes utility for users and appeal to creditors. The \term{Depot} realizes the benefits of composability on Base.
@@ -2053,7 +1984,6 @@ The protocol code base and target maintenance mechanism are novel. Neither had b
 
 \vspace{-0.15cm}
 
-\newpage
 A trustless implementation of Pinto has four external dependencies:
 
 \begin{enumerate}[label=(\arabic*)]
@@ -2081,7 +2011,6 @@ The Pinto price oracle contains exposure to risk related to the centralized natu
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   Future Work   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newpage
 \section{Future Work}
 
 Pinto is a work in progress. The following are potential improvements that can be incorporated into Pinto as one or more \term{Pinto Improvements} (see Appendix):
