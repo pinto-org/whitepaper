@@ -98,14 +98,15 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
     
     \item \textbf{Convert Function:} N/A
 
-    \item \textbf{Mown Stalk Reward / Burn Function:} Upon a $\lambda \rightarrow \lambda'$ \term{Conversion} during $t$, the number of \term{Stalk} of the output $\lambda'$ \term{Deposit} initially \term{Deposited} during $i$ ($k_{t,i,t}^{\lambda'}$), such that $k_{t,i,t}^{\lambda'} \in \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$, is calculated to account for (1) the change in PDV of the \term{Deposit} and (2) the fraction of \term{Mown Stalk} retained ($g^{\lambda'^{*}}$), such that $g^{\lambda'^{*}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$.
+    \item \textbf{Mown Stalk Reward / Burn Function:} Upon a $\lambda \rightarrow \lambda'$ \term{Conversion} during $t$, the number of \term{Stalk} of the output $\lambda'$ \term{Deposit} initially \term{Deposited} during $i$ ($k_{t,i,t}^{\lambda'}$), such that $k_{t,i,t}^{\lambda'} \in \{j \times 10^{-16} \mid j \in \mathbb{Z}^{+} \}$, is calculated to account for (1) the change in PDV of the \term{Deposit} and (2) the fraction of \term{Mown Stalk} retained ($g^{\lambda'^{*}}$), such that $g^{\lambda'^{*}} \in \{j/j' \mid j \in \mathbb{N},\ j' \in \mathbb{Z}^{+},\ j\leq j'\}$.
     
     The \term{Mown Stalk} penalty is a function of
     (1) the PDV of the output $\lambda'$ \term{Deposit},
-    (2) the maximum movement away from the value target ($\Delta\mathfrak{B}^{\text{max}}$), and
-    (3) the per-block \term{Convert} capacity penalty ($\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$), such that $\Delta\mathfrak{B}^{\text{max}},\ \Delta\mathfrak{B}^{\text{max}^{\text{LAST}}} \in \{j\times10^{-6}\mid j\in\mathbb{N}\}$.
+    (2) the maximum movement away from the value target ($\Delta\mathfrak{B}^{\text{max}}$),
+    (3) the per-block \term{Convert} capacity penalty ($\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$), and
+    (4) the absolute change in $\Delta b$ from simulating the addition or removal of liquidity ($\Delta b^{\text{sim}}$), such that $\Delta\mathfrak{B}^{\text{max}},\ \Delta\mathfrak{B}^{\text{max}^{\text{LAST}}},\ \Delta b^{\text{sim}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$.
 
-    $\Delta\mathfrak{B}^{\text{max}}$ is based on (1) the movement away from the value target across all currently \term{Whitelisted} \term{Wells}, (2) the movement away from the value target in the input \term{Well}, and (3) the movement away from the value target in the output \term{Well}. Post-\term{Conversion} shortages and excesses are adjusted for changes in LP token supply.
+    $\Delta\mathfrak{B}^{\text{max}}$ is based on (1) movement away from the value target across all currently \term{Whitelisted} \term{Wells}, (2) movement away from the value target in the input \term{Well}, and (3) movement away from the value target in the output \term{Well}. The protocol measures movement in each \term{Well} using its reserves immediately before and after the \term{Conversion}, adjusting for changes in LP token supply.
 
     \begin{keepunit}
     We define the function to determine the magnitude of the movement away from $\Delta b=0$ ($f^{\Delta b^{*}}$), such that $f^{\Delta b^{*}}\colon\{(j,\ j')\times10^{-6}\mid j,\ j'\in\mathbb{Z}\}\rightarrow\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given $\Delta b$ before the \term{Conversion} ($\Delta b_{<\Game}$) and $\Delta b$ after the \term{Conversion} ($\Delta b_{\Game}$), such that $\Delta b_{<\Game},\ \Delta b_{\Game}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$, as:
@@ -141,14 +142,30 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
     $$
     \end{keepunit}
 
-    The protocol uses zero shortages and excesses for \Pinto. For an input \term{Well} no longer on the \term{Deposit Whitelist}, its pre-\term{Conversion} shortage or excess is retained and its adjusted post-\term{Conversion} shortage or excess is zero.
+    The protocol uses zero shortages and excesses for \Pinto. If the input \term{Well} is no longer on the \term{Deposit Whitelist} or its LP token supply is zero after the \term{Conversion}, its pre-\term{Conversion} shortage or excess is retained and its adjusted post-\term{Conversion} shortage or excess is zero.
+
+    \newpage
+    To measure movement across all currently \term{Whitelisted} \term{Wells}, the protocol uses the inter-block MEV manipulation resistant capped reserves in each \term{Well}'s Multi Flow \term{Pump}. We denote the shortage or excess of \Pinto\ in $\lambda$ calculated using these reserves before and after the \term{Conversion} as $\Delta b_{<\Game}^{\lambda^{\text{cap}}}$ and $\Delta b_{\Game}^{\lambda^{\text{cap}}}$, such that $\Delta b_{<\Game}^{\lambda^{\text{cap}}},\ \Delta b_{\Game}^{\lambda^{\text{cap}}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$.
+
+    The protocol uses the \term{Well Function} \code{calcReserveAtRatioSwap} function and the current USD price of the non-\Pinto\ asset to calculate $\Delta b$ for movement and capacity. If the protocol cannot read the reserves, the number of \Pinto\ is less than $\mathfrak{w}^{\text{min}(\pinto)}$ or the \term{Well Function} call fails, the protocol uses $\Delta b=0$ for that \term{Well}. If the protocol cannot obtain a required USD price, the \term{Conversion} fails.
+
+    The protocol adds the change in the sum of shortages and excesses of \Pinto\ measured using each \term{Well}'s reserves, adjusted for changes in LP token supply, to the sum calculated using capped reserves before the \term{Conversion}.
 
     \begin{keepunit}
-    Therefore, we define $\Delta\mathfrak{B}^{\text{max}}$ for a given $f^{\Delta b^{*}}$, $\Delta b_{<\Game}^{\lambda}$ and $\Delta b_{\Game}^{\lambda^{\text{scaled}}}$ for each currently \term{Whitelisted} \term{Well} and the input and output assets as:
+    We define the sum calculated using capped reserves before the \term{Conversion} ($\Delta B_{<\Game}^{\text{cap}}$) and the adjusted sum after the \term{Conversion} ($\Delta B_{\Game}^{\text{adj}}$), such that $\Delta B_{<\Game}^{\text{cap}},\ \Delta B_{\Game}^{\text{adj}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$, as:
+
+    \begin{align*}
+    \Delta B_{<\Game}^{\text{cap}}&=\sum_{\lambda\in\Lambda}\Delta b_{<\Game}^{\lambda^{\text{cap}}}\\
+    \Delta B_{\Game}^{\text{adj}}&=\Delta B_{<\Game}^{\text{cap}}+\sum_{\lambda\in\Lambda}\left(\Delta b_{\Game}^{\lambda^{\text{scaled}}}-\Delta b_{<\Game}^{\lambda}\right)
+    \end{align*}
+    \end{keepunit}
+
+    \begin{keepunit}
+    Therefore, we define $\Delta\mathfrak{B}^{\text{max}}$ for a given $f^{\Delta b^{*}}$, $\Delta B_{<\Game}^{\text{cap}}$, $\Delta B_{\Game}^{\text{adj}}$, $\Delta b_{<\Game}^{\lambda}$, $\Delta b_{\Game}^{\lambda^{\text{scaled}}}$, $\Delta b_{<\Game}^{\lambda'}$ and $\Delta b_{\Game}^{\lambda'^{\text{scaled}}}$ as:
 
     \begin{align*}
     \Delta\mathfrak{B}^{\text{max}}=\max\Bigg(&
-    f^{\Delta b^{*}}\left(\sum_{\lambda\in\Lambda}\Delta b_{<\Game}^{\lambda},\ \sum_{\lambda\in\Lambda}\Delta b_{\Game}^{\lambda^{\text{scaled}}}\right),\\
+    f^{\Delta b^{*}}\left(\Delta B_{<\Game}^{\text{cap}},\ \Delta B_{\Game}^{\text{adj}}\right),\\
     &f^{\Delta b^{*}}\left(\Delta b_{<\Game}^{\lambda},\ \Delta b_{\Game}^{\lambda^{\text{scaled}}}\right)
     +f^{\Delta b^{*}}\left(\Delta b_{<\Game}^{\lambda'},\ \Delta b_{\Game}^{\lambda'^{\text{scaled}}}\right)\Bigg)
     \end{align*}
@@ -168,21 +185,31 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
     $$
     \end{keepunit}
 
+    \newpage
+    \begin{keepunit}
     We define the overall movement toward the value target ($\Delta\mathfrak{B}^{\text{toward}}$) and the movement toward the value target for an input or output asset $\lambda$ ($\Delta\mathfrak{b}^{\lambda^{\text{toward}}}$), such that $\Delta\mathfrak{B}^{\text{toward}},\ \Delta\mathfrak{b}^{\lambda^{\text{toward}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, as:
 
     \begin{align*}
-    \Delta\mathfrak{B}^{\text{toward}}&=f^{\Delta b^{\text{toward}}}\left(\sum_{\lambda\in\Lambda}\Delta b_{<\Game}^{\lambda},\ \sum_{\lambda\in\Lambda}\Delta b_{\Game}^{\lambda^{\text{scaled}}}\right)\\
+    \Delta\mathfrak{B}^{\text{toward}}&=f^{\Delta b^{\text{toward}}}\left(\Delta B_{<\Game}^{\text{cap}},\ \Delta B_{\Game}^{\text{adj}}\right)\\
     \Delta\mathfrak{b}^{\lambda^{\text{toward}}}&=f^{\Delta b^{\text{toward}}}\left(\Delta b_{<\Game}^{\lambda},\ \Delta b_{\Game}^{\lambda^{\text{scaled}}}\right)
     \end{align*}
 
-    The \term{Convert} capacities are calculated using the inter-block MEV manipulation resistant capped reserves in each \term{Well}'s Multi Flow \term{Pump}. We denote the shortage or excess calculated using those reserves before and after the \term{Conversion} as $\Delta b_{<\Game}^{\lambda^{\text{cap}}}$ and $\Delta b_{\Game}^{\lambda^{\text{cap}}}$, such that $\Delta b_{<\Game}^{\lambda^{\text{cap}}},\ \Delta b_{\Game}^{\lambda^{\text{cap}}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$.
+    \end{keepunit}
 
     \begin{keepunit}
     We define the overall capacity ($\mathfrak{B}^{\text{cap}}$) and capacity for $\lambda$ ($\mathfrak{b}^{\lambda^{\text{cap}}}$), such that $\mathfrak{B}^{\text{cap}},\ \mathfrak{b}^{\lambda^{\text{cap}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, as:
 
     $$
-    \mathfrak{B}^{\text{cap}}=\left|\sum_{\lambda\in\Lambda}\Delta b_{<\Game}^{\lambda^{\text{cap}}}\right|,\qquad
+    \mathfrak{B}^{\text{cap}}=\left|\Delta B_{<\Game}^{\text{cap}}\right|,\qquad
     \mathfrak{b}^{\lambda^{\text{cap}}}=\left|\Delta b_{\Game}^{\lambda^{\text{cap}}}\right|
+    $$
+    \end{keepunit}
+
+    \begin{keepunit}
+    For \term{Conversions} of \term{Deposited} \Pinto\ to \term{Deposited} LP tokens and vice versa, excluding Generalized \term{Convert}, the protocol calculates the overall capacity using capped reserves after the \term{Conversion}. In this case, we define $\mathfrak{B}^{\text{cap}}$ as:
+
+    $$
+    \mathfrak{B}^{\text{cap}}=\left|\sum_{\lambda\in\Lambda}\Delta b_{\Game}^{\lambda^{\text{cap}}}\right|
     $$
     \end{keepunit}
 
@@ -209,20 +236,50 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
     $$
     \end{keepunit}
 
+    \begin{keepunit}
     Upon each successful \term{Conversion}, the protocol updates $\mathfrak{B}_{\Xi}^{\text{used}}$ and $\mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}$ for each input or output \term{Well} $\mathfrak{w}$ as follows. The sum counts the input and output separately if both are the same \term{Well}.
 
     \begin{align*}
-    \mathfrak{B}_{\Xi}^{\text{used}}&=2\mathfrak{B}_{\Xi}^{\text{used}}+\Delta\mathfrak{B}^{\text{toward}}\\
+    \mathfrak{B}_{\Xi}^{\text{used}}&=\mathfrak{B}_{\Xi}^{\text{used}}+\Delta\mathfrak{B}^{\text{toward}}\\
     \mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}&=\mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}+
-    \sum_{\substack{x\in(\lambda,\lambda')\\x=\mathfrak{w},\ 0<\Delta\mathfrak{b}^{x^{\text{toward}}}}}
-    \left(\mathfrak{b}_{\Xi}^{\mathfrak{w}^{\text{used}}}+\Delta\mathfrak{b}^{x^{\text{toward}}}\right)
+    \sum_{x\in(\lambda,\lambda'),\ x=\mathfrak{w}}
+    \Delta\mathfrak{b}^{x^{\text{toward}}}
     \end{align*}
+    \end{keepunit}
+
+    \newpage
+    When $\lambda=\lambda'$, $\Delta b^{\text{sim}}=0$. Otherwise, the protocol simulates the change in the number of \Pinto\ in a \term{Well} using its capped reserves after the \term{Conversion}, keeping its non-\Pinto\ reserves unchanged.
+
+    When \term{Converting} \term{Deposited} \Pinto\ to \term{Deposited} LP tokens, the protocol adds the number of \Pinto\ \term{Converted} to the capped \Pinto\ reserves in the output \term{Well}.
+
+    When \term{Converting} \term{Deposited} LP tokens to a different asset, the protocol calculates the LP token supply of the input \term{Well} from its capped reserves using the \term{Well Function} \code{calcLpTokenSupply} function. The number of LP tokens \term{Converted} must be less than this supply. The protocol subtracts the number of LP tokens \term{Converted} from this supply and calculates the number of \Pinto\ remaining in the input \term{Well} using the \term{Well Function} \code{calcReserve} function.
 
     \begin{keepunit}
-    We define the fraction of \term{Mown Stalk} retained for a given $f^{L^{\lambda'}}(z^{\lambda'})$, $\Delta\mathfrak{B}^{\text{max}}$ and $\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$ as:
+    The shortage or excess of \Pinto\ in the \term{Well} before the simulated change ($\Delta b_{<\Game}^{\text{liq}}$) and after the simulated change ($\Delta b_{\Game}^{\text{liq}}$), such that $\Delta b_{<\Game}^{\text{liq}},\ \Delta b_{\Game}^{\text{liq}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$, are each calculated by subtracting the number of \Pinto\ in the \term{Well} from the optimal number of \Pinto\ returned by the \term{Well Function} \code{calcReserveAtRatioLiquidity} function using the current USD price of the non-\Pinto\ asset. The simulation requires the capped reserves, a valid price and at least $\mathfrak{w}^{\text{min}(\pinto)}$ \Pinto\ both before and after the simulated change. If the simulation fails, the \term{Conversion} fails.
+
+    For $\lambda\neq\lambda'$, we define $\Delta b^{\text{sim}}$ as:
 
     $$
-    g^{\lambda'^{*}}=\frac{\max\left(f^{L^{\lambda'}}(z^{\lambda'})-\max\left(\Delta\mathfrak{B}^{\text{max}},\ \Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}\right),\ 0\right)}{f^{L^{\lambda'}}(z^{\lambda'})}
+    \Delta b^{\text{sim}}=\left|\Delta b_{\Game}^{\text{liq}}-\Delta b_{<\Game}^{\text{liq}}\right|
+    $$
+    \end{keepunit}
+
+    \begin{keepunit}
+    We define the portion of the output PDV subject to the 100\% \term{Mown Stalk} penalty ($L^{\lambda'^{\text{pen}}}$), such that $L^{\lambda'^{\text{pen}}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given $f^{L^{\lambda'}}(z^{\lambda'})$, $\Delta\mathfrak{B}^{\text{max}}$, $\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$ and $\Delta b^{\text{sim}}$ as:
+
+    $$
+    \makebox[\linewidth][c]{$\displaystyle L^{\lambda'^{\text{pen}}}=\begin{cases}
+    \displaystyle\min\left(f^{L^{\lambda'}}(z^{\lambda'}),\ 10^{-6}\left\lfloor\frac{10^6 f^{L^{\lambda'}}(z^{\lambda'})\times\max\left(\Delta\mathfrak{B}^{\text{max}},\ \Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}\right)}{\Delta b^{\text{sim}}}\right\rfloor\right)&\multicolumn{1}{r}{\text{if }0<\Delta b^{\text{sim}}}\\[2mm]
+    0&\multicolumn{1}{r}{\text{else}}
+    \end{cases}$}
+    $$
+    \end{keepunit}
+
+    \begin{keepunit}
+    We define the fraction of \term{Mown Stalk} retained for a given $f^{L^{\lambda'}}(z^{\lambda'})$ and $L^{\lambda'^{\text{pen}}}$ as:
+
+    $$
+    g^{\lambda'^{*}}=\frac{f^{L^{\lambda'}}(z^{\lambda'})-L^{\lambda'^{\text{pen}}}}{f^{L^{\lambda'}}(z^{\lambda'})}
     $$
     \end{keepunit}
 
@@ -270,6 +327,7 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 
+\newpage
 \subsubsection{\Pinto\ $\rightarrow$ $\mathfrak{w}$}
 
 \begin{enumerate}
@@ -345,6 +403,7 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
 
 %%%%%%%%%%%%%%%%%%%%%%% Well LP to Pinto %%%%%%%%%%%%%%%%%%%%%%%
 
+\newpage
 \subsubsection{$\mathfrak{w}$ $\rightarrow$ \Pinto}
 
 \begin{enumerate}

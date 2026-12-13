@@ -64,11 +64,11 @@ The protocol calculates $\Delta b_{\Game}^{\mathfrak{w}}$ for a given $\mathfrak
 
 \subsubsection{$\Delta B_{\Game}$}
 
-The protocol calculates $\Delta B_{\Game}$ for a given shortage or excess of Pinto in $\lambda$ at the end of the current transaction ($\Delta b_{\Game}^{\lambda}$), such that $\Delta b_{\Game}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, $\forall \lambda \in$ \term{Minting Whitelist}, as:
+The protocol calculates $\Delta B_{\Game}$ for a given shortage or excess of Pinto in $\lambda$ at the end of the current transaction ($\Delta b_{\Game}^{\lambda}$), such that $\Delta b_{\Game}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{Z} \}$, $\forall \lambda \in$ \term{Flood Whitelist}, as:
 
     $$
         \Delta B_{\Game} = 
-            \sum_{\lambda \in \Lambda} 
+            \sum_{\lambda \in \text{Flood Whitelist}} 
                     \Delta b_{\Game}^{\lambda}
     $$
 

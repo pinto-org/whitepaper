@@ -48,6 +48,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] ETH - Ether;
     \item[] \term{Farm} - Where Pinto target maintenance and use of Pinto take place;
     \item[] \term{Farm Balances} - Assets stored on the \term{Farm} that are not \term{Deposited} in the \term{Silo} or locked in \term{Pod Orders};
+    \item[] \term{Fertilizer} - A transferable claim on repayments of debt incurred to recapitalize Beanstalk;
     \item[] \term{Field} - The protocol-native credit facility;
     \item[] FIFO - First in, first out;
     \item[] \term{Fill} - Match an outstanding offer to buy or sell \term{Pods};
@@ -86,14 +87,17 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Pipeline} - A connection between the protocol and another Base-native protocol via the \term{Depot}};
     \item[] \term{Plant} - Turn \term{Seeds} associated with \term{Earned} \Pinto\ into \term{Seeds} by \term{Depositing} the \term{Earned} \Pinto\ in the current \term{Season};
     \item[] \term{Plantable Seeds} - \term{Seeds} that can be \term{Planted};
-    \item[] \term{Plot} - A group of consecutive \term{Pods} issued together;
+    \item[] \term{Plot} - A group of consecutive \term{Pods};
     \item[] \term{Pod Line} - The order of \term{Pods} that will become \term{Harvestable};
     \item[] \term{Pod Listing} - An offer to sell \term{Pods};
     \item[] \term{Pod Market} - A protocol-native marketplace for buying and selling \term{Pods};
     \item[] \term{Pod Order} - An offer to buy \term{Pods};
-    \item[] \term{Pod Rate} - The protocol debt level relative to the \Pinto\ supply;
+    \item[] \term{Pod Rate} - The debt level of the \term{Field} relative to the \Pinto\ supply, excluding the repayment \term{Field};
     \item[] \term{Pods} - The protocol-native debt asset, redeemable for \Pinto1 each once they \term{Ripen};
     \item[] \term{Raining} - $V < P_{\overline{t-1}}$, $R_{t-1}^{D} < R^{D^{\text{lower}}}$ and $R^{W^{*}} \leq R_{t-1}^{W}$;
+    \item[] Repayment \term{Barn} - The facility for repaying holders of \term{Fertilizer};
+    \item[] Repayment \term{Field} - The separate \term{Field} used to repay Beanstalk \term{Pod} holders;
+    \item[] Repayment \term{Silo} - The facility for repaying holders of urBDV;
     \item[] \term{Ripen} - Become \term{Harvestable};
     \item[] \term{Season} - Protocol-native discrete time;
     \item[] \term{Seed} - An illiquid token that \term{Grows} $\frac{1}{10000}$ \term{Stalk} each \term{Season};
@@ -120,6 +124,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Unpause} - Resume accepting \code{gm} function calls;
     \item[] \term{Unpaused} - The protocol has resumed accepting \code{gm} function calls;
     \item[] UoA - Unit of account;
+    \item[] urBDV - A transferable claim on Beanstalk \term{Silo} repayments based on the fully recapitalized Bean-denominated value of Unripe assets;
     \item[] USD - US Dollar;
     \item[] \term{Wallet Balances} - Assets stored in users' wallets;
     \item[] \term{Withdraw} - Remove from the \term{Silo}; and
@@ -130,14 +135,18 @@ The following variables and terms are used throughout this whitepaper:
 
 \subsubsection{Latin Alphabet Variables}
 
-\begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
+\begin{itemize}[topsep=0pt, itemsep=1.6pt,leftmargin=16pt]
     \item[] $a_{t}$ - The reward for successfully calling the \code{gm} function for $t$;
     \item[] $B$ - The total \Pinto\ supply;
     \item[] $B_{t-1}$ - The \Pinto\ supply at the end of the previous \term{Season};
+    \item[] $B_t^{\text{mint}}$ - The \Pinto\ supply immediately after the additional mint and before the reward for calling \code{gm};
+    \item[] $B^{\text{rep}}$ - The \Pinto\ supply above which the protocol allocates part of the additional mint to Beanstalk repayments;
     \item[] $B_t^{\mathfrak{U}}$ - The largest time weighted average excess of \Pinto\ since the last \term{Season} with $0<\Delta B_{\overline{t-1}}$;
     \item[] $\Delta B_{\overline{t-1}}$ - The sum of time weighted average shortages or excess of \Pinto\ across liquidity pools on the \term{Minting Whitelist} over the previous \term{Season};
     \item[] $\Delta B_{\Xi-1}^{\text{EMA}}$ - The sum of shortages and excesses of \Pinto\ across liquidity pools on the \term{Minting Whitelist} calculated using the inter-block MEV manipulation resistant instantaneous reserves in Multi Flow \term{Pump};
     \item[] $\Delta B_{\Game}$ - The sum of differences between the optimal number of \Pinto\ and the number of \Pinto\ in each liquidity pool on the \term{Flood Whitelist} in the current transaction;
+    \item[] $\Delta B_{<\Game}^{\text{cap}}$ - The sum of shortages and excesses of \Pinto\ across currently \term{Whitelisted} \term{Wells} calculated using capped reserves before the \term{Conversion};
+    \item[] $\Delta B_{\Game}^{\text{adj}}$ - The sum of shortages and excesses of \Pinto\ calculated using capped reserves before the \term{Conversion}, adjusted for the change in shortages and excesses across currently \term{Whitelisted} \term{Wells} during the \term{Conversion};
     \item[] $\Delta B^{\text{MAX}^{\text{b}}}$ - The total absolute minting cap;
     \item[] $\Delta B^{\text{MAX}^{\text{m}}}$ - The total relative minting cap;
     \item[] $\Delta b_{\overline{t-1}}^{\mathfrak{w}}$ - The time weighted average shortage or excess of \Pinto\ in a \term{Well} over the previous \term{Season};
@@ -149,6 +158,9 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\Delta b_{<\Game}^{\mathfrak{w}}$ - The excess or shortage of \Pinto\ in a \term{Well} at the beginning of the current transaction;
     \item[] $\Delta b_{<\Game}^{\lambda}$ - The excess or shortage of \Pinto\ in $\lambda$ at the beginning of the current transaction;
     \item[] $\Delta b_{<\Game}^{\lambda^{\text{cap}}}$ - The shortage or excess of \Pinto\ in $\lambda$ calculated from capped reserves before the \term{Conversion};
+    \item[] $\Delta b_{<\Game}^{\text{liq}}$ - The shortage or excess of \Pinto\ in the \term{Well} before the simulated addition or removal of liquidity;
+    \item[] $\Delta b_{\Game}^{\text{liq}}$ - The shortage or excess of \Pinto\ in the \term{Well} after the simulated addition or removal of liquidity;
+    \item[] $\Delta b^{\text{sim}}$ - The absolute change in $\Delta b$ from simulating the addition or removal of liquidity;
     \item[] $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{LAST}}}$ - The excess or shortage of \Pinto\ in a \term{Well} at the end of the last block;
     \item[] $\Delta b_{\Xi-1}^{\mathfrak{w}^{\text{EMA}}}$ - The excess or shortage of \Pinto\ in a \term{Well} based on the inter-block MEV manipulation resistant instantaneous reserves in the Multi Flow \term{Pump} of the \term{Well};
     \item[] $\Delta b_{\Xi-1}^{\lambda^{\text{EMA}}}$ - The shortage or excess of \Pinto\ in $\lambda$ calculated using the inter-block MEV manipulation resistant instantaneous reserves in Multi Flow \term{Pump};
@@ -164,8 +176,10 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $c_{\circ}^{\lambda}$ - The initial number of \term{Seeds} per PDV of $\lambda$ \term{Deposited};
     \item[] $c_{t}^{\lambda}$ - The \term{Seeds} during $t$ for a given \term{Deposit};
     \item[] $c_t^{\text{LP}^{\text{max}}}$ - The highest number of \term{Seeds} per PDV among currently \term{Whitelisted} LP tokens during $t$;
-    \item[] $\Delta D_{t}$ - The number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season};
-    \item[] $D$ - The total number of \term{Unharvestable Pods};
+    \item[] $\Delta D_{t}$ - The number of \term{Pods} that \term{Ripen} in the \term{Field} at the beginning of $t$, excluding the repayment \term{Field};
+    \item[] $\Delta D_t^F$ - The number of \term{Pods} that \term{Ripen} in the \term{Field} as a result of a \term{Flood} at the beginning of $t$;
+    \item[] $\Delta D_t^{\text{mint}}$ - The number of \Pinto\ allocated to the \term{Field} from the additional mint at the beginning of $t$;
+    \item[] $D$ - The total number of \term{Unharvestable Pods} in the \term{Field}, excluding the repayment \term{Field};
     \item[] $D^{F}$ - The maximum percent of the \Pinto\ supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood};
     \item[] $D^{\text{ref}^{\text{max}}}$ - The maximum total number of bonus \term{Pods} issued for all referrals;
     \item[] $d$ - The number of \term{Pods} that \term{Yield} from a given number of \term{Sown} \Pinto;
@@ -218,6 +232,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $L^{\pinto^{\mathfrak{U}}}$ - The PDV eligible for the bonus before applying the \term{Mown Stalk} limit;
     \item[] $L^{\mathfrak{w}}$ - The stored PDV of the output \term{Well} LP \term{Deposit} in a \Pinto\ to \term{Well} LP \term{Conversion};
     \item[] $L^{\mathfrak{w}^{\mathfrak{D}}}$ - The portion of $L^{\mathfrak{w}}$ subject to the \term{Mown Stalk} penalty;
+    \item[] $L^{\lambda'^{\text{pen}}}$ - The portion of the output PDV subject to the 100\% \term{Mown Stalk} penalty;
     \item[] $L_t^{\mathfrak{U}}$ - The PDV capacity released for the \term{Mown Stalk} bonus during $t$;
     \item[] $L_t^{\mathfrak{U}^{\text{max}}}$ - The maximum PDV capacity for the \term{Mown Stalk} bonus during $t$;
     \item[] $L^{\mathfrak{U}^{\text{min}}}$ - The minimum value of $L_t^{\mathfrak{U}^{\text{max}}}$;
@@ -229,6 +244,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $M_t^{\mathfrak{D}^{*}}$ - The minting threshold for the \term{Mown Stalk} penalty in \term{Season} $t$;
     \item[] $M_t^{\mathfrak{D}^{\text{run}}}$ - The amount accumulated to calculate the minting threshold in \term{Season} $t$;
     \item[] $m_{t}$ - The number of \Pinto\ that the protocol mints at the beginning of each \term{Season};
+    \item[] $m_t^{\text{sale}}$ - The number of \Pinto\ minted and sold in a \term{Flood} at the beginning of $t$;
     \item[] $N$ - The total \term{Burnt} \Pinto\ over all \term{Seasons};
     \item[] $N_{<\Game}^{\lambda}$ - The LP token supply of $\lambda$ before the \term{Conversion};
     \item[] $N_{\Game}^{\lambda}$ - The LP token supply of $\lambda$ after the \term{Conversion};
@@ -240,6 +256,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $P^{\text{upper}}$ - A level above which price is considered excessively high;
     \item[] $Q$ - The length of each interval of the \term{Morning} in seconds; 
     \item[] $q$ - The current interval of $t$;
+    \item[] $R_t^{\text{budget}}$ - The multiplier for the Pinto development budget during $t$;
     \item[] $R^{D}$ - The \term{Pod Rate};
     \item[] $R_{t-1}^{D}$ - The \term{Pod Rate} at the end of the previous \term{Season};
     \item[] $R^{D^{*}}$ - An optimal level of debt;
@@ -283,6 +300,7 @@ The following variables and terms are used throughout this whitepaper:
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% Mathfrak Style Latin Alphabet Variables %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\newpage
 \subsubsection{Mathfrak Style Latin Alphabet Variables}
 
 \begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
@@ -391,6 +409,7 @@ The following variables and terms are used throughout this whitepaper:
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% Glyph Variant Greek Alphabet Variables %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\newpage
 \subsubsection{Glyph Variant Greek Alphabet Variables}
 
 \begin{itemize}[topsep=0pt, itemsep=0.5pt,leftmargin=16pt]
