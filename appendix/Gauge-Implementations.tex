@@ -42,7 +42,7 @@ We define the maximum amount of \term{Soil} remaining for Pinto to be considered
 \end{keepunit}
 
 \begin{keepunit}
-The protocol considers most \term{Soil} sold after the first \term{Sow} in \term{Season} $t$ that leaves at least $S_t^{\text{all}}$ and at most $S_t^{\text{most}}$ \term{Soil} remaining, measured at the \term{Maximum Temperature}.
+The protocol considers most \term{Soil} sold after the first \term{Sow} in \term{Season} $t$ that leaves at least $S_t^{\text{all}}$ and at most $S_t^{\text{most}}$ \term{Soil} remaining, measured at the \term{Maximum Temperature}. The protocol considers all \term{Soil} sold when a \term{Sow} leaves less than $S_t^{\text{all}}$ \term{Soil} remaining, measured at the \term{Maximum Temperature}, or exactly $S_t^{\text{all}}$ if most \term{Soil} was already considered sold in that \term{Season} or the \term{Sow} results in a bonus \term{Plot} (see \hyperref[sec:demand-for-soil]{Section~\ref*{sec:demand-for-soil}}).
 
 \begin{figure}[H]
     \centering
@@ -157,6 +157,27 @@ $$
 \end{keepunit}
 
 $B_t^{\mathfrak{U}}$, $\mathfrak{U}_t$ and $g_t^{\mathfrak{U}^{*}}$ were initialized to $267245.36$, $0.01$ and $0$, respectively, at the time of PI-13 deployment.
+
+%%%%%%%%%%%%%%%%%%%%%% LP Distribution Gauge %%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{LP Distribution Gauge}\label{sec:lp-distribution-gauge}
+
+At the time of PI-14\fref{pinto.money/pi-14} deployment (\textit{i.e.}, $t=10217$), the optimal percent of \term{Deposited} LP PDV of PINTO:cbETH LP tokens ($\varphi$) was 33.333333\% and that of PINTO:wstETH LP tokens ($\varsigma$) was 0\%.
+
+At the beginning of each \term{Season}, after the \term{Seed Gauge System} runs, the \term{LP Distribution Gauge} decreases $\mathscr{B}^{\varphi^{*}}$ toward 0\% and increases $\mathscr{B}^{\varsigma^{*}}$ toward 33.333333\%. Each percentage changes by at most $\Delta\mathscr{B}$, such that $\Delta\mathscr{B}\in\{j\times10^{-8}\mid j\in\mathbb{Z}^{+}\}$.
+
+\begin{keepunit}
+Therefore, we define the optimal percent of \term{Deposited} LP PDV of $\varphi$ after the adjustment ($\widetilde{\mathscr{B}}^{\varphi^{*}}$) and of $\varsigma$ after the adjustment ($\widetilde{\mathscr{B}}^{\varsigma^{*}}$), such that $\widetilde{\mathscr{B}}^{\varphi^{*}},\ \widetilde{\mathscr{B}}^{\varsigma^{*}} \in \{j\times 10^{-8}\mid j\in\mathbb{N}\}$, for a given $\mathscr{B}^{\varphi^{*}}$, $\Delta\mathscr{B}$ and $\mathscr{B}^{\varsigma^{*}}$ as:
+
+$$
+\begin{aligned}
+\widetilde{\mathscr{B}}^{\varphi^{*}} &= \max\left(0,\ \mathscr{B}^{\varphi^{*}} - \Delta\mathscr{B}\right)\\[2mm]
+\widetilde{\mathscr{B}}^{\varsigma^{*}} &= \min\left(0.33333333,\ \mathscr{B}^{\varsigma^{*}} + \Delta\mathscr{B}\right)
+\end{aligned}
+$$
+
+With the initial optimal percentages and $\Delta\mathscr{B}$, both targets are reached after 360 successful adjustments. If both targets have already been reached at the beginning of an update, the protocol deactivates the \term{LP Distribution Gauge}.
+\end{keepunit}
 
 \endgroup
 

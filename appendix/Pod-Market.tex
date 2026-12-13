@@ -11,6 +11,8 @@
 
 The \term{Pod Market} is a peer-to-peer marketplace that allows \term{Pods} to be bought and sold in a trustless fashion without trading fees.
 
+Multiple \term{Pod Orders} or multiple \term{Pod Listings} can be created, \term{Filled} or \term{Cancelled} in a single transaction. Each batch consists of one type of operation. The protocol processes the operations in order. If any operation fails, the entire batch fails.
+
 %%%%%%%%%%%%%%%%%%%%%%%% Pod Orders %%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsubsection{Pod Orders}
@@ -27,11 +29,13 @@ A \term{Pod Order} has four inputs:
 
 A \term{Pod Order} can be \term{Cancelled} at any time until it is entirely \term{Filled}. To facilitate instant clearance, Pinto are locked in a \term{Pod Order} until it is entirely \term{Filled} or \term{Cancelled}. Pinto can only be locked in a single \term{Pod Order} at a time.
 
+When creating a batch of \term{Pod Orders}, the protocol requests the total number of Pinto for all of the \term{Pod Orders} in a single payment. When \term{Filling} or \term{Cancelling} a batch of \term{Pod Orders}, the recipient receives all of the Pinto in either their \term{Farm Balance} or their \term{Wallet Balance}.
+
 %%%%%%%%%%%%%%%%%%%%%%%% Pod Listings %%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsubsection{Pod Listings}
 
-\term{Pods} that \term{Yield} from Pinto that were \term{Sown} from a single call of the \code{sow} function form a \term{Plot}. Anyone with a \term{Plot} can \term{List} a whole or partial \term{Plot} to be sold for Pinto.
+Anyone with a \term{Plot} can \term{List} a whole or partial \term{Plot} to be sold for Pinto.
 
 A \term{Pod Listing} has six inputs: 
 
@@ -45,6 +49,8 @@ A \term{Pod Listing} has six inputs:
 \end{enumerate}
 
 A \term{Pod Listing} can be \term{Cancelled} at any time until it is entirely \term{Filled}. \term{Plots} can only be \term{Listed} in a single \term{Pod Listing} at a time. \term{Pod Listings} are automatically \term{Cancelled} if the owner of the \term{Plot} transfers, or simultaneously includes in another \term{Listing}, any \term{Pods} in the \term{Plot}.
+
+When \term{Filling} a batch of \term{Pod Listings}, the buyer chooses how to pay from their \term{Farm} and/or \term{Wallet Balances} once for the entire batch. Each seller receives Pinto according to the terms of their \term{Pod Listing}.
 
 %%%%%%%%%%%%%%%%%%%%%%%% Clearance %%%%%%%%%%%%%%%%%%%%%%%%
 

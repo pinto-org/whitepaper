@@ -62,6 +62,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Harvest} - Redeem;
     \item[] \term{Harvestable} - Redeemable;
     \item[] \term{Harvested} - Redeemed;
+    \item[] \term{LP Distribution Gauge} - The \term{Gauge Implementation} that decreases the optimal percent of \term{Deposited} LP PDV of PINTO:cbETH LP tokens and increases that of PINTO:wstETH LP tokens by the same amount;
     \item[] \term{LP Seed Gauge Points} - Points that determine \term{Grown Stalk} issuance to each non-\Pinto\ $\lambda$ per the \term{Seed Gauge System};
     \item[] \term{Liquidity Rate} - The protocol liquidity level relative to the \Pinto\ supply;
     \item[] \term{List} - Create an offer to sell \term{Pods};
@@ -85,7 +86,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Pipeline} - A connection between the protocol and another Base-native protocol via the \term{Depot}};
     \item[] \term{Plant} - Turn \term{Seeds} associated with \term{Earned} \Pinto\ into \term{Seeds} by \term{Depositing} the \term{Earned} \Pinto\ in the current \term{Season};
     \item[] \term{Plantable Seeds} - \term{Seeds} that can be \term{Planted};
-    \item[] \term{Plot} - \Pinto\ \term{Sown} from a single call of the \code{sow} function;
+    \item[] \term{Plot} - A group of consecutive \term{Pods} issued together;
     \item[] \term{Pod Line} - The order of \term{Pods} that will become \term{Harvestable};
     \item[] \term{Pod Listing} - An offer to sell \term{Pods};
     \item[] \term{Pod Market} - A protocol-native marketplace for buying and selling \term{Pods};
@@ -166,6 +167,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\Delta D_{t}$ - The number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season};
     \item[] $D$ - The total number of \term{Unharvestable Pods};
     \item[] $D^{F}$ - The maximum percent of the \Pinto\ supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood};
+    \item[] $D^{\text{ref}^{\text{max}}}$ - The maximum total number of bonus \term{Pods} issued for all referrals;
     \item[] $d$ - The number of \term{Pods} that \term{Yield} from a given number of \term{Sown} \Pinto;
     \item[] $E$ - Base block timestamps;
     \item[] $E_{1}$ - The timestamp in the Base block containing the Pinto deployment;
@@ -223,7 +225,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\Delta l_t^{\mathfrak{U}}$ - The capacity used by the bonus for a \term{Well} LP to \Pinto\ \term{Conversion} in \term{Season} $t$;
     \item[] $\frac{\partial l_t^{\mathfrak{U}}}{\partial t}$ - The rate of change in $l_t^{\mathfrak{U}}$ over the previous two \term{Seasons};
     \item[] $M$ - The total \Pinto\ minted over all \term{Seasons};
-    \item[] $M_t^{\mathfrak{D}}$ - The \Pinto\ tracked toward the minting threshold in \term{Season} $t$;
+    \item[] $M_t^{\mathfrak{D}}$ - The number of \Pinto\ minted toward the minting threshold in \term{Season} $t$;
     \item[] $M_t^{\mathfrak{D}^{*}}$ - The minting threshold for the \term{Mown Stalk} penalty in \term{Season} $t$;
     \item[] $M_t^{\mathfrak{D}^{\text{run}}}$ - The amount accumulated to calculate the minting threshold in \term{Season} $t$;
     \item[] $m_{t}$ - The number of \Pinto\ that the protocol mints at the beginning of each \term{Season};
@@ -249,6 +251,8 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $R^{W^{*}}$ - An optimal level of liquidity;
     \item[] $R^{W^{\text{lower}}}$ - A level below which liquidity is considered excessively low;
     \item[] $R^{W^{\text{upper}}}$ - A level above or equal to which liquidity is considered excessively high;
+    \item[] $r^{\text{S}}$ - The fraction of \term{Sown} \Pinto\ used to calculate the \term{Sower's} bonus \term{Pods};
+    \item[] $r^{\text{R}}$ - The fraction of \term{Sown} \Pinto\ used to calculate the referrer's bonus \term{Pods};
     \item[] $S$ - \term{Soil};
     \item[] $S_{t}^{\text{end}}$ - The \term{Soil} supply at the end of the \term{Season};
     \item[] $S_t^{\text{all}}$ - The threshold for remaining \term{Soil} used to determine whether \Pinto\ are considered \term{Sown} in all \term{Soil} in \term{Season} $t$, measured at the \term{Maximum Temperature};
@@ -262,6 +266,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $t$ - The current \term{Season};
     \item[] $U$ - The total \term{Sown} \Pinto\ over all \term{Seasons};
     \item[] $u$ - The number of \term{Sown} \Pinto;
+    \item[] $u^{\text{ref}}$ - The minimum number of \Pinto\ a \term{Sower} must have \term{Sown} in the \term{Field} to be eligible to refer others through their own \term{Sowing};
     \item[] $u_{t}$ - The number of \term{Sown} \Pinto\ during $t$;
     \item[] $u_t^{\text{min}}$ - The minimum number of \term{Sown} \Pinto\ during the previous \term{Season} below which demand for \term{Soil} is considered decreasing;
     \item[] $u^{\text{min}^{\text{b}}}$ - The fixed threshold used to calculate $u_t^{\text{min}}$;
@@ -295,7 +300,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\Delta \mathfrak{C}_{t}$ - The change in \term{Cultivation Factor} during $t$;
     \item[] $\mathfrak{D}_{t}$ - The \term{Blight Factor} during $t$;
     \item[] $\mathfrak{D}^{\text{max}}$ - The maximum \term{Blight Factor};
-    \item[] $\mathfrak{K}$ - The lookback period in seconds of $f^{\$^{\lambda'}}(\mathfrak{K})$;
+    \item[] $\mathfrak{K}$ - The lookback period in seconds of $f^{\$^{\lambda'}}(\mathfrak{K})$ and $f^{\$^{\varsigma}}(\mathfrak{K})$;
     \item[] $\mathfrak{Q}$ - The number of intervals in the \term{Morning};
     \item[] $\mathfrak{U}_t$ - The \term{Convert Capacity Factor} during $t$;
     \item[] $\Delta\mathfrak{U}_t$ - The change in the \term{Convert Capacity Factor} during $t$;
@@ -328,9 +333,12 @@ The following variables and terms are used throughout this whitepaper:
 \subsubsection{Mathscr Style Latin Alphabet Variables}
 
 \begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
-    \item[] $\mathscr{B}^{\lambda^{*}}$ - The optimal percent of \term{Deposited} PDV of $\lambda$;
+    \item[] $\mathscr{B}^{\lambda^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda$;
     \item[] $\mathscr{B}_t^{\lambda^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda$ relative to the LP tokens with nonzero \term{Deposited} PDV at the beginning of $t$;
-    \item[] $\mathscr{B}^{\lambda'^{*}}$ - The optimal percent of \term{Deposited} PDV of $\lambda'$;
+    \item[] $\mathscr{B}^{\lambda'^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda'$;
+    \item[] $\widetilde{\mathscr{B}}^{\varphi^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\varphi$ after the \term{LP Distribution Gauge} adjustment;
+    \item[] $\widetilde{\mathscr{B}}^{\varsigma^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\varsigma$ after the \term{LP Distribution Gauge} adjustment;
+    \item[] $\Delta\mathscr{B}$ - The maximum change in the optimal percent of \term{Deposited} LP PDV of $\varphi$ and $\varsigma$ per \term{LP Distribution Gauge} adjustment;
     \item[] $\mathscr{B}^{\lambda}$ - The percent of \term{Deposited} LP PDV of $\lambda$ during $t$;
     \item[] $\mathscr{B}^{\lambda'}$ - The percent of \term{Deposited} PDV of $\lambda'$;
     \item[] $\mathscr{C}_{t}$ - The \term{Crop Ratio} during $t$;
@@ -389,8 +397,9 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\varkappa^{\lambda}$ - The last \term{Season} a \term{Stalkholder} \term{Mowed} their \term{Grown Stalk} from $\lambda$ \term{Deposits}; 
     \item[] $\vartheta$ - PINTO:WETH LP tokens;
     \item[] $\varphi$ - PINTO:cbETH LP tokens;
-    \item[] $\varrho$ - PINTO:cbBTC LP tokens; and
-    \item[] $\varpi$ - PINTO:WSOL LP tokens.
+    \item[] $\varrho$ - PINTO:cbBTC LP tokens;
+    \item[] $\varpi$ - PINTO:WSOL LP tokens; and
+    \item[] $\varsigma$ - PINTO:wstETH LP tokens.
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% Symbol Variables %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -405,6 +414,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $f^{\$^{\lambda}}$ - The function to calculate the USD price of the non-\Pinto\ asset in $\lambda$;
     \item[] $f^{\$^\mathfrak{w}}$ - The function to calculate the USD price of the non-\Pinto\ asset in $\mathfrak{w}$;
     \item[] $f^{\$^{\lambda'}}(\mathfrak{K})$ - The function to calculate the USD price of the non-\Pinto\ asset in $\lambda'$ given a lookback period $\mathfrak{K}$;
+    \item[] $f^{\$^{\varsigma}}(\mathfrak{K})$ - The function to calculate the USD price of wstETH given a lookback period $\mathfrak{K}$;
     \item [] $f^{\$}(z^{\lambda})$ - The function to calculate the time weighted average non-\Pinto\ USD-denominated value in a given number of \term{Deposited} $\lambda$; and
     \item[] $\sun$ - The minimum \Pinto\ reward for successfully calling the \code{gm} function.
 \end{itemize}

@@ -68,7 +68,7 @@ The following ERC-20 Standard tokens are \term{Whitelisted} for \term{Deposit} i
     
     \item \textbf{Liquidity Weight Function:} The \term{Liquidity Weight} of $\varphi$ is calculated using $f^{\mathscr{W}^{\lambda'}}$.
     
-    \item \textbf{Optimal Percent of Deposited LP PDV:} The optimal percent of \term{Deposited} LP PDV of $\varphi$ is 33.333333\% (\textit{i.e.}, $\mathscr{B}^{\varphi^{*}}$ = $3.3333333 \times 10^{7}$).
+    \item \textbf{Optimal Percent of Deposited LP PDV:} The optimal percent of \term{Deposited} LP PDV of $\varphi$ was 33.333333\% at the time of PI-14 deployment (\textit{i.e.}, $\mathscr{B}^{\varphi^{*}} = 3.3333333 \times 10^{7}$) and is updated by the \hyperref[sec:lp-distribution-gauge]{\term{LP Distribution Gauge}}.
 
     \item \textbf{Additional Information:}
         \begin{itemize}
@@ -124,6 +124,7 @@ The following ERC-20 Standard tokens are \term{Whitelisted} for \term{Deposit} i
 
 %%%%%%%%%%%%%%%%%% PINTO:USDC %%%%%%%%%%%%%%%%%%
 
+\newpage
 \subsubsection{$\phi$ (PINTO:USDC)}
 
 \begin{enumerate}
@@ -155,6 +156,45 @@ The following ERC-20 Standard tokens are \term{Whitelisted} for \term{Deposit} i
                 \begin{itemize}
                     \item $\rho$ = $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%)
                     \item $\lambda^{\rho}$ = $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%)
+                \end{itemize}
+        \end{itemize}
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%% PINTO:wstETH %%%%%%%%%%%%%%%%%%
+
+\newpage
+\subsubsection{$\varsigma$ (PINTO:wstETH)}
+
+\begin{enumerate}
+
+    \item \textbf{Token Address:} The $\varsigma$ token address ($\varsigma^{@}$), such that $\varsigma^{@} \in \{j \in \mathbb{N} \mid j < 16^{40} \}$, $\varsigma^{@} = \\ \text{0x3e1155245FF9a6a019Bc35827e801c6ED2CE91b9}$.
+
+    \item \textbf{PDV Function:} The PDV of $\varsigma$ is calculated using $f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$.
+
+    \item \textbf{Stalk per PDV:} $\varsigma$ \term{Deposits} receive 1 \term{Stalk} per PDV upon \term{Deposit} (\textit{i.e.}, $k^{\varsigma} = 10^{16}$).
+
+    \item \textbf{Initial Seeds per PDV:} $\varsigma$ \term{Deposits} received 0.000001 \term{Seeds} per PDV upon deployment (\textit{i.e.}, $c_{\circ}^{\varsigma} = 1$).
+
+    \item \textbf{Initial LP Seed Gauge Points:} The initial number of \term{LP Seed Gauge Points} of $\varsigma$ was 0 (\textit{i.e.}, $\mathscr{L}_{\circ}^{\varsigma} = 0$).
+
+    \item \textbf{LP Seed Gauge Point Function:} The number of \term{LP Seed Gauge Points} of $\varsigma$ before normalization during $t$ is calculated using $f^{\mathscr{L}^{\lambda'}}$.
+
+    \item \textbf{Non-Pinto USD Price Function:} The USD price of the non-Pinto asset in $\varsigma$ is calculated using $f^{\$^{\varsigma}}(\mathfrak{K})$.
+
+    \item \textbf{Liquidity Weight Function:} The \term{Liquidity Weight} of $\varsigma$ is calculated using $f^{\mathscr{W}^{\lambda'}}$.
+
+    \item \textbf{Optimal Percent of Deposited LP PDV:} The optimal percent of \term{Deposited} LP PDV of $\varsigma$ was 0\% at the time of PI-14 deployment (\textit{i.e.}, $\mathscr{B}^{\varsigma^{*}} = 0$) and is updated by the \hyperref[sec:lp-distribution-gauge]{\term{LP Distribution Gauge}}.
+
+    \item \textbf{Additional Information:}
+        \begin{itemize}
+            \item Non-Pinto USD Price Oracle: Chainlink wstETH/ETH\fref{basescan.org/address/0x43a5C292A453A3bF3606fa856197f09D7B74251a} and ETH/USD\fref{basescan.org/address/0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70} data feeds
+            \item \term{Well Function}: Constant Product 2
+            \item \term{Well Implementation}: Upgradable \term{Well} (owned by the Pinto contract)
+            \item \term{Pump}: Multi Flow\fref{basescan.org/address/0xBA51AAaA66DaB6c236B356ad713f759c206DcB93}
+                \begin{itemize}
+                    \item $\rho$ = 25\%
+                    \item $\lambda^{\rho}$ = 25\%
                 \end{itemize}
         \end{itemize}
 

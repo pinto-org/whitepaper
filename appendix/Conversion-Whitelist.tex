@@ -14,6 +14,8 @@ The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
 
 A maximum fractional loss of \term{Mown Stalk} can be specified for a \term{Conversion}, evaluated after all rewards and penalties. A negative maximum loss requires a corresponding increase in \term{Mown Stalk}. By default, no net loss is permitted except for Generalized \term{Convert}, which permits a loss of up to 100\%.
 
+One or more \term{Conversions} can be made in a single transaction. The protocol processes the \term{Conversions} in a batch in order. Each \term{Conversion} has its own maximum fractional loss of \term{Mown Stalk}. \term{Conversions} of \term{Deposited} \Pinto\ to \term{Deposited} LP tokens and vice versa share the remaining \term{Convert} capacity. If any \term{Conversion} fails, the entire batch fails.
+
 %%%%%%%%%%%%%%%%%%%%%%% Lambda to Lambda %%%%%%%%%%%%%%%%%%%%%%%
 
 \subsubsection{$\lambda$ $\rightarrow$ $\lambda$}
@@ -49,7 +51,7 @@ A maximum fractional loss of \term{Mown Stalk} can be specified for a \term{Conv
     
     \item \textbf{To Token Address:} The to token address must match the from token address.
     
-    \item \textbf{Conditions:} \term{Deposited} $\lambda^{\circ}$ can be \term{Converted} to a $\lambda^{\circ}$ \term{Deposit} at anytime by any account on Base.
+    \item \textbf{Conditions:} \term{Deposited} $\lambda^{\circ}$ can be \term{Converted} to a $\lambda^{\circ}$ \term{Deposit} at anytime by any account on Base. Each such \term{Conversion} is limited to one \term{Deposit}, including when multiple such \term{Conversions} are made in a batch.
     
     \item \textbf{Convert Function:} The number of $\lambda$ received for \term{Converting} \term{Deposited} $\lambda^{\circ}$ within the \term{Silo} is equivalent to the number of $\lambda^{\circ}$ \term{Converted}. Therefore, we define the function as:
     

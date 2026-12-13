@@ -168,7 +168,7 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Added links to the whitepapers for versions 1.2.1 and 1.2.2 in the Whitepaper Version History.
     \end{itemize}
 
-    \item 1.2.5 (December 12, 2026)
+    \item \href{https://github.com/pinto-org/whitepaper/blob/main/version-history/pinto1_2_5.pdf}{1.2.5} (December 12, 2026)
     \begin{itemize}
         \item Updated the \term{LP Seed Gauge Points} calculation in \hyperlink{subsection.5.5}{Section 5.5} to normalize the points across LP tokens, as amended by \href{https://pinto.money/pi-13}{PI-13}.\footnote{\href{https://pinto.money/pi-13}{pinto.money/pi-13}}
         \item Corrected the range of the \term{LP Seed Gauge Point Function} in \hyperlink{subsubsection.5.1.1}{Section 5.1.1}.
@@ -195,6 +195,30 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Updated the minimum number of \term{Sown} \Pinto\ and \term{Rain} definitions in the \hyperlink{subsection.12.16}{Glossary}.
         \item Removed the fixed per-token \term{LP Seed Gauge Points} maximum and obsolete \term{Convert} capacity variables from the \hyperlink{subsection.12.16}{Glossary}.
         \item Added a link to the whitepaper for version 1.2.4 and corrected the historical Blight Factor Gauge links in the Whitepaper Version History.
+    \end{itemize}
+    \item 1.2.6 (December 12, 2026)
+    \begin{itemize}
+        \item Updated \hyperlink{subsubsection.5.1.1}{Section 5.1.1} to allow zero initial \term{LP Seed Gauge Points} and a zero optimal percent of \term{Deposited} LP PDV, as amended by \href{https://pinto.money/pi-14}{PI-14}.\footnote{\href{https://pinto.money/pi-14}{pinto.money/pi-14}}
+        \item Updated \hyperlink{subsection.5.5}{Section 5.5} to reflect the timing of the \term{LP Distribution Gauge} adjustment, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Corrected \hyperlink{subsection.5.5}{Section 5.5} to account for zero \term{Deposited} PDV and the minimum number of \term{Seeds} per PDV.
+        \item Added the eligibility requirements and issuance of bonus \term{Pods} for referrals to \hyperlink{subsection.6.2}{Section 6.2}, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Corrected the calculation of the number of \term{Pods} that \term{Yield} from \term{Sown} \Pinto\ in \hyperlink{subsection.6.3}{Section 6.3}.
+        \item Updated \hyperlink{subsection.6.3}{Section 6.3} to calculate the number of bonus \term{Pods} issued to a \term{Sower} and a referrer, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Updated \hyperlink{subsection.7.8}{Section 7.8} and \hyperlink{subsubsection.12.3.1}{Section 12.3.1} to reflect when the issuance of bonus \term{Pods} causes Pinto to be considered \term{Sown} in all \term{Soil}, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Updated the \term{Soil} supply calculation in \hyperlink{subsection.7.12}{Section 7.12} to account for both referral bonus percentages, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Corrected the application of the \term{Furrow Scalar} and the \term{Liquidity Rate} in \hyperlink{subsection.7.12}{Section 7.12}.
+        \item Added the \term{LP Distribution Gauge} and referral parameters to the \hyperlink{subsection.12.1}{Current Parameters}, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Corrected the decimal precision of the \term{Furrow Scalar} in the \hyperlink{subsection.12.1}{Current Parameters}.
+        \item Added the \hyperref[sec:lp-distribution-gauge]{LP Distribution Gauge} to adjust the optimal percentages of \term{Deposited} LP PDV of PINTO:cbETH and PINTO:wstETH LP tokens, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Added the USD price function for wstETH to \hyperlink{subsection.12.7}{Section 12.7}, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Corrected the decimal precision of the \term{Liquidity Weight} in \hyperlink{subsection.12.8}{Section 12.8}.
+        \item Added PINTO:wstETH LP tokens to the \hyperlink{subsection.12.9}{Deposit Whitelist}, \hyperlink{subsection.12.12}{Minting Whitelist} and \hyperlink{subsection.12.13}{Flood Whitelist}, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Added batched \term{Conversions} to the \hyperlink{subsection.12.11}{Conversion Whitelist}, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Added the creation, filling and cancellation of batches of \term{Pod Orders} and \term{Pod Listings} to \hyperlink{subsection.12.14}{Section 12.14}, as amended by \href{https://pinto.money/pi-14}{PI-14}.
+        \item Added the \term{LP Distribution Gauge}, PINTO:wstETH LP tokens and referral variables to the \hyperlink{subsection.12.16}{Glossary}.
+        \item Updated the definitions of a \term{Plot} and $M_t^{\mathfrak{D}}$ in the \hyperlink{subsection.12.16}{Glossary}.
+        \item Corrected links to footnotes and section headings.
+        \item Added a link to the whitepaper for version 1.2.5 in the Whitepaper Version History.
     \end{itemize}
 \end{itemize}
 \end{document}
