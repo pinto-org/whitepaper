@@ -247,16 +247,16 @@
 
         \normalsize{\href{https://pinto.money/}{pinto.money}}
 
-        \footnotesize{Whitepaper Version:} {\normalsize{1.2.7}}
+        \footnotesize{Whitepaper Version:} {\normalsize{1.2.8}}
 
         \vspace{-0.25cm}
-        \footnotesize{Published:} {\normalsize{December 12, 2026}}
+        \footnotesize{Published:} {\normalsize{December 13, 2026}}
 
         \vspace{-0.25cm}
-        \footnotesize{Code Version:} \href{https://github.com/pinto-org/protocol/commit/7b63656a0653ede85a72111a6967c01e6127895a}{\normalsize{1.3.1}}~\footnote{\href{https://github.com/pinto-org/protocol/commit/7b63656a0653ede85a72111a6967c01e6127895a}{github.com/pinto-org/protocol/commit/7b63656}}
+        \footnotesize{Code Version:} \href{https://github.com/pinto-org/protocol/releases}{\normalsize{1.4.0}}~\footnote{\href{https://github.com/pinto-org/protocol/releases}{github.com/pinto-org/protocol/releases}}
 
         \vspace{-0.25cm}
-        \footnotesize{Deployed:} {\normalsize{March 6, 2026}}
+        \footnotesize{Deployed:} {\normalsize{December 13, 2026}}
         
         \vspace{0.1cm}
 
@@ -417,7 +417,7 @@ Upon a \term{Deposited} asset's \term{Withdrawal} from the \term{Silo}, the \ter
 
 \vspace*{1.2mm}
 
-\term{Conversions} of \term{Deposited} $\lambda$ to \term{Deposited} $\lambda'$ are permissioned by a \term{Conversion Whitelist}. Upon an asset's \term{Conversion} within the \term{Silo}, \term{Stalk} and \term{Seeds} may be rewarded or burned depending on the details of the \term{Conversion}.
+\term{Conversions} of \term{Deposited} $\lambda$ to \term{Deposited} $\lambda'$ are permissioned by a \term{Conversion Whitelist}. Upon an asset's \term{Conversion} within the \term{Silo}, \term{Stalk} and \term{Seeds} may be rewarded or burned depending on the details of the \term{Conversion}. At the beginning of a \term{Season}, the protocol can automatically \term{Convert} non-\term{Germinating Deposits} of LP tokens on the \term{Deposit Whitelist} to \term{Deposited} \Pinto.
 
 \vspace*{1.2mm}
 
@@ -446,9 +446,20 @@ In order for a given $\lambda$ to be added to $\Lambda$, the protocol requires
 (8) a function to calculate the \term{Liquidity Weight} of $\lambda$ ($f^{\mathscr{W}^{\lambda}}$), such that $f^{\mathscr{W}^{\lambda}} \colon \mathbb{U} \rightarrow \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, and
 (9) the optimal percent of \term{Deposited} LP PDV of $\lambda$ ($\mathscr{B}^{\lambda^{*}}$), such that $\mathscr{B}^{\lambda^{*}} \in \{j \times 10^{-8} \mid j \in \mathbb{N} \}$.
 
+In order for the LP token of a Pinto liquidity pool (\term{Well}) to be added to $\Lambda$, the protocol also requires the minimum and maximum number of LP tokens that can be \term{Converted} from that \term{Well} in an \term{Auto Convert}. The \term{Well} must be on the \term{Flood Whitelist}, use an approved Constant Product 2 or Pinto Stable 2 \term{Well Function}, meet the minimum fee and provide the reserve, price and trading data required for \term{Auto Convert}. If the applicable fee settings, implementation, \term{Well Function}, \term{Pump} or price oracle change, the protocol must verify the \term{Well} again before resuming \term{Auto Convert}.
+
+\begin{keepunit}
+To limit the cost of \term{Auto Convert}, the protocol restricts the number of \term{Wells} on the \term{Deposit Whitelist} ($n^{\mathfrak{A}}$) based on the number of \term{Wells} currently or previously on the \term{Flood Whitelist} ($n^{F}$), such that $n^{\mathfrak{A}},\ n^{F} \in \mathbb{N}$, as follows:
+
+$$
+    n^{\mathfrak{A}} \leq 5 \qquad \text{and} \qquad
+    n^{\mathfrak{A}} \times (32 + 3 \times n^{F}) \leq 352
+$$
+\end{keepunit}
+
 %%%%%%%%%%%%%%%%%%%%%%% Earned Pinto %%%%%%%%%%%%%%%%%%%%%%%
 
-\vspace*{1.2mm}
+\newpage
 \subsubsection{Earned \Pinto}
 \vspace*{1.2mm}
 
@@ -464,7 +475,7 @@ Pinto minted to the \term{Silo} are automatically \term{Deposited} into the \ter
 \subsubsection{Germination}
 \vspace*{1.2mm}
 
-Every $\lambda$ \term{Deposit} except \term{Earned} \Pinto\ are subject to a \term{Germination} period during which \term{Deposits} (1) cannot be \term{Converted}, (2) are not eligible for \Pinto\ mints and (3) are not included in \term{Seed Gauge System} PDV calculations. 
+Every $\lambda$ \term{Deposit} except \term{Earned} \Pinto\ and \Pinto\ received through \term{Auto Convert} is subject to a \term{Germination} period during which \term{Deposits} (1) cannot be \term{Converted}, (2) are not eligible for \Pinto\ mints and (3) are not included in \term{Seed Gauge System} PDV calculations. 
 
 \vspace*{1.2mm}
 
@@ -497,7 +508,7 @@ In order for a given \term{Conversion} to be added to the \term{Conversion White
 
 %%%%%%%%%%%%%%%%%%%%%%% Stalk System %%%%%%%%%%%%%%%%%%%%%%%
 
-\vspace*{-1.35mm}
+\newpage
 \subsection{Stalk System}
 \vspace*{-1.35mm}
 
@@ -512,7 +523,6 @@ The \term{Stalk System} decentralizes ownership of \Pinto\ over time and creates
 %%%%%%%%%%%%%%%%%%%%%%% Seed Gauge System %%%%%%%%%%%%%%%%%%%%%%%
 
 \vspace*{-1.35mm}
-\newpage
 \subsection{Seed Gauge System}
 \vspace*{-1.35mm}
 
@@ -620,6 +630,12 @@ When a \term{Stalkholder} \term{Converts} multiple $\lambda$ \term{Deposits}, th
 %%%%%%%%%%%%%%%%%%%%%%% Calculating Seeds %%%%%%%%%%%%%%%%%%%%%%%
 
 \vspace*{-1mm}
+\begingroup
+\setlength{\parskip}{0.68em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{5pt}
 \subsection{Calculating Seeds}
 \vspace*{-1mm}
 
@@ -684,8 +700,6 @@ We define $\mathscr{C}_{t}$ for a given $\mathscr{C}^{\text{rain}}$, $\mathscr{X
 The \term{LP Seed Gauge Points} of $\lambda$ during $t$ ($\mathscr{L}_t^{\lambda}$), such that $\mathscr{L}_t^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, are normalized using a maximum total \term{LP Seed Gauge Points} ($\mathscr{L}^{\text{max}}$), such that $\mathscr{L}^{\text{max}} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$. When there is only one LP token on the \term{Deposit Whitelist}, its \term{LP Seed Gauge Points} are $\mathscr{L}^{\text{max}}$.
 
 When there are multiple LP tokens on the \term{Deposit Whitelist}, $\mathscr{L}_t^{\lambda}$ is based on (1) $f^{\mathscr{L}^{\lambda}}$, (2) $\mathscr{L}^{\text{max}}$, and (3) the optimal percent of \term{Deposited} LP PDV of $\lambda$ relative to the LP tokens with nonzero \term{Deposited} PDV at the beginning of $t$ ($\mathscr{B}_t^{\lambda^{*}}$), such that $\mathscr{B}_t^{\lambda^{*}} \in \{j \times 10^{-8} \mid j \in \mathbb{N} \}$.
-
-The \term{LP Distribution Gauge} decreases the optimal percent of \term{Deposited} LP PDV of one LP token and increases that of another by the same amount. At the beginning of each \term{Season}, the \term{Seed Gauge System} uses the optimal percentages in effect before this adjustment.
 
 The protocol does not update the \term{LP Seed Gauge Points} or the number of \term{Seeds} per PDV if (1) the USD price of the non-Pinto asset in any \term{Well} on the \term{Deposit Whitelist} is 0, (2) the total \term{Deposited} LP PDV is 0 or (3) the total \term{LP Seed Gauge Points} before normalization is 0.
 
@@ -806,6 +820,56 @@ The number of \term{Plantable Seeds} associated with a \term{Stalkholder's} $\et
 \end{keepunit}
 
 
+%%%%%%%%%%%%%%%%%%%%%%% Qualified Redemption %%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Qualified Redemption}\label{sec:qualified-redemption}
+
+\term{Qualified Redemption} allows a \term{Stalkholder} to \term{Withdraw} and exchange all or part of a qualifying \term{Deposit} in a single transaction without paying a \term{Well} fee. A \term{Stalkholder} can redeem (1) \term{Deposited} LP tokens for either \Pinto\ or the non-\Pinto\ asset in the \term{Well} and (2) \term{Deposited} \Pinto\ for the non-\Pinto\ asset in the \term{Well}.
+
+A \term{Well} must be on the \term{Deposit Whitelist} and enabled for \term{Qualified Redemption}. We denote the set of LP tokens of these \term{Wells} by $\Lambda^{\mathfrak{R}}$, such that $\Lambda^{\mathfrak{R}}\subseteq\Lambda\setminus\{\pinto\}$. The protocol enables \term{Wells} for \term{Qualified Redemption} independently of \term{Auto Convert}.
+
+A \term{Stalkholder} specifies the minimum amount to receive, the deadline and whether to receive the proceeds in their \term{Farm} or \term{Wallet Balance}. If any \term{Deposit} fails to qualify, the minimum is not met, the deadline has passed or the protocol is \term{Paused}, the entire redemption fails.
+
+A \term{Deposit} qualifies if (1) it is not \term{Germinating} and (2) the sum of its \term{Mown Stalk} and \term{Grown Stalk} divided by its stored PDV is at least the redemption threshold during $t$ ($g_t^{\mathfrak{R}}$), such that $g_t^{\mathfrak{R}}\in\{j\times10^{-10}\mid j\in\mathbb{Z}^{+}\}$. For \Pinto\ received via \term{Auto Convert}, the protocol uses the \term{Stalk} growth retained by the output \term{Deposit} and its actual PDV.
+
+$g_t^{\mathfrak{R}}$ is the number of \term{Stalk} that would \term{Grow} per PDV over a given number of \term{Seasons} ($X$), such that $X\in\{j\in\mathbb{Z}^{+}\mid j\leq65535\}$, at the exponentially weighted moving average rate of \term{Stalk} growth per PDV per \term{Season} ($\widetilde{g}_t^{\mathfrak{R}}$), such that $\widetilde{g}_t^{\mathfrak{R}}\in\{j\times10^{-28}\mid j\in\mathbb{Z}^{+}\}$, rounded up to the nearest $10^{-10}$.
+
+\begin{keepunit}
+At the beginning of each \term{Season}, before the \term{Seed Gauge System} updates the number of \term{Seeds} per PDV, the protocol averages the rate of \term{Stalk} growth per PDV over the previous \term{Season} across \Pinto\ and each $\lambda\in\Lambda^{\mathfrak{R}}$, weighting each asset equally. When $\Lambda^{\mathfrak{R}}\neq\emptyset$, we define this average ($\overline{g}_{t-1}^{\mathfrak{R}}$), such that $\overline{g}_{t-1}^{\mathfrak{R}}\in\{j\times10^{-28}\mid j\in\mathbb{Z}^{+}\}$, as:
+
+    $$
+        \overline{g}_{t-1}^{\mathfrak{R}} =
+        10^{-28}\left\lfloor 10^{28}\times
+        \frac{c_{t-1}^{\pinto}+\sum_{\lambda\in\Lambda^{\mathfrak{R}}}c_{t-1}^{\lambda}}
+             {10000\times(1+|\Lambda^{\mathfrak{R}}|)}
+        \right\rfloor
+    $$
+\end{keepunit}
+
+\begin{keepunit}
+The protocol initializes $\widetilde{g}_t^{\mathfrak{R}}$ to the same average using the rates in effect when \term{Qualified Redemption} is first enabled. The \term{PCM} can change $X$. Changes take effect at the beginning of the next \term{Season} without resetting the moving average. We define $\widetilde{g}_t^{\mathfrak{R}}$ for a given $X$, $\widetilde{g}_{t-1}^{\mathfrak{R}}$, $\overline{g}_{t-1}^{\mathfrak{R}}$ and $\Lambda^{\mathfrak{R}}$ as:
+
+    $$
+        \widetilde{g}_t^{\mathfrak{R}} =
+        \begin{cases}
+            10^{-28}\left\lfloor 10^{28}\times
+            \dfrac{(X-1)\times\widetilde{g}_{t-1}^{\mathfrak{R}}+\overline{g}_{t-1}^{\mathfrak{R}}}{X}
+            \right\rfloor & \text{if }\Lambda^{\mathfrak{R}}\neq\emptyset \\[2mm]
+            \widetilde{g}_{t-1}^{\mathfrak{R}} & \text{else}
+        \end{cases}
+    $$
+\end{keepunit}
+
+\begin{keepunit}
+Therefore, we define $g_t^{\mathfrak{R}}$ for a given $X$ and $\widetilde{g}_t^{\mathfrak{R}}$ as:
+
+    $$
+        g_t^{\mathfrak{R}}=10^{-10}\left\lceil 10^{10}\times X\times\widetilde{g}_t^{\mathfrak{R}}\right\rceil
+    $$
+\end{keepunit}
+
+\endgroup
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   Field   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
@@ -900,7 +964,7 @@ The protocol calculates the \term{Sower's} bonus \term{Pods} using a fraction of
 
 Pinto faces the fundamental limitation that it cannot fix the price of \Pinto1 at its value target, but instead must encourage widespread participation in target maintenance through protocol-native financial incentives. Stability is a function of how frequently and regularly the price of \Pinto1 crosses, and the magnitudes of price deviations from, its value target. The protocol attempts to regularly cross the price of \Pinto1 over its value target during both long run decreases and increases in demand for Pinto.
 
-The protocol has seven primary target maintenance tools available: (1) increase the Pinto supply, (2) change the \term{Soil} supply, (3) change the \term{Maximum Temperature}, (4) change the \term{Crop Ratio}, (5) change the \term{Mown Stalk} penalty, (6) change the \term{Mown Stalk} bonus, and (7) \term{Flood} (defined below). At the beginning of every \term{Season}, the protocol evaluates its position (\textit{i.e.}, price, debt level and liquidity level) and current state (\textit{i.e.}, direction and acceleration) with respect to ideal equilibrium, and dynamically adjusts the Pinto supply, \term{Soil} supply, \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus to move closer to ideal equilibrium.
+The protocol has eight primary target maintenance tools available: (1) increase the Pinto supply, (2) change the \term{Soil} supply, (3) change the \term{Maximum Temperature}, (4) change the \term{Crop Ratio}, (5) change the \term{Mown Stalk} penalty, (6) change the \term{Mown Stalk} bonus, (7) \term{Auto Convert} and (8) \term{Flood} (defined below). At the beginning of every \term{Season}, the protocol evaluates its position (\textit{i.e.}, price, debt level and liquidity level) and current state (\textit{i.e.}, direction and acceleration) with respect to ideal equilibrium, and dynamically adjusts the Pinto supply, \term{Soil} supply, \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus to move closer to ideal equilibrium.
 
 %%%%%%%%%%%%%%%%%%%%%%% Ideal Equilibrium %%%%%%%%%%%%%%%%%%%%%%%
 
@@ -910,7 +974,7 @@ Pinto derive their value from the credit of the protocol and liquidity they trad
 
 The protocol is in ideal equilibrium when the Pinto price and protocol debt and liquidity levels are at their optimal levels, and the demand for \term{Soil} is steady (defined below). The protocol affects the supply of and demand for Pinto to return to ideal equilibrium in response to the Pinto price, the protocol debt and liquidity levels, and changing demand for \term{Soil}, by adjusting the Pinto supply, \term{Soil} supply, \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus. 
 
-Pinto supply increases and \term{Soil} supply changes primarily affect the Pinto supply. \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus changes primarily affect demand for Pinto. In order to make the proper adjustments, the protocol closely monitors the states of both the Pinto and \term{Soil} markets.
+Pinto supply increases and \term{Soil} supply changes primarily affect the Pinto supply. \term{Maximum Temperature}, \term{Crop Ratio}, \term{Mown Stalk} penalty and \term{Mown Stalk} bonus changes primarily affect demand for Pinto. Through \term{Auto Convert}, the protocol removes \Pinto\ from \term{Wells} to increase the price of \Pinto1. In order to make the proper adjustments, the protocol closely monitors the states of both the Pinto and \term{Soil} markets.
 
 In practice, maintaining ideal equilibrium is impossible. Deviations from ideal equilibrium along each axis are normal and expected. As the protocol grows, the durations and magnitudes of deviations should decrease. 
 
@@ -944,6 +1008,20 @@ The protocol requires two $P$ levels to be set: (1) $P^{*}$, the optimal price (
 \end{figure}
 \end{keepunit}
 
+
+%%%%%%%%%%%%%%%%%%%%%%% Well Fees %%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Well Fees}\label{sec:well-fees}
+
+Unless the \term{PCM} sets a separate fee for a given \term{Well} $\mathfrak{w}$, the fee charged by $\mathfrak{w}$ ($\tau^{\mathfrak{w}}$) is the default \term{Well} fee ($\tau$), such that $\tau^{\mathfrak{w}},\ \tau\in\{j\times10^{-4}\mid j\in\mathbb{N},\ j<10000\}$. The \term{PCM} can change either fee.
+
+The fee applies to (1) swaps, (2) single token and imbalanced removals of liquidity and (3) the portion of each addition of liquidity in excess of the amounts added in proportion to the reserves of $\mathfrak{w}$. There is no fee for providing the initial liquidity or for using the proportional liquidity removal function.
+
+For a swap with a specified input or an addition of liquidity, $\mathfrak{w}$ deducts the fee from the input used to calculate the output. For a single token removal, $\mathfrak{w}$ deducts the fee from the output. In each case, $\mathfrak{w}$ multiplies the amount subject to the fee by $1-\tau^{\mathfrak{w}}$, rounding down to the token's precision. For a swap with a specified output or an imbalanced removal, $\mathfrak{w}$ divides the required input by $1-\tau^{\mathfrak{w}}$, rounding up to the input token's precision.
+
+The \term{Well} settles each fee in \Pinto\ using its \term{Well Function}. The resulting \Pinto\ are \term{Burnt}.
+
+\term{Conversions} are subject to the applicable \term{Well} fees. Only \term{Auto Convert} and \term{Qualified Redemption} are exempt. The protocol includes trades made via \term{Qualified Redemption} in the trading flows used by \term{Auto Convert}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Debt Level %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -991,7 +1069,7 @@ The protocol requires four $R^{D}$ levels to be set: (1) $R^{D^{\text{lower}}}$,
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Liquidity Level %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\newpage\subsection{Liquidity Level}
+\subsection{Liquidity Level}
 
 The \term{Liquidity Rate} ($R^{W}$) represents the protocol liquidity level relative to the Pinto supply.
 
@@ -1340,7 +1418,7 @@ We define an optimal state of the protocol as accelerating toward ideal equilibr
 \begin{samepage}
 \subsection{Pinto Supply}
 
-At the beginning of each \term{Season}, if $V < P_{\overline{t-1}}$, the protocol increases the Pinto supply based on $\Delta B_{\overline{t-1}}$ in addition to the reward for successfully calling the \code{gm} function. Up to 48.5\% of the additional Pinto supply increase is used to pay off \term{Pods}, up to 3\% of the additional Pinto supply increase is distributed to the Pinto development budget\fref{basescan.org/address/0xb0cdb715D8122bd976a30996866Ebe5e51bb18b0} or to repay Beanstalk debt\fref{pinto.money/repay-beanstalk-debt}, and the remainder is distributed to \term{Stalkholders}. If the Pinto supply is less than 1 billion, 3\% is distributed to the Pinto development budget. If the Pinto supply is greater than 1 billion, up to 3\% is distributed to repay Beanstalk debt.
+At the beginning of each \term{Season}, if $V < P_{\overline{t-1}}$, the protocol increases the Pinto supply based on $\Delta B_{\overline{t-1}}$ in addition to the reward for successfully calling the \code{gm} function. Up to 48.5\% of the additional Pinto supply increase is used to pay off \term{Pods}, up to 3\% of the additional Pinto supply increase is distributed to the Pinto development budget\fref{basescan.org/address/0xb0cdb715D8122bd976a30996866Ebe5e51bb18b0} and/or to repay Beanstalk debt\fref{pinto.money/repay-beanstalk-debt}, and the remainder is distributed to \term{Stalkholders}. The weight of the Pinto development budget is proportional to the fraction of the additional mint that brings the Pinto supply up to and including 1 billion. The weight of Beanstalk debt repayment is proportional to the remaining fraction.
 
 \end{samepage}
 
@@ -1616,7 +1694,7 @@ $\mathscr{X}^{m}$ and $\mathscr{X}^{b}$ are shown in Figures \ref{Crop Scalar Ch
 
 \subsection{Mown Stalk Penalty}\label{sec:mown-stalk-penalty}
 
-The protocol applies a 100\% \term{Mown Stalk} penalty to the greater of (1) the portion of \term{Converted} PDV that moves the price of \Pinto1 in currently \term{Whitelisted} \term{Wells} farther from its value target, whether above or below it, and (2) the portion that moves it toward its value target in excess of the per-block \term{Convert} capacity. Both portions are measured relative to the change in the shortage or excess of \Pinto\ from a simulated addition or removal of liquidity. If the input and output assets are the same or this change is zero, the penalty does not apply.
+The protocol applies a 100\% \term{Mown Stalk} penalty to the greater of (1) the portion of \term{Converted} PDV that moves the price of \Pinto1 in currently \term{Whitelisted} \term{Wells} farther from its value target, whether above or below it, and (2) the portion that moves it toward its value target in excess of the per-block \term{Convert} capacity. Both portions are measured relative to the change in the shortage or excess of \Pinto\ from a simulated addition or removal of liquidity. If the input and output assets are the same, this change is zero or the protocol performs an \term{Auto Convert}, the penalty does not apply.
 
 \begin{keepunit}
 Additionally, unless the inter-block MEV manipulation resistant instantaneous price of \Pinto1 in the output \term{Well}, after accounting for the \term{Converted} \Pinto, is above the penalty price ($P^{\mathfrak{D}}$), such that $P^{\mathfrak{D}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, the protocol applies a dynamic \term{Mown Stalk} penalty for \term{Converting} \term{Deposited} \Pinto\ to \term{Deposited} LP tokens during $t$ ($g_t^{\mathfrak{D}}$), such that $g_t^{\mathfrak{D}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$. This dynamic penalty applies only to the portion of \term{Converted} PDV below $P^{\mathfrak{D}}$.
@@ -1723,7 +1801,7 @@ $g_t^{\mathfrak{D}}$ was initialized to $0$ at the time of PI-7\fref{pinto.money
 
 \subsection{Mown Stalk Bonus}\label{sec:mown-stalk-bonus}
 
-The protocol rewards a dynamic \term{Mown Stalk} bonus for \term{Converting} \term{Deposited} LP tokens currently on the \term{Deposit Whitelist} to \term{Deposited} \Pinto. The bonus is limited by the available capacity and cannot exceed the \term{Mown Stalk} before the bonus is applied.
+Except for \term{Auto Convert}, the protocol rewards a dynamic \term{Mown Stalk} bonus for \term{Converting} \term{Deposited} LP tokens currently on the \term{Deposit Whitelist} to \term{Deposited} \Pinto. The bonus is limited by the available capacity and cannot exceed the \term{Mown Stalk} before the bonus is applied.
 
 The \term{Mown Stalk} bonus per PDV during $t$ ($g_t^{\mathfrak{U}}$), such that $g_t^{\mathfrak{U}} \in \{j \times 10^{-10} \mid j \in \mathbb{N}\}$, and the maximum PDV capacity for the bonus during $t$ ($L_t^{\mathfrak{U}^{\text{max}}}$), such that $L_t^{\mathfrak{U}^{\text{max}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N}\}$, are updated at the beginning of each \term{Season}. If $0<\Delta B_{\overline{t-1}}$, both are set to $0$. The maximum capacity is determined by the \term{Convert Up Bonus Gauge} (see Appendix).
 
@@ -1788,11 +1866,150 @@ $$
 
 
 
+%%%%%%%%%%%%%%%%%%%%%%%%% Auto Convert %%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begingroup
+\setlength{\parskip}{0.61em}
+\subsection{Auto Convert}\label{sec:auto-convert}
+
+During long run decreases in demand for Pinto, the protocol can increase the price of \Pinto1 through \term{Auto Convert}. At the beginning of each \term{Season}, the protocol can remove Pinto from a \term{Well} without removing the non-\Pinto\ asset by \term{Converting} \term{Deposited} LP tokens to \term{Deposited} \Pinto. The protocol does not require the approval of the \term{Stalkholder}.
+
+\subsubsection{Chill Factor}
+
+The \term{Chill Factor} during $t$ ($\mathfrak{A}_t$), such that $\mathfrak{A}_t\in\mathbb{N}$, is a counter that increases when the price of \Pinto1 is below $V$ and net trading outflows are sufficiently low. The protocol begins an \term{Auto Convert Cycle} when an update to $\mathfrak{A}_t$ leaves it at or above the \term{Chill Factor Threshold} ($\mathfrak{A}_t^*$), such that $\mathfrak{A}_t^*\in\mathbb{Z}^+$. The \term{Auto Convert Cycle} ends when the protocol increases the Pinto supply as a result of $0<\Delta B_{\overline{t-1}}$.
+
+The protocol measures trading flows in the \term{Wells} on the \term{Deposit Whitelist} between consecutive \code{gm} function calls, excluding the calls themselves. For each change in reserves, the protocol measures the change in non-\Pinto\ reserves after fees, excluding the portion attributable to a proportional addition or removal of liquidity. When LP tokens are minted, the protocol scales the ending reserves by the ratio of the initial to the ending LP token supply. When LP tokens are burned, the protocol scales the initial reserves by the ratio of the ending to the initial LP token supply. Trades made via \term{Qualified Redemption} are included.
+
+The protocol values the net inflow to each \term{Well} during an interval at the USD price of the non-\Pinto\ asset over the hour preceding the interval. It sums these values across \term{Wells} and over the fewest consecutive intervals ending at the beginning of $t$ that cover at least 24 hours. Each interval must last at least 45 and at most 75 minutes. After a gap or an invalid measurement, the protocol begins a new series of intervals.
+
+\begin{keepunit}
+We define the average net trading outflow per hour in USD ($O_t^{\mathfrak{A}}$), such that $O_t^{\mathfrak{A}}\in\{j\times10^{-6}\mid j\in\mathbb{N}\}$, for a given total net inflow in USD over these intervals ($I_t^{\mathfrak{A}}$), such that $I_t^{\mathfrak{A}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}\}$, and their total duration in seconds ($E_t^{\mathfrak{A}}$), such that $E_t^{\mathfrak{A}}\in\mathbb{Z}^+$, as:
+
+$$
+O_t^{\mathfrak{A}}=10^{-6}\times\max\left(0,\left\lceil-\frac{3600\times I_t^{\mathfrak{A}}\times10^6}{E_t^{\mathfrak{A}}}\right\rceil\right)
+$$
+
+When valuing each \term{Well}'s net trading flow in USD, the protocol rounds inflows down and outflows up to the nearest $10^{-6}$.
+\end{keepunit}
+
+The \term{Chill Factor Counter Limit} for $t$ ($C_t^{\mathfrak{A}}$), such that $C_t^{\mathfrak{A}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^+\}$, is the maximum average net trading outflow per hour in USD for the \term{Chill Factor} to increase. The protocol fixes $C_t^{\mathfrak{A}}$ at the beginning of the most recent interval.
+
+The protocol calculates the price of \Pinto1 in each \term{Well} from its TWA reserves over the previous \term{Season}. When the previous \term{Season} lasted less than 45 minutes, the protocol uses the two preceding \term{Seasons} if together they lasted at least 45 minutes. The price used to value the Pinto supply and update the \term{Chill Factor} at the beginning of $t$ ($P_t^{\mathfrak{A}}$), such that $P_t^{\mathfrak{A}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^+\}$, is either the average of these prices weighted by the USD value of the TWA non-\Pinto\ reserves in each \term{Well}, or the highest of these prices, as specified by the \term{PCM}. For up to three hours after a \term{Well} is added, the protocol may use instantaneous Multi Flow \term{Pump} reserves for this price until its first completed observation.
+
+\begin{keepunit}
+We define $C_t^{\mathfrak{A}}$ for a given minimum limit ($C^{\mathfrak{A}^{\text{min}}}$), liquidity scalar ($\mu^{\mathfrak{A}^{W}}$), USD value of the inter-block MEV manipulation resistant instantaneous non-\Pinto\ reserves in the Multi Flow \term{Pumps} of the \term{Wells} ($W_{t-1}^{\mathfrak{A}}$), supply scalar ($\mu^{\mathfrak{A}^{B}}$), such that $\mu^{\mathfrak{A}^{W}},\ \mu^{\mathfrak{A}^{B}}\in\{j\times10^{-18}\mid j\in\mathbb{N},\ j\leq10^{18}\}$, and USD value of the Pinto supply at $P_{t-1}^{\mathfrak{A}}$ ($B_{t-1}^{\mathfrak{A}}$), such that $C^{\mathfrak{A}^{\text{min}}},\ W_{t-1}^{\mathfrak{A}},\ B_{t-1}^{\mathfrak{A}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^+\}$, as:
+
+$$
+C_t^{\mathfrak{A}}=\max\left(C^{\mathfrak{A}^{\text{min}}},\ \mu^{\mathfrak{A}^{W}}\times W_{t-1}^{\mathfrak{A}},\ \mu^{\mathfrak{A}^{B}}\times B_{t-1}^{\mathfrak{A}}\right)
+$$
+
+The protocol rounds $B_{t-1}^{\mathfrak{A}}$ and $C_t^{\mathfrak{A}}$ down to the nearest $10^{-6}$.
+\end{keepunit}
+
+\begin{keepunit}
+The protocol resets the \term{Chill Factor} to $0$ whenever $0<\Delta B_{\overline{t-1}}$, even if a required observation is unavailable. Otherwise, the protocol only updates the \term{Chill Factor} outside an \term{Auto Convert Cycle} when $P_t^{\mathfrak{A}}<V$ and all required observations are available.
+
+Therefore, we define $\mathfrak{A}_t$ as:
+
+$$
+\mathfrak{A}_t =
+\begin{cases}
+ 0 & \text{if }0<\Delta B_{\overline{t-1}}\\
+ \mathfrak{A}_{t-1} & \text{else if in an \term{Auto Convert Cycle} or missing an observation}\\
+ \mathfrak{A}_{t-1} & \text{else if } V\leq P_t^{\mathfrak{A}}\\
+ \mathfrak{A}_{t-1}+1 & \text{else if } O_t^{\mathfrak{A}}\leq C_t^{\mathfrak{A}}\\
+ \max(0,\ \mathfrak{A}_{t-1}-1) & \text{else}
+\end{cases}
+$$
+\end{keepunit}
+
+The protocol initializes $\mathfrak{A}_t$ at the beginning of the first valid interval, regardless of $P_t^{\mathfrak{A}}$, to $\max(0,\mathfrak{A}_t^*-\mathfrak{A}^{\circ})$, where $\mathfrak{A}^{\circ}$, such that $\mathfrak{A}^{\circ}\in\mathbb{N}$, is the initial number of increases required at an unchanged threshold, up to that threshold. If $0<\Delta B_{\overline{t-1}}$ has occurred since activation, the protocol initializes $\mathfrak{A}_t$ to $0$ instead. A full 24 hours of observations is required before the first increase. The protocol retains valid observations across \term{Auto Convert Cycles} without repeating this initialization.
+
+\subsubsection{Target Price Increase}
+
+\begin{keepunit}
+During an \term{Auto Convert Cycle}, the protocol targets the same percentage increase in the average price of \Pinto1 each \term{Season}, up to $V$. The percentage depends on (1) the reference price of \Pinto1 and (2) the target number of \term{Seasons} to reach $V$ before limiting the percentage increase ($T_t^{\mathfrak{A}^{*}}$), such that $T_t^{\mathfrak{A}^{*}}\in\mathbb{Z}^+$.
+
+Figure \ref{fig:chill-factor} shows $\mathfrak{A}_t^*$ and $T_t^{\mathfrak{A}^{*}}$ for a given $R_{t-1}^{W}$ and $R_{t-1}^{D}$. At each boundary, the higher level applies.
+
+\begin{figure}[H]
+    \centering
+    \includetable{Chill-Factor}
+    \caption{\term{Chill Factor Threshold} and Target Number of \term{Seasons} From $R_{t-1}^{W}$ and $R_{t-1}^{D}$}
+    \label{fig:chill-factor}
+\end{figure}
+\end{keepunit}
+
+The average price of \Pinto1 calculated from the completed TWA reserves of all \term{Wells}, weighted by their TWA non-\Pinto\ USD-denominated liquidity ($P_t^{\mathfrak{A}^{W}}$), such that $P_t^{\mathfrak{A}^{W}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^+\}$, determines the reference price. In the first \term{Season} of an \term{Auto Convert Cycle} with a valid $P_t^{\mathfrak{A}^{W}}<V$, the protocol sets the reference price ($P^{\mathfrak{A}^{*}}$), such that $P^{\mathfrak{A}^{*}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^+\}$, to $P_t^{\mathfrak{A}^{W}}$. The first \term{Auto Convert} can occur in the \term{Season} in which the \term{Auto Convert Cycle} begins.
+
+The maximum percentage increase per \term{Season} ($\delta^{\mathfrak{A}^{\text{max}}}$) cannot exceed the minimum fee required of a \term{Well} ($\tau^{\mathfrak{A}^{\text{min}}}$), such that $\delta^{\mathfrak{A}^{\text{max}}},\ \tau^{\mathfrak{A}^{\text{min}}}\in\{j\times10^{-4}\mid j\in\mathbb{Z}^+\}$ and $\delta^{\mathfrak{A}^{\text{max}}}\leq\tau^{\mathfrak{A}^{\text{min}}}\leq\tau^{\mathfrak{w}}$ for each \term{Well}.
+
+\begin{keepunit}
+When setting $P^{\mathfrak{A}^{*}}$, the protocol selects the smallest number of \term{Seasons} ($T^{\mathfrak{A}}$), such that $T^{\mathfrak{A}}\in\mathbb{Z}^+$ and $T_t^{\mathfrak{A}^{*}}\leq T^{\mathfrak{A}}$, in which compounding at $\delta^{\mathfrak{A}^{\text{max}}}$ would increase $P^{\mathfrak{A}^{*}}$ to at least $V$, up to 65,535 \term{Seasons}.
+
+Therefore, the target percentage increase per \term{Season} ($\delta^{\mathfrak{A}}$), such that $\delta^{\mathfrak{A}}\in\{j\times10^{-18}\mid j\in\mathbb{N}\}$, for a given $\delta^{\mathfrak{A}^{\text{max}}}$, $V$, $P^{\mathfrak{A}^{*}}$ and $T^{\mathfrak{A}}$ is approximately:
+
+$$
+\delta^{\mathfrak{A}}\approx\min\left(\delta^{\mathfrak{A}^{\text{max}}},\ \left(\frac{V}{P^{\mathfrak{A}^{*}}}\right)^{1/T^{\mathfrak{A}}}-1\right)
+$$
+\end{keepunit}
+
+The protocol selects the largest $\delta^{\mathfrak{A}}\leq\delta^{\mathfrak{A}^{\text{max}}}$ for which $(1+\delta^{\mathfrak{A}})^{T^{\mathfrak{A}}}\leq V/P^{\mathfrak{A}^{*}}$. For both calculations the protocol rounds the quotient down and each product in the compounded factor up to the nearest $10^{-18}$. The target remains fixed until the reference price is reset or the \term{Auto Convert Cycle} ends. The protocol does not carry forward missed increases.
+
+The protocol pauses \term{Auto Convert} when $\mu^{\mathfrak{A}^{\text{pause}}}\times C_t^{\mathfrak{A}}<O_t^{\mathfrak{A}}$, where $\mu^{\mathfrak{A}^{\text{pause}}}$, such that $\mu^{\mathfrak{A}^{\text{pause}}}\in\{j\times10^{-4}\mid j\in\mathbb{Z}^+\}$, is the outflow pause multiplier. The pause ends at the first valid measurement at or below this limit. A missing measurement neither begins nor ends this pause.
+
+Independently, when $P_t^{\mathfrak{A}^{W}}<P^{\mathfrak{A}^{*}}$ and $P_t^{\mathfrak{A}^{W}}\leq(1-\delta^{\mathfrak{A}^{\text{reset}}})\times P^{\mathfrak{A}^{*}}$, where $\delta^{\mathfrak{A}^{\text{reset}}}$, such that $\delta^{\mathfrak{A}^{\text{reset}}}\in\{j\times10^{-4}\mid j\in\mathbb{N},\ j<10^4\}$, is the minimum relative decline, the protocol resets the reference price to $P_t^{\mathfrak{A}^{W}}$, recalculates $T^{\mathfrak{A}}$ and $\delta^{\mathfrak{A}}$ and pauses \term{Auto Convert}. The pause lasts until the beginning of \term{Season} $t+T^{\mathfrak{A}^{\text{pause}}}$ for a reset in $t$, where $T^{\mathfrak{A}^{\text{pause}}}$, such that $T^{\mathfrak{A}^{\text{pause}}}\in\mathbb{N}$, is the number of subsequent successful \code{gm} function calls required to resume. Each reset restarts the pause. A change in duration during a pause applies from the last reset. A duration of $0$ ends the pause immediately. Ending the \term{Auto Convert Cycle} clears the reference price and the reset pause.
+
+The \term{PCM} can also pause \term{Auto Convert}. Lifting this pause does not end either of the other pauses.
+
+\subsubsection{Selection of Deposits}
+
+Before the first \term{Auto Convert}, the \term{PCM} must verify that the index includes all LP \term{Deposits} in the participating \term{Wells}, including \term{Germinating Deposits}.
+
+\begin{keepunit}
+At the beginning of each \term{Season} in which \term{Auto Convert} is not paused and a reference price has been set, the protocol calculates the maximum increase in the average price of \Pinto1 ($\Delta P_t^{\mathfrak{A}}$), such that $\Delta P_t^{\mathfrak{A}}\in\{j\times10^{-18}\mid j\in\mathbb{N}\}$. It calculates the price of \Pinto1 in each \term{Well} from the inter-block MEV manipulation resistant instantaneous reserves in its Multi Flow \term{Pump} and weights each price by the USD value of the corresponding non-\Pinto\ reserves. We denote this average by $P_t^{\mathfrak{A}^{\text{EMA}}}$, such that $P_t^{\mathfrak{A}^{\text{EMA}}}\in\{j\times10^{-18}\mid j\in\mathbb{Z}^+\}$.
+
+We define $\Delta P_t^{\mathfrak{A}}$ for a given $P_t^{\mathfrak{A}^{\text{EMA}}}$, $\delta^{\mathfrak{A}}$, $\delta^{\mathfrak{A}^{\text{max}}}$ and $V$ as:
+
+$$
+\Delta P_t^{\mathfrak{A}}=\max\left(0,\min\left(P_t^{\mathfrak{A}^{\text{EMA}}}\times\min(\delta^{\mathfrak{A}},\delta^{\mathfrak{A}^{\text{max}}}),\ V-P_t^{\mathfrak{A}^{\text{EMA}}}\right)\right)
+$$
+\end{keepunit}
+
+The protocol rounds $\Delta P_t^{\mathfrak{A}}$ down to the nearest $10^{-18}$. It allocates this increase starting with the \term{Wells} with the lowest current price of \Pinto1, raising their prices together as they reach the next lowest price. It fixes each \term{Well}'s weight using the current non-\Pinto\ USD-denominated liquidity in that \term{Well} before any \term{Conversions}.
+
+The protocol requires valid observations from all \term{Wells} for the same \term{Season}, each less than 75 minutes old. The protocol only \term{Converts} LP tokens of a \term{Well} with a time weighted average excess of Pinto and an instantaneous Multi Flow \term{Pump} price below $V$. A newly \term{Whitelisted} \term{Well} may use the instantaneous reserves to determine the excess until its first completed observation for up to three hours after admission. The current price may begin above or cross $V$.
+
+The price increase in each \term{Well} is limited to $\delta^{\mathfrak{A}^{\text{max}}}$ times its current price. The protocol also limits the number of LP tokens \term{Converted} to the number required to increase the instantaneous Multi Flow \term{Pump} price by $\delta^{\mathfrak{A}^{\text{max}}}$ or to $V$, whichever is less, using the current ratio of LP token supply to the \term{Well} invariant. The amount must satisfy the \term{Well}'s LP token limits and be less than its LP token supply. When a limit is reached or eligible LP tokens are exhausted, the protocol allocates the remaining increase to other \term{Wells}.
+
+\begin{keepunit}
+The minimum size of a $\lambda$ \term{Deposit} eligible for \term{Auto Convert} is the greater of (1) the number of LP tokens worth the minimum USD value ($V^{\mathfrak{A}^{\text{min}}}$), such that $V^{\mathfrak{A}^{\text{min}}}\in\{j\times10^{-6}\mid j\in\mathbb{Z}^+\}$, and (2) the number of LP tokens the protocol plans to \term{Convert} in that \term{Well} divided by the number of \term{Deposits} per \term{Well} used to calculate the minimum ($J^{\mathfrak{A}}$), such that $J^{\mathfrak{A}}\in\mathbb{Z}^+$. Both amounts are rounded up to the nearest LP token base unit. For this calculation the protocol uses instantaneous Multi Flow \term{Pump} reserves and disregards the availability of eligible \term{Deposits}.
+
+Each \term{Deposit} requires 32 of at most 384 units of work available per \term{Season}, plus $3\times n^F$ once for each \term{Stalkholder} requiring an update to their \term{Flood} proceeds. Assuming each \term{Deposit} requires this update, we define $J^{\mathfrak{A}}$ for a given $n^F$ and $0<n^{\mathfrak{A}}$ as:
+
+$$
+J^{\mathfrak{A}}=\max\left(1,\left\lfloor\frac{384}{(32+3\times n^F)\times n^{\mathfrak{A}}}\right\rfloor\right)
+$$
+\end{keepunit}
+
+The protocol recalculates the minimum when the reference price or the set of \term{Wells} changes and at the start of each complete search of a \term{Well}'s \term{Deposits}. The minimum remains fixed until the search is complete. If a complete search leaves no eligible \term{Deposit} and no new minimum is pending, the protocol applies only the minimum USD value for the next complete search. Anyone may advance a search without selecting or \term{Converting} any \term{Deposits}.
+
+All \term{Deposits} of LP tokens of these \term{Wells}, including new and \term{Transferred} \term{Deposits}, are eligible once they are no longer \term{Germinating}, have positive PDV and meet the minimum. When $c_t^{\lambda}\leq c_t^{\pinto}$, the protocol selects the newest \term{Deposits} first. When $c_t^{\pinto}<c_t^{\lambda}$, it selects the oldest first. For equal ages the same order applies to the original insertion of each \term{Deposit}.
+
+The protocol selects each successive \term{Deposit} from the \term{Well} with the lowest projected price of \Pinto1 after the preceding selections, breaking ties in \term{Deposit Whitelist} order. It selects up to 12 \term{Deposits} per \term{Season}, subject to available gas, and resumes incomplete searches in subsequent \term{Seasons}. It selects each \term{Deposit} in full except for the last portion needed in each \term{Well}, which may be smaller than the minimum.
+
+If the protocol cannot complete the planned increase in a \term{Well}, the fraction of the increase achieved limits the fraction in every \term{Well} with a higher starting price. For \term{Wells} with the same starting price, the lowest fraction limits the more expensive \term{Wells}. The protocol reduces the selected amounts in reverse order within each \term{Well} without selecting additional \term{Deposits}.
+
+The protocol removes only Pinto from each \term{Well}, without a fee, and distributes the Pinto among the selected \term{Deposits} in proportion to the LP tokens \term{Converted} in that \term{Well}. It rounds down, ensures each \term{Deposit} receives at least \Pinto$10^{-6}$ and assigns the remainder to the last \term{Deposit}. The Pinto remain \term{Deposited} by the same \term{Stalkholder} and do not \term{Germinate}. The number of Pinto received determines the PDV and initial \term{Stalk} of the output \term{Deposit}. The protocol \term{Mows} the \term{Grown Stalk} and preserves the \term{Mown Stalk} attributable to the portion \term{Converted}. No \term{Mown Stalk} bonus or penalty applies.
+
+A successful \term{Auto Convert} uses that \term{Season}'s observations even if only part of the planned amount is \term{Converted}. If an \term{Auto Convert} fails, all its \term{Conversions} are reversed and the \term{Season} may still begin. If the caller provides insufficient gas for the required work, the entire \code{gm} function call fails.
+\endgroup
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Flood %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{keepunit}
 \vspace{-0.15cm}
-\subsection{Flood}
+\subsection{Flood}\label{sec:flood}
 \vspace{-0.15cm}
 
 During long run increases in demand for Pinto, at the beginning of each \term{Season}, the protocol sells newly minted Pinto on the open market if increasing the Pinto supply, lowering the \term{Maximum Temperature} and lowering the \term{Crop Ratio} have not crossed the average nor current prices of \Pinto1 over its value target.
@@ -1832,6 +2049,7 @@ Thus, the protocol attempts to regularly cross the price of \Pinto1 over its val
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   Toolshed   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\newpage
 \section{Toolshed}
 \vspace{0.1cm}
 
@@ -1848,8 +2066,6 @@ The \term{Pod Market} is a peer-to-peer marketplace that allows \term{Pods} to b
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Depot %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \vspace{0.1cm}
-\enlargethispage{\baselineskip}
-\newpage
 \subsection{Depot}
 \vspace{0.1cm}
 
@@ -1883,7 +2099,7 @@ The protocol is designed from economic first principles to increase trustlessnes
 
 %%%%%%%%%%%%%%% Ownership Concentration %%%%%%%%%%%%%%%
 
-\vspace{0.1cm}
+\newpage
 \subsection{Ownership Concentration}
 \vspace{0.1cm}
 

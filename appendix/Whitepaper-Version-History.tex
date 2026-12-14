@@ -12,6 +12,7 @@
 The following is a complete version history of this whitepaper. Unless otherwise noted, references within this Whitepaper Version History are not updated to reflect later changes.
 
 \begin{itemize}[topsep=0pt, itemsep=3pt,leftmargin=16pt]
+    \setlist[itemize,2]{beginpenalty=10000}
     \item \href{https://github.com/pinto-org/whitepaper/blob/master/version-history/pinto1_0_0.pdf}{1.0.0} (February 24, 2025)
     
     \begin{itemize}
@@ -100,7 +101,6 @@ The following is a complete version history of this whitepaper. Unless otherwise
     \end{itemize}
     
 
-    \begin{samepage}
     \item \href{https://github.com/pinto-org/whitepaper/blob/main/version-history/pinto1_2_1.pdf}{1.2.1} (November 14, 2026)
 
     \begin{itemize}
@@ -115,7 +115,6 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Added $E_t^{\text{start}}$, $R^{D^{\text{extreme upper}}}$ and $u^{\text{min}}$ to the \href{https://raw.githubusercontent.com/pinto-org/whitepaper/main/version-history/pinto1_2_1.pdf}{Glossary}.
         \item Corrected the definition of $\Delta E_t^{u^{\text{first}}}$ and standardized references to the Pinto token in the \href{https://raw.githubusercontent.com/pinto-org/whitepaper/main/version-history/pinto1_2_1.pdf}{Glossary}.
     \end{itemize}
-    \end{samepage}
     \item \href{https://github.com/pinto-org/whitepaper/blob/main/version-history/pinto1_2_2.pdf}{1.2.2} (November 15, 2026)
 
     \begin{itemize}
@@ -175,7 +174,7 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Corrected the range of the \term{Mown Stalk} reward or burn function in \hyperlink{subsubsection.5.1.4}{Section 5.1.4}.
         \item Corrected the decimal precision of $\mathscr{S}_t^{\lambda}$, $\mathscr{S}_t$ and $\mathscr{V}_t^{\lambda}$ in \hyperlink{subsection.5.5}{Section 5.5}.
         \item Corrected the \term{Rain} \term{Crop Ratio} calculation in \hyperlink{subsection.5.5}{Section 5.5}.
-        \item Updated the \term{Rain} conditions in \hyperlink{subsection.5.5}{Section 5.5} and \hyperlink{subsection.7.17}{Section 7.17} to require optimal or higher liquidity, as amended by \href{https://pinto.money/pi-13}{PI-13}.
+        \item Updated the \term{Rain} conditions in \hyperlink{subsection.5.5}{Section 5.5} and \hyperref[sec:flood]{Section \ref*{sec:flood}} to require optimal or higher liquidity, as amended by \href{https://pinto.money/pi-13}{PI-13}.
         \item Updated the minimum number of \term{Sown} \Pinto\ used to measure demand for \term{Soil} in \hyperlink{subsection.7.8}{Section 7.8}, as amended by \href{https://pinto.money/pi-13}{PI-13}.
         \item Updated the \term{Till Scalar} calculation in \hyperlink{subsection.7.12}{Section 7.12} to interpolate between its bounds, as amended by \href{https://pinto.money/pi-13}{PI-13}.
         \item Added \hyperref[sec:mown-stalk-bonus]{Section 7.16} to describe the \term{Mown Stalk} bonus for \term{Converting} \term{Deposited} LP tokens to \term{Deposited} \Pinto, as amended by \href{https://pinto.money/pi-13}{PI-13}.
@@ -220,8 +219,7 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Corrected links to footnotes and section headings.
         \item Added a link to the whitepaper for version 1.2.5 in the Whitepaper Version History.
     \end{itemize}
-    \newpage
-    \item 1.2.7 (December 12, 2026)
+    \item \href{https://github.com/pinto-org/whitepaper/blob/main/version-history/pinto1_2_7.pdf}{1.2.7} (December 12, 2026)
     \begin{itemize}
         \item Added the combination of adjacent \term{Plots} to \hyperlink{subsection.6.2}{Section 6.2}, as amended by \href{https://pinto.money/pi-15}{PI-15}.\footnote{\href{https://pinto.money/pi-15}{pinto.money/pi-15}}
         \item Updated \hyperlink{subsection.6.2}{Section 6.2} to reflect the conditions for designating and replacing a referrer, as amended by \href{https://pinto.money/pi-15}{PI-15}.
@@ -234,6 +232,31 @@ The following is a complete version history of this whitepaper. Unless otherwise
         \item Updated the definition of a \term{Plot} in the \hyperlink{subsection.12.16}{Glossary}.
         \item Added the variables used to calculate the 100\% \term{Mown Stalk} penalty to the \hyperlink{subsection.12.16}{Glossary}.
         \item Added a link to the whitepaper for version 1.2.6 in the Whitepaper Version History.
+    \end{itemize}
+    \item 1.2.8 (December 13, 2026)
+    \begin{itemize}
+        \item Added \term{Auto Convert} to \hyperlink{subsection.5.1}{Section 5.1}, as amended by \href{https://pinto.money/pi-17}{PI-17}.\footnote{\href{https://pinto.money/pi-17}{pinto.money/pi-17}}
+        \item Updated the requirements for adding LP tokens to the \hyperlink{subsubsection.5.1.1}{Deposit Whitelist}, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Added \hyperref[sec:qualified-redemption]{Section \ref*{sec:qualified-redemption}} to describe \term{Qualified Redemption}, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Added \hyperref[sec:well-fees]{Section \ref*{sec:well-fees}} to describe \term{Well} fees and the burning of \Pinto, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Updated \hyperlink{subsection.7.11}{Section 7.11} to reflect the distribution of the additional mint when the Pinto supply crosses 1 billion, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Updated the \term{Crop Scalar} changes in \hyperlink{subsection.7.14}{Section 7.14} when the price of \Pinto1 is at or below its value target and liquidity is excessively or reasonably low, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Updated \hyperlink{subsection.7.15}{Section 7.15} and \hyperlink{subsection.7.16}{Section 7.16} to exempt \term{Auto Convert} from the \term{Mown Stalk} penalty and bonus, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Added \hyperref[sec:auto-convert]{Section \ref*{sec:auto-convert}} to define the \term{Chill Factor} and describe when and how the protocol automatically \term{Converts} \term{Deposited} LP tokens to \term{Deposited} \Pinto, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Updated the \hyperlink{subsection.12.1}{Current Parameters} to reflect \href{https://pinto.money/pi-17}{PI-17}.
+        \item Generalized the \term{LP Distribution Gauge} equations in \hyperlink{subsubsection.12.3.3}{Section 12.3.3} to apply to any two LP tokens on the \term{Deposit Whitelist}.
+        \item Updated \hyperlink{subsubsection.12.3.3}{Section 12.3.3} to reflect when the \term{LP Distribution Gauge} can adjust optimal percentages of \term{Deposited} LP PDV, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item At the time of \href{https://pinto.money/pi-17}{PI-17} deployment, the \term{LP Distribution Gauge} was disabled.
+        \item Before removing PINTO:wstETH LP tokens from the \term{Deposit Whitelist}, the protocol adds their optimal percent of \term{Deposited} LP PDV to that of PINTO:cbETH LP tokens.
+        \item After the removal, the protocol divides the maximum total \term{LP Seed Gauge Points} equally among the remaining LP tokens on the \term{Deposit Whitelist} and distributes any remainder in increments of $10^{-18}$ in the order of the \term{Deposit Whitelist}.
+        \item Corrected the owner of the \term{Wells} on the \hyperlink{subsection.12.9}{Deposit Whitelist}.
+        \item Updated the \term{Well} implementations and the PINTO:USDC \term{Well Function} on the \hyperlink{subsection.12.9}{Deposit Whitelist}, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Moved PINTO:wstETH LP tokens from the \hyperlink{subsection.12.9}{Deposit Whitelist} to the \hyperlink{subsection.12.10}{Former Deposit Whitelist}, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Updated the \hyperlink{subsection.12.11}{Conversion Whitelist} to distinguish \term{Auto Convert} from other \term{Conversions} of \term{Deposited} LP tokens to \term{Deposited} \Pinto, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Removed the PINTO:wstETH \term{Well} from the \hyperlink{subsection.12.12}{Minting Whitelist} and \hyperlink{subsection.12.13}{Flood Whitelist}, as amended by \href{https://pinto.money/pi-17}{PI-17}.
+        \item Updated the \hyperlink{subsection.12.16}{Glossary} to reflect \href{https://pinto.money/pi-17}{PI-17}.
+        \item Corrected the definition of $c_t^\lambda$ in the \hyperlink{subsection.12.16}{Glossary}.
+        \item Added a link to the whitepaper for version 1.2.7 in the Whitepaper Version History.
     \end{itemize}
 \end{itemize}
 \end{document}

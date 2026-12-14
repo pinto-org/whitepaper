@@ -1,0 +1,35 @@
+\begingroup
+\let\chillhhline\hhline
+\renewcommand{\hhline}[1]{\chillhhline{#1}\noalign{\vskip0.4pt}}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{D}{>{\centering\arraybackslash}m{2.45cm}}
+\newcolumntype{E}{>{\centering\arraybackslash}m{3.95cm}}
+\scalebox{0.9}{%
+\begin{tabular}{c c|D|DV{2.5}D|E|}
+\multicolumn{2}{c}{} & \multicolumn{4}{c}{$\bm{R_{t-1}^{D}}$}\\
+\hhline{~~----}\xrowht{24.5pt}
+& \multicolumn{1}{c|}{\underline{$\bm{(\mathfrak{A}_t^*, T_t^{\mathfrak{A}^{*}})}$}} &
+\textbf{Excessively\break Low Debt} &
+\textbf{Reasonably\break Low Debt} &
+\textbf{Reasonably\break High Debt} &
+\textbf{Excessively or\break Extremely High Debt}\\
+\hhline{~-----}\xrowht{12pt}
+\multirow{5.65}{*}{\rotatebox[origin=c]{90}{$\bm{R_{t-1}^{W}}$}}
+& \multicolumn{1}{|c|}{\textbf{Excessively Low}} &
+\cellcolor{lightgray!30}(720, 1440) & \cellcolor{lightgray!30}(576, 1440) &
+\cellcolor{lightgray!30}(432, 1440) & \cellcolor{lightgray!30}(288, 1440)\\
+\hhline{~-----}\xrowht{12pt}
+& \multicolumn{1}{|c|}{\textbf{Reasonably Low}} &
+\cellcolor{lightgray!30}(504, 720) & \cellcolor{lightgray!30}(404, 720) &
+\cellcolor{lightgray!30}(303, 720) & \cellcolor{lightgray!30}(202, 720)\\
+\hhline{~-----}\xrowht{12pt}
+& \multicolumn{1}{|c|}{\textbf{Reasonably High}} &
+\cellcolor{lightgray!30}(240, 360) & \cellcolor{lightgray!30}(192, 360) &
+\cellcolor{lightgray!30}(144, 360) & \cellcolor{lightgray!30}(96, 360)\\
+\hhline{~-----}\xrowht{12pt}
+& \multicolumn{1}{|c|}{\textbf{Excessively High}} &
+\cellcolor{lightgray!30}(120, 120) & \cellcolor{lightgray!30}(96, 120) &
+\cellcolor{lightgray!30}(72, 120) & \cellcolor{lightgray!30}(48, 120)\\
+\hhline{~-----}
+\end{tabular}}
+\endgroup

@@ -12,7 +12,7 @@
 
 The following \term{Conversions} within the \term{Silo} are \term{Whitelisted}.
 
-A maximum fractional loss of \term{Mown Stalk} can be specified for a \term{Conversion}, evaluated after all rewards and penalties. A negative maximum loss requires a corresponding increase in \term{Mown Stalk}. By default, no net loss is permitted except for Generalized \term{Convert}, which permits a loss of up to 100\%.
+Except for \term{Auto Convert}, a maximum fractional loss of \term{Mown Stalk} can be specified for a \term{Conversion}, evaluated after all rewards and penalties. A negative maximum loss requires a corresponding increase in \term{Mown Stalk}. By default, no net loss is permitted except for Generalized \term{Convert}, which permits a loss of up to 100\%.
 
 One or more \term{Conversions} can be made in a single transaction. The protocol processes the \term{Conversions} in a batch in order. Each \term{Conversion} has its own maximum fractional loss of \term{Mown Stalk}. \term{Conversions} of \term{Deposited} \Pinto\ to \term{Deposited} LP tokens and vice versa share the remaining \term{Convert} capacity. If any \term{Conversion} fails, the entire batch fails.
 
@@ -206,7 +206,7 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
     \end{keepunit}
 
     \begin{keepunit}
-    For \term{Conversions} of \term{Deposited} \Pinto\ to \term{Deposited} LP tokens and vice versa, excluding Generalized \term{Convert}, the protocol calculates the overall capacity using capped reserves after the \term{Conversion}. In this case, we define $\mathfrak{B}^{\text{cap}}$ as:
+    For \term{Conversions} of \term{Deposited} \Pinto\ to \term{Deposited} LP tokens and vice versa, excluding Generalized \term{Convert} and \term{Auto Convert}, the protocol calculates the overall capacity using capped reserves after the \term{Conversion}. In this case, we define $\mathfrak{B}^{\text{cap}}$ as:
 
     $$
     \mathfrak{B}^{\text{cap}}=\left|\sum_{\lambda\in\Lambda}\Delta b_{\Game}^{\lambda^{\text{cap}}}\right|
@@ -405,6 +405,8 @@ One or more \term{Conversions} can be made in a single transaction. The protocol
 
 \newpage
 \subsubsection{$\mathfrak{w}$ $\rightarrow$ \Pinto}
+
+For \term{Auto Convert}, the conditions, the number of \Pinto\ received and the treatment of \term{Mown Stalk} are defined in \hyperref[sec:auto-convert]{Section \ref*{sec:auto-convert}}. For other $\mathfrak{w} \rightarrow \Pinto$ \term{Conversions}:
 
 \begin{enumerate}
 

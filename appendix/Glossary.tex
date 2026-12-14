@@ -26,11 +26,16 @@ The following variables and terms are used throughout this whitepaper:
 
 \subsubsection{Terms}
 
-\begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
+\begin{itemize}[topsep=0pt, itemsep=1.4pt,leftmargin=16pt]
     \item[] AMM - Automated market maker;
+    \item[] \term{Auto Convert} - The automatic \term{Conversion} of \term{Deposited} LP tokens to \term{Deposited} \Pinto\ at the beginning of a \term{Season};
+    \item[] \term{Auto Convert Cycle} - The period from when an update to the \term{Chill Factor} leaves it at or above the \term{Chill Factor Threshold} until the protocol increases the Pinto supply as a result of $0<\Delta B_{\overline{t-1}}$;
     \item[] \term{Burnt} - Sent to the null address;
     \item[] \term{Blight Factor} - The counter used to determine the dynamic \term{Mown Stalk} penalty for \term{Converting} \term{Deposited} \Pinto\ to \term{Deposited} LP tokens;
     \item[] \term{Cancel} - Revoke an offer to buy or sell \term{Pods};
+    \item[] \term{Chill Factor} - The counter used to determine when to begin an \term{Auto Convert Cycle};
+    \item[] \term{Chill Factor Counter Limit} - The maximum average net trading outflow per hour in USD for the \term{Chill Factor} to increase;
+    \item[] \term{Chill Factor Threshold} - The minimum \term{Chill Factor} required to begin an \term{Auto Convert Cycle};
     \item[] \term{Conversion} - Exchange one \term{Deposited} $\lambda$ for another within the \term{Silo};
     \item[] \term{Conversion Whitelist} - The whitelist that permissions \term{Conversions} within the \term{Silo};
     \item[] \term{Convert Capacity Factor} - The fraction of the excess of \Pinto\ used to calculate the maximum PDV capacity for the \term{Mown Stalk} bonus;
@@ -62,7 +67,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Harvest} - Redeem;
     \item[] \term{Harvestable} - Redeemable;
     \item[] \term{Harvested} - Redeemed;
-    \item[] \term{LP Distribution Gauge} - The \term{Gauge Implementation} that decreases the optimal percent of \term{Deposited} LP PDV of PINTO:cbETH LP tokens and increases that of PINTO:wstETH LP tokens by the same amount;
+    \item[] \term{LP Distribution Gauge} - The \term{Gauge Implementation} that, when enabled, adjusts the optimal percentages of \term{Deposited} LP PDV at the beginning of each \term{Season};
     \item[] \term{LP Seed Gauge Points} - Points that determine \term{Grown Stalk} issuance to each non-\Pinto\ $\lambda$ per the \term{Seed Gauge System};
     \item[] \term{Liquidity Rate} - The protocol liquidity level relative to the \Pinto\ supply;
     \item[] \term{List} - Create an offer to sell \term{Pods};
@@ -93,6 +98,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] \term{Pod Order} - An offer to buy \term{Pods};
     \item[] \term{Pod Rate} - The protocol debt level relative to the \Pinto\ supply;
     \item[] \term{Pods} - The protocol-native debt asset, redeemable for \Pinto1 each once they \term{Ripen};
+    \item[] \term{Qualified Redemption} - The \term{Withdrawal} and exchange of a qualifying \term{Deposit} in a single transaction without paying a \term{Well} fee;
     \item[] \term{Raining} - $V < P_{\overline{t-1}}$, $R_{t-1}^{D} < R^{D^{\text{lower}}}$ and $R^{W^{*}} \leq R_{t-1}^{W}$;
     \item[] \term{Ripen} - Become \term{Harvestable};
     \item[] \term{Season} - Protocol-native discrete time;
@@ -130,10 +136,11 @@ The following variables and terms are used throughout this whitepaper:
 
 \subsubsection{Latin Alphabet Variables}
 
-\begin{itemize}[topsep=0pt, itemsep=1pt,leftmargin=16pt]
+\begin{itemize}[topsep=0pt, itemsep=0.55pt,leftmargin=16pt]
     \item[] $a_{t}$ - The reward for successfully calling the \code{gm} function for $t$;
     \item[] $B$ - The total \Pinto\ supply;
     \item[] $B_{t-1}$ - The \Pinto\ supply at the end of the previous \term{Season};
+    \item[] $B_{t-1}^{\mathfrak{A}}$ - The USD value of the Pinto supply at $P_{t-1}^{\mathfrak{A}}$ at the beginning of the most recent trading flow interval;
     \item[] $B_t^{\mathfrak{U}}$ - The largest time weighted average excess of \Pinto\ since the last \term{Season} with $0<\Delta B_{\overline{t-1}}$;
     \item[] $\Delta B_{\overline{t-1}}$ - The sum of time weighted average shortages or excess of \Pinto\ across liquidity pools on the \term{Minting Whitelist} over the previous \term{Season};
     \item[] $\Delta B_{\Xi-1}^{\text{EMA}}$ - The sum of shortages and excesses of \Pinto\ across liquidity pools on the \term{Minting Whitelist} calculated using the inter-block MEV manipulation resistant instantaneous reserves in Multi Flow \term{Pump};
@@ -166,8 +173,10 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\overline{\mathbf{C}}^{\text{min}}$ - The minimum average \term{Seeds} per PDV issued in the \term{Silo};
     \item[] $C_{t}$ - A \term{Stalkholder's} total \term{Seeds} during $t$;
     \item[] $C_{t,i}^{\lambda}$ - The number of \term{Seeds} during $t$ for a given $\lambda$ \term{Deposit} \term{Deposited} during $i$;
+    \item[] $C_t^{\mathfrak{A}}$ - The \term{Chill Factor Counter Limit} for $t$;
+    \item[] $C^{\mathfrak{A}^{\text{min}}}$ - The minimum \term{Chill Factor Counter Limit};
     \item[] $c_{\circ}^{\lambda}$ - The initial number of \term{Seeds} per PDV of $\lambda$ \term{Deposited};
-    \item[] $c_{t}^{\lambda}$ - The \term{Seeds} during $t$ for a given \term{Deposit};
+    \item[] $c_{t}^{\lambda}$ - The number of \term{Seeds} per PDV of $\lambda$ \term{Deposited} during $t$;
     \item[] $c_t^{\text{LP}^{\text{max}}}$ - The highest number of \term{Seeds} per PDV among currently \term{Whitelisted} LP tokens during $t$;
     \item[] $\Delta D_{t}$ - The number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season};
     \item[] $D$ - The total number of \term{Unharvestable Pods};
@@ -180,6 +189,7 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $E_t^{\text{start}}$ - The Base timestamp of the successful \code{gm} transaction that began $t$;
     \item[] $E_{\Xi}$ - The timestamp of the current block;
     \item[] $E_\Psi$ - The timestamp in which the protocol last \term{Unpaused};
+    \item[] $E_t^{\mathfrak{A}}$ - The total duration in seconds of the consecutive trading flow intervals used to calculate $O_t^{\mathfrak{A}}$;
     \item[] $E^{\mathfrak{U}^{\text{max}}}$ - The period in seconds over which PDV capacity for the \term{Mown Stalk} bonus is released;
     \item[] $E_{t}^{u^{\text{first}}}$ - The Base timestamp of the first \term{Sow} in $t$ such that \Pinto\ are considered \term{Sown} in all \term{Soil};
     \item[] $\Delta E_{t}^{u}$ - The difference in time it took for the \Pinto\ to be \term{Sown} in all \term{Soil} over the previous two \term{Seasons};
@@ -192,6 +202,9 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $g_{t,i,\varkappa^{\lambda}}^{\lambda}$ - The \term{Grown Stalk} from \term{Seeds} from $\lambda$ \term{Deposits} that can be \term{Mown} during $t$ to start earning \Pinto\ seigniorage for a given \term{Deposit} of a \term{Stalkholder} that last \term{Mowed} their \term{Grown Stalk} from $\lambda$ \term{Deposits} in $\varkappa^{\lambda}$;
     \item[] $g^{\lambda'^{*}}$ - The fraction of \term{Mown Stalk} retained after the Generalized \term{Convert} penalty;
     \item[] $g_t^{\mathfrak{D}}$ - The dynamic \term{Mown Stalk} penalty during $t$;
+    \item[] $g_t^{\mathfrak{R}}$ - The minimum combined \term{Mown Stalk} and \term{Grown Stalk} per stored PDV for \term{Qualified Redemption} during $t$;
+    \item[] $\overline{g}_{t-1}^{\mathfrak{R}}$ - The average rate of \term{Stalk} growth per PDV over the previous \term{Season} across \Pinto\ and each $\lambda\in\Lambda^{\mathfrak{R}}$, weighting each asset equally;
+    \item[] $\widetilde{g}_t^{\mathfrak{R}}$ - The exponentially weighted moving average rate of \term{Stalk} growth per PDV per \term{Season} used to calculate $g_t^{\mathfrak{R}}$;
     \item[] $g_t^{\mathfrak{U}}$ - The \term{Mown Stalk} bonus per PDV during $t$;
     \item[] $g_t^{\mathfrak{U}^{*}}$ - The last \term{Mown Stalk} bonus per PDV recorded when $\Delta B_{\overline{t-1}}\leq0$, capacity was at least mostly filled in the previous \term{Season} and demand was steady or increasing;
     \item[] $\Delta g_t^{\mathfrak{U}}$ - The change in the \term{Mown Stalk} bonus per PDV during $t$;
@@ -201,6 +214,8 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $H^{m}$ - Relative change to the \term{Maximum Temperature};
     \item[] $h$ - The \term{Temperature};
     \item[] $h_{t_{q}}$ - The \term{Temperature} in interval $q$ of $t$;
+    \item[] $I_t^{\mathfrak{A}}$ - The total net trading inflow in USD over the intervals used to calculate $O_t^{\mathfrak{A}}$;
+    \item[] $J^{\mathfrak{A}}$ - The number of \term{Deposits} per \term{Well} used to calculate the minimum \term{Deposit} size for \term{Auto Convert};
     \item[] $\mathbf{K}_{t}$ - The total \term{Stalk} in the \term{Silo} during $t$;
     \item[] $\widehat{\mathbf{K}_{t}}$ - The total \term{Mown Stalk} in the \term{Silo} during $t$;
     \item[] $K_{t}$ - A \term{Stalkholder's} total \term{Stalk} during $t$;
@@ -238,8 +253,16 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $N$ - The total \term{Burnt} \Pinto\ over all \term{Seasons};
     \item[] $N_{<\Game}^{\lambda}$ - The LP token supply of $\lambda$ before the \term{Conversion};
     \item[] $N_{\Game}^{\lambda}$ - The LP token supply of $\lambda$ after the \term{Conversion};
+    \item[] $n^{\mathfrak{A}}$ - The number of \term{Wells} on the \term{Deposit Whitelist};
+    \item[] $n^{F}$ - The number of \term{Wells} currently or previously on the \term{Flood Whitelist};
+    \item[] $O_t^{\mathfrak{A}}$ - The average net trading outflow per hour in USD over the fewest consecutive valid intervals ending at the beginning of $t$ that cover at least 24 hours;
     \item[] $P$ - The price;
     \item[] $P_{\overline{t-1}}$ - The inferred liquidity and time weighted average price of \Pinto1 compared to $V$ over the previous \term{Season};
+    \item[] $P_t^{\mathfrak{A}}$ - The price of \Pinto1 used to value the Pinto supply and update the \term{Chill Factor} at the beginning of $t$;
+    \item[] $P^{\mathfrak{A}^{*}}$ - The reference price of \Pinto1 at the start or most recent reset of the \term{Auto Convert} price schedule;
+    \item[] $P_t^{\mathfrak{A}^{\text{EMA}}}$ - The average price of \Pinto1 calculated from instantaneous Multi Flow \term{Pump} reserves, weighted by the corresponding non-\Pinto\ USD-denominated liquidity at the beginning of $t$;
+    \item[] $P_t^{\mathfrak{A}^{W}}$ - The average price of \Pinto1 calculated from completed TWA reserves, weighted by TWA non-\Pinto\ USD-denominated liquidity at the beginning of $t$;
+    \item[] $\Delta P_t^{\mathfrak{A}}$ - The maximum increase in the average price of \Pinto1 from \term{Auto Convert} at the beginning of $t$;
     \item[] $P_{\overline{t-1}}^{\mathfrak{C}}$ - The time weighted average price of \Pinto1 over the previous \term{Season}, capped at $1$, in the \term{Well} whose non-\Pinto\ USD-denominated liquidity, weighted by $f^{\mathscr{W}^{\lambda}}$, is greatest;
     \item[] $P^{\mathfrak{D}}$ - The price below which \term{Converted} PDV is subject to the \term{Mown Stalk} penalty;
     \item[] $P^{*}$ - The optimal price;
@@ -268,6 +291,9 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $S_{t_{q}}^{\text{max}}$ - The \term{Maximum Soil} in interval $q$ of $t$;
     \item[] $S_{t_{q}}^{\text{min}}$ - The \term{Minimum Soil} in interval $q$ of $t$;
     \item[] $\overline{S}^{\text{min}}$ - The minimum \term{Soil} issued when $\Delta B_{\Xi-1}^{\text{EMA}} < 0$ and $\Delta B_{\overline{t-1}} < 0$;
+    \item[] $T^{\mathfrak{A}}$ - The target number of \term{Seasons} to reach $V$ from $P^{\mathfrak{A}^{*}}$ after limiting the percentage increase;
+    \item[] $T_t^{\mathfrak{A}^{*}}$ - The target number of \term{Seasons} to reach $V$ before limiting the percentage increase at the beginning of $t$;
+    \item[] $T^{\mathfrak{A}^{\text{pause}}}$ - The number of subsequent successful \code{gm} function calls before \term{Auto Convert} can resume after a reset;
     \item[] $T_t^{\mathfrak{U}}$ - The target number of \term{Seasons} to remove $B_t^{\mathfrak{U}}$ through \term{Conversions};
     \item[] $t$ - The current \term{Season};
     \item[] $U$ - The total \term{Sown} \Pinto\ over all \term{Seasons};
@@ -281,7 +307,10 @@ The following variables and terms are used throughout this whitepaper:
     \item[] $\frac{\partial u_{t}}{\partial t}^{\text{lower}}$ - The level below which demand for \term{Soil} is considered decreasing;
     \item[] $\frac{\partial u_{t}}{\partial t}^{\text{upper}}$ - The level above or equal to which demand for \term{Soil} is considered increasing;
     \item[] $V$ - The value target for \Pinto1;
+    \item[] $V^{\mathfrak{A}^{\text{min}}}$ - The minimum USD value of a \term{Deposit} eligible for \term{Auto Convert};
     \item[] $W$ - The total non-\Pinto\ USD-denominated value of liquidity in the \term{Silo};
+    \item[] $W_{t-1}^{\mathfrak{A}}$ - The USD value of the instantaneous non-\Pinto\ reserves in the Multi Flow \term{Pumps} of the \term{Wells} at the beginning of the most recent trading flow interval;
+    \item[] $X$ - The number of \term{Seasons} used to calculate $\widetilde{g}_t^{\mathfrak{R}}$ and $g_t^{\mathfrak{R}}$;
     \item[] $Z_{i}^{\lambda}$ - The total number of $\lambda$ \term{Deposited} during \term{Season} $i$;
     \item[] $z^{\lambda}$ - A given number of \term{Deposited} $\lambda$;
     \item[] $z^{\pinto^{\mathfrak{D}}}$ - The number of \term{Converted} \Pinto\ below $P^{\mathfrak{D}}$, calculated using the output \term{Well}'s inter-block MEV manipulation resistant instantaneous reserves;
@@ -291,8 +320,11 @@ The following variables and terms are used throughout this whitepaper:
 
 \subsubsection{Mathfrak Style Latin Alphabet Variables}
 
-\begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
+\begin{itemize}[topsep=0pt, itemsep=1.4pt,leftmargin=16pt]
 
+    \item[] $\mathfrak{A}_t$ - The \term{Chill Factor} during $t$;
+    \item[] $\mathfrak{A}^{\circ}$ - The initial number of increases required in the \term{Chill Factor} at an unchanged threshold, up to that threshold;
+    \item[] $\mathfrak{A}_t^*$ - The \term{Chill Factor Threshold} for $t$;
     \item[] $\Delta\mathfrak{B}^{\text{max}}$ - The maximum movement away from the value target for a \term{Conversion};
     \item[] $\Delta\mathfrak{B}^{\text{max}^{\text{LAST}}}$ - The per-block \term{Convert} capacity penalty;
     \item[] $\mathfrak{B}^{\text{cap}}$ - The overall \term{Convert} capacity calculated from capped reserves;
@@ -338,13 +370,13 @@ The following variables and terms are used throughout this whitepaper:
 
 \subsubsection{Mathscr Style Latin Alphabet Variables}
 
-\begin{itemize}[topsep=0pt, itemsep=2pt,leftmargin=16pt]
+\begin{itemize}[topsep=0pt, itemsep=0.5pt,leftmargin=16pt]
     \item[] $\mathscr{B}^{\lambda^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda$;
     \item[] $\mathscr{B}_t^{\lambda^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda$ relative to the LP tokens with nonzero \term{Deposited} PDV at the beginning of $t$;
     \item[] $\mathscr{B}^{\lambda'^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda'$;
-    \item[] $\widetilde{\mathscr{B}}^{\varphi^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\varphi$ after the \term{LP Distribution Gauge} adjustment;
-    \item[] $\widetilde{\mathscr{B}}^{\varsigma^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\varsigma$ after the \term{LP Distribution Gauge} adjustment;
-    \item[] $\Delta\mathscr{B}$ - The maximum change in the optimal percent of \term{Deposited} LP PDV of $\varphi$ and $\varsigma$ per \term{LP Distribution Gauge} adjustment;
+    \item[] $\widetilde{\mathscr{B}}^{\lambda^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda$ after the \term{LP Distribution Gauge} runs;
+    \item[] $\widetilde{\mathscr{B}}^{\lambda'^{*}}$ - The optimal percent of \term{Deposited} LP PDV of $\lambda'$ after the \term{LP Distribution Gauge} runs;
+    \item[] $\Delta\mathscr{B}$ - The maximum change in either optimal percent of \term{Deposited} LP PDV per adjustment;
     \item[] $\mathscr{B}^{\lambda}$ - The percent of \term{Deposited} LP PDV of $\lambda$ during $t$;
     \item[] $\mathscr{B}^{\lambda'}$ - The percent of \term{Deposited} PDV of $\lambda'$;
     \item[] $\mathscr{C}_{t}$ - The \term{Crop Ratio} during $t$;
@@ -379,19 +411,29 @@ The following variables and terms are used throughout this whitepaper:
 \subsubsection{Greek Alphabet Variables}
 
 \begin{itemize}[topsep=0pt, itemsep=0.5pt,leftmargin=16pt]
+    \item[] $\delta^{\mathfrak{A}}$ - The target percentage increase in the price of \Pinto1 per \term{Season} from \term{Auto Convert};
+    \item[] $\delta^{\mathfrak{A}^{\text{max}}}$ - The maximum percentage increase in the price of \Pinto1 in a \term{Well} per \term{Season} from \term{Auto Convert};
+    \item[] $\delta^{\mathfrak{A}^{\text{reset}}}$ - The minimum relative decline from $P^{\mathfrak{A}^{*}}$ required to reset the reference price;
     \item[] $\eta^{\pinto}$ - \term{Earned} \Pinto;
     \item[] $\eta_{t}^{c}$ - The \term{Plantable Seeds} associated with a \term{Stalkholder's} $\eta^{\pinto}$ that can be \term{Planted} to start earning \term{Grown Stalk} during $t$;
     \item[] $\Lambda$ - The \term{Deposit Whitelist};
     \item[] $\Lambda^{\text{all}}$ - The set of currently or previously \term{Whitelisted} assets;
+    \item[] $\Lambda^{\mathfrak{R}}$ - The set of LP tokens of \term{Wells} on the \term{Deposit Whitelist} enabled for \term{Qualified Redemption};
     \item[] $\lambda$ - \Pinto\ and other currently or previously \term{Whitelisted} assets;
     \item[] $\lambda_{\nonpinto,{t-1}_0,\Game}^{\text{SMA}}$ - The inter-block MEV manipulation resistant TWA non-\Pinto\ reserves in the Multi Flow \term{Pump} of $\lambda$ from the beginning of the previous \term{Season} to the current transaction;
     \item[] $\lambda_{\lambda,{t-1}_0,\Game}^{\text{SMA}}$ - The inter-block MEV manipulation resistant TWA number of $\lambda$ LP tokens from the beginning of the previous \term{Season} to the current transaction;
     \item[] $\lambda^{\rho}$ - The LP token supply change cap per block set in Multi Flow;
     \item[] $f^{\lambda \rightarrow \lambda'}(z^{\lambda})$ - The function to determine the number of $\lambda'$ received for \term{Converting} a given number of $\lambda$;
     \item[] $f^{\lambda \rightarrow \lambda'}(z^{\lambda} \rightarrow z^{\lambda'})$ - The function to determine the number of \term{Mown Stalk} rewarded or burned for \term{Converting} a given number of $\lambda$ to $\lambda'$;
+    \item[] $\mu^{\mathfrak{A}^{B}}$ - The supply scalar used to calculate the \term{Chill Factor Counter Limit};
+    \item[] $\mu^{\mathfrak{A}^{W}}$ - The liquidity scalar used to calculate the \term{Chill Factor Counter Limit};
+    \item[] $\mu^{\mathfrak{A}^{\text{pause}}}$ - The multiple of the \term{Chill Factor Counter Limit} above which \term{Auto Convert} pauses;
     \item[] $\mu^{\mathfrak{D}}$ - The supply scalar used to increase the minting threshold for the \term{Mown Stalk} penalty;
     \item[] $\sigma$ - A control variable used to calculate the \term{Temperature} during the \term{Morning};
-    \item[] $\rho$ - The exchange rate cap per block set in Multi Flow; and
+    \item[] $\rho$ - The exchange rate cap per block set in Multi Flow;
+    \item[] $\tau$ - The default \term{Well} fee;
+    \item[] $\tau^{\mathfrak{w}}$ - The fee charged by $\mathfrak{w}$;
+    \item[] $\tau^{\mathfrak{A}^{\text{min}}}$ - The minimum fee required of a \term{Well} for \term{Auto Convert}; and
     \item[] $\phi$ - PINTO:USDC LP tokens.
 \end{itemize}
 

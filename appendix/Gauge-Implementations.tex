@@ -162,22 +162,22 @@ $B_t^{\mathfrak{U}}$, $\mathfrak{U}_t$ and $g_t^{\mathfrak{U}^{*}}$ were initial
 
 \subsubsection{LP Distribution Gauge}\label{sec:lp-distribution-gauge}
 
-At the time of PI-14\fref{pinto.money/pi-14} deployment (\textit{i.e.}, $t=10217$), the optimal percent of \term{Deposited} LP PDV of PINTO:cbETH LP tokens ($\varphi$) was 33.333333\% and that of PINTO:wstETH LP tokens ($\varsigma$) was 0\%.
+When enabled, the \term{LP Distribution Gauge} can adjust the optimal percentages of \term{Deposited} LP PDV only at the beginning of each \term{Season}, after the \term{Seed Gauge System} runs.
 
-At the beginning of each \term{Season}, after the \term{Seed Gauge System} runs, the \term{LP Distribution Gauge} decreases $\mathscr{B}^{\varphi^{*}}$ toward 0\% and increases $\mathscr{B}^{\varsigma^{*}}$ toward 33.333333\%. Each percentage changes by at most $\Delta\mathscr{B}$, such that $\Delta\mathscr{B}\in\{j\times10^{-8}\mid j\in\mathbb{Z}^{+}\}$.
+For two LP tokens $\lambda$ and $\lambda'$ on the \term{Deposit Whitelist}, the \term{LP Distribution Gauge} decreases $\mathscr{B}^{\lambda^{*}}$ toward 0\% and increases $\mathscr{B}^{\lambda'^{*}}$ by the same amount. The target for $\mathscr{B}^{\lambda'^{*}}$ is the sum of the two optimal percentages before the first adjustment. Each percentage changes by at most $\Delta\mathscr{B}$, such that $\Delta\mathscr{B}\in\{j\times10^{-8}\mid j\in\mathbb{Z}^{+}\}$.
 
 \begin{keepunit}
-Therefore, we define the optimal percent of \term{Deposited} LP PDV of $\varphi$ after the adjustment ($\widetilde{\mathscr{B}}^{\varphi^{*}}$) and of $\varsigma$ after the adjustment ($\widetilde{\mathscr{B}}^{\varsigma^{*}}$), such that $\widetilde{\mathscr{B}}^{\varphi^{*}},\ \widetilde{\mathscr{B}}^{\varsigma^{*}} \in \{j\times 10^{-8}\mid j\in\mathbb{N}\}$, for a given $\mathscr{B}^{\varphi^{*}}$, $\Delta\mathscr{B}$ and $\mathscr{B}^{\varsigma^{*}}$ as:
+Therefore, we define the optimal percentages of \term{Deposited} LP PDV of $\lambda$ and $\lambda'$ after the adjustment ($\widetilde{\mathscr{B}}^{\lambda^{*}}$ and $\widetilde{\mathscr{B}}^{\lambda'^{*}}$, respectively), such that $\widetilde{\mathscr{B}}^{\lambda^{*}},\ \widetilde{\mathscr{B}}^{\lambda'^{*}} \in \{j\times 10^{-8}\mid j\in\mathbb{N}\}$, for a given $\mathscr{B}^{\lambda^{*}}$, $\Delta\mathscr{B}$ and $\mathscr{B}^{\lambda'^{*}}$ as:
 
 $$
 \begin{aligned}
-\widetilde{\mathscr{B}}^{\varphi^{*}} &= \max\left(0,\ \mathscr{B}^{\varphi^{*}} - \Delta\mathscr{B}\right)\\[2mm]
-\widetilde{\mathscr{B}}^{\varsigma^{*}} &= \min\left(0.33333333,\ \mathscr{B}^{\varsigma^{*}} + \Delta\mathscr{B}\right)
+\widetilde{\mathscr{B}}^{\lambda^{*}} &= \max\left(0,\ \mathscr{B}^{\lambda^{*}} - \Delta\mathscr{B}\right)\\[2mm]
+\widetilde{\mathscr{B}}^{\lambda'^{*}} &= \min\left(\mathscr{B}^{\lambda^{*}} + \mathscr{B}^{\lambda'^{*}},\ \mathscr{B}^{\lambda'^{*}} + \Delta\mathscr{B}\right)
 \end{aligned}
 $$
-
-With the initial optimal percentages and $\Delta\mathscr{B}$, both targets are reached after 360 successful adjustments. If both targets have already been reached at the beginning of an update, the protocol deactivates the \term{LP Distribution Gauge}.
 \end{keepunit}
+
+If both targets have already been reached at the beginning of an update, the protocol deactivates the \term{LP Distribution Gauge}. If the adjustment fails, the optimal percentages and the \term{LP Distribution Gauge} remain unchanged.
 
 \endgroup
 
