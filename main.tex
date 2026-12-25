@@ -247,16 +247,16 @@
 
         \normalsize{\href{https://pinto.money/}{pinto.money}}
 
-        \footnotesize{Whitepaper Version:} {\normalsize{1.2.8}}
+        \footnotesize{Whitepaper Version:} {\normalsize{1.2.9}}
 
         \vspace{-0.25cm}
-        \footnotesize{Published:} {\normalsize{December 13, 2026}}
+        \footnotesize{Published:} {\normalsize{December 24, 2026}}
 
         \vspace{-0.25cm}
-        \footnotesize{Code Version:} \href{https://github.com/pinto-org/protocol/releases}{\normalsize{1.4.0}}~\footnote{\href{https://github.com/pinto-org/protocol/releases}{github.com/pinto-org/protocol/releases}}
+        \footnotesize{Code Version:} \href{https://github.com/pinto-org/protocol/tree/52f7d43ec8a4d90d789f69d48bdae4c798d1baab}{\normalsize{1.5.0}}~\footnote{\href{https://github.com/pinto-org/protocol/tree/52f7d43ec8a4d90d789f69d48bdae4c798d1baab}{github.com/pinto-org/protocol/tree/52f7d43}}
 
         \vspace{-0.25cm}
-        \footnotesize{Deployed:} {\normalsize{December 13, 2026}}
+        \footnotesize{Deployed:} {\normalsize{December 24, 2026}}
         
         \vspace{0.1cm}
 
@@ -528,9 +528,9 @@ The \term{Stalk System} decentralizes ownership of \Pinto\ over time and creates
 
 The \term{Seed Gauge System} decentralizes ownership of \Pinto\ over time and creates protocol-native financial incentives to (1) \term{Deposit} assets into the \term{Silo}, (2) leave assets \term{Deposited} in the \term{Silo} and (3) align \term{Depositors'} interests with the health of the protocol.
 
-\term{Seeds} are not liquid. At the beginning of each \term{Season}, the total number of \term{Seeds} is calculated such that a new \term{Deposit} with an average number of \term{Seeds} per PDV, averaged across all \term{Deposits} in the \term{Silo} that are not \term{Germinating}, will catch up to the average \term{Mown Stalk} per PDV across all \term{Deposits} in the \term{Silo} at the beginning of $t$ in $\mathscr{T}$ \term{Seasons}, such that $\mathscr{T}\in \mathbb{Z}^{+}$.
+\term{Seeds} are not liquid. At the beginning of each \term{Season}, the total number of \term{Seeds} is calculated, subject to the initial and minimum averages, such that a new \term{Deposit} with an average number of \term{Seeds} per PDV, averaged across all \term{Deposits} in the \term{Silo} that are not \term{Germinating}, will catch up to the average \term{Mown Stalk} per PDV across all \term{Deposits} in the \term{Silo} at the beginning of $t$ in $\mathscr{T}$ \term{Seasons}, such that $\mathscr{T}\in \mathbb{Z}^{+}$.
 
-The \term{Crop Ratio} during $t$ ($\mathscr{C}_{t}$), such that $\mathscr{C}_{t} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, determines the ratio between (1) the \term{Seeds} per \Pinto\ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$ ($\mathbf{L}_{t}^{\pinto}$) (\textit{i.e.}, $\frac{c_{t}^{\pinto}}{\mathbf{L}_{t}^{\pinto}}$) and (2) the \term{Seeds} per PDV of the $\lambda$ with the highest \term{LP Seed Gauge Points} per PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$ ($\mathbf{L}_{t}^{\lambda^{\text{max}}}$) (\textit{i.e.}, $\frac{c_{t}^{\lambda}}{\mathbf{L}_{t}^{\lambda^{\text{max}}}}$), such that $\mathbf{L}_{t}^{\pinto},\ \mathbf{L}_{t}^{\lambda^{\text{max}}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
+The \term{Crop Ratio} during $t$ ($\mathscr{C}_{t}$), such that $\mathscr{C}_{t} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$, determines the ratio between (1) the \term{Seeds} per \Pinto\ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$ ($\mathbf{L}_{t}^{\pinto}$) (\textit{i.e.},~$c_{t}^{\pinto}$) and (2) the \term{Seeds} per PDV of the eligible $\lambda$ (defined below) with the highest \term{LP Seed Gauge Points} per PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$ ($\mathbf{L}_{t}^{\lambda^{\text{max}}}$) (\textit{i.e.},~$c_{t}^{\lambda}$), such that $\mathbf{L}_{t}^{\pinto} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$ and $\mathbf{L}_{t}^{\lambda^{\text{max}}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$.
 
 The distribution of \term{Seeds} across $\lambda$ during $t$ is a function of (1) the \term{Crop Ratio} and (2) the distribution of \term{LP Seed Gauge Points}.
 
@@ -641,39 +641,24 @@ When a \term{Stalkholder} \term{Converts} multiple $\lambda$ \term{Deposits}, th
 
 A \term{Stalkholder's} total \term{Seeds} is the sum of the \term{Seeds} for each of their \term{Deposits}.
 
-For $\lambda \in \Lambda^{\text{all}}$ and $\lambda \notin \Lambda$, $c_{t}^{\lambda}=10^{-6}$. For $\lambda \in \Lambda$, the number of \term{Seeds} per PDV during $t$ are determined by (1) the total \term{Seeds} that \term{Season} ($\mathbf{C}_{t}$), such that $\mathbf{C}_{t} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, (2) the \term{Seed Gauge Points} of $\lambda$ ($\mathscr{S}_{t}^{\lambda}$), such that $\mathscr{S}_{t}^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, (3) $\mathbf{L}_{t}^{\lambda}$, and (4) the total \term{Seed Gauge Points} ($\mathscr{S}_{t}$), such that $\mathscr{S}_{t} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$.
+For $\lambda \in \Lambda^{\text{all}}$ and $\lambda \notin \Lambda$, $c_{t}^{\lambda}=10^{-6}$. For $\lambda \in \Lambda$, the number of \term{Seeds} per PDV during $t$ are determined by (1) the total \term{Seeds} that \term{Season} ($\mathbf{C}_{t}$), such that $\mathbf{C}_{t} \in \{j \times 10^{-12} \mid j \in \mathbb{Z}^{+} \}$, (2) the \term{Seed Gauge Points} of $\lambda$ ($\mathscr{S}_{t}^{\lambda}$), such that $\mathscr{S}_{t}^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, (3) $\mathbf{L}_{t}^{\lambda}$, and (4) the total \term{Seed Gauge Points} ($\mathscr{S}_{t}$), such that $\mathscr{S}_{t} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$.
 
-The minimum number of \term{Seeds} per PDV is $10^{-6}$. When the protocol updates the number of \term{Seeds} per PDV, an LP token with no \term{Deposited} PDV receives this minimum.
+The minimum number of \term{Seeds} per PDV is $10^{-6}$. When the protocol updates the number of \term{Seeds} per PDV, an ineligible LP token (defined below) receives this minimum.
 
-\begin{keepunit}
-We define $\mathbf{C}_{t}$ for a given initial average \term{Seeds} per PDV ($\overline{\mathbf{C}}^{\circ}$), total PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $i$ ($\mathbf{L}_{i}^{\lambda}$), $\mathscr{T}$, $\widehat{\mathbf{K}_{t}}$, the corresponding PDV at the beginning of $t$ ($\mathbf{L}_{t}^{\lambda}$), such that $\mathbf{L}_{i}^{\lambda},\ \mathbf{L}_{t}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}\ \forall\ \lambda \in \Lambda^{\text{all}}$, and minimum average \term{Seeds} per PDV ($\overline{\mathbf{C}}^{\text{min}}$), such that $\overline{\mathbf{C}}^{\circ},\ \overline{\mathbf{C}}^{\text{min}} \in \{j \times 10^{-12} \mid j \in \mathbb{Z}^{+} \}$, as: 
+We define $\mathbf{C}_{t}$ for a given initial average \term{Seeds} per PDV ($\overline{\mathbf{C}}^{\circ}$), minimum average \term{Seeds} per PDV ($\overline{\mathbf{C}}^{\text{min}}$), such that $\overline{\mathbf{C}}^{\circ},\ \overline{\mathbf{C}}^{\text{min}} \in \{j \times 10^{-12} \mid j \in \mathbb{Z}^{+} \}$, $\mathscr{T}$, $\widehat{\mathbf{K}_{t}}$ and total PDV of $\lambda$ \term{Deposited} in the \term{Silo} that are not \term{Germinating} at the beginning of $t$ ($\mathbf{L}_{t}^{\lambda}$), such that $\mathbf{L}_{t}^{\lambda} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}\ \forall\ \lambda \in \Lambda^{\text{all}}$.
 
-    $$ 
-        \mathbf{C}_{t} = 
-        \begin{cases}
-            \frac{\overline{\mathbf{C}}^{\circ}}
-                {\sum\limits_{\lambda \in \Lambda^{\text{all}}}
-                                            \mathbf{L}_{i}^{\lambda}}
-                & \text{if } t < \mathscr{T}\ |\
-                \frac{10000 \times \widehat{\mathbf{K}_{t}}}
-                        {\mathscr{T} \times 
-                            \sum\limits_{\lambda \in \Lambda^{\text{all}}}{\mathbf{L}_{t}^{\lambda}}}
-                < \frac{\overline{\mathbf{C}}^{\circ}}
-                    {\sum\limits_{\lambda \in \Lambda^{\text{all}}} 
-                                                \mathbf{L}_{i}^{\lambda}}\ \forall\ \mathscr{T} < t \\
-                
-            \text{max}
-            \left(\frac{\overline{\mathbf{C}}^{\text{min}}}
-                    {\sum\limits_{\lambda \in \Lambda^{\text{all}}}
-                                                \mathbf{L}_{i}^{\lambda}},\ 
-            \frac{10000 \times \widehat{\mathbf{K}_{t}}}
-                    {\mathscr{T} \times 
-                        \sum\limits_{\lambda \in \Lambda^{\text{all}}}{\mathbf{L}_{t}^{\lambda}}}
-            \right)
-                & \text{else}
-        \end{cases}
-    $$
-\end{keepunit}
+The average \term{Seeds} per PDV required to catch up in $\mathscr T$ \term{Seasons} ($\overline{\mathbf C}_t^*$), such that $\overline{\mathbf C}_t^*\in\{j\times10^{-12}\mid j\in\mathbb N\}$, is:
+$$
+\overline{\mathbf C}_t^*=10^{-12}\left\lfloor\frac{10^6}{\mathscr T}\left\lfloor\frac{10^{10}\widehat{\mathbf K_t}}{\sum_{\lambda\in\Lambda^{\text{all}}}\mathbf L_t^\lambda}\right\rfloor\right\rfloor
+$$
+Therefore, we define $\mathbf{C}_{t}$, rounded down to the nearest $10^{-12}$, as:
+$$
+\mathbf C_t=\left(\sum_{\lambda\in\Lambda}\mathbf L_t^\lambda\right)
+\begin{cases}
+\overline{\mathbf C}^{\circ}&\text{until the first update for which }\overline{\mathbf C}_t^*>\overline{\mathbf C}^{\circ}\\
+\max(\overline{\mathbf C}^{\text{min}},\ \overline{\mathbf C}_t^*)&\text{from that update on.}
+\end{cases}
+$$
 
 The \term{Seed Gauge Points} of $\lambda$ during $t$ are a function of $\mathscr{C}_{t}$, the \term{LP Seed Gauge Points} per PDV of $\lambda$ during $t$ ($\mathscr{V}_{t}^{\lambda}$), such that $\mathscr{V}_{t}^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}\ \forall\ \lambda$, and $\mathbf{L}_{t}^{\lambda}$.
 
@@ -699,42 +684,38 @@ We define $\mathscr{C}_{t}$ for a given $\mathscr{C}^{\text{rain}}$, $\mathscr{X
 
 The \term{LP Seed Gauge Points} of $\lambda$ during $t$ ($\mathscr{L}_t^{\lambda}$), such that $\mathscr{L}_t^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, are normalized using a maximum total \term{LP Seed Gauge Points} ($\mathscr{L}^{\text{max}}$), such that $\mathscr{L}^{\text{max}} \in \{j \times 10^{-18} \mid j \in \mathbb{Z}^{+} \}$. When there is only one LP token on the \term{Deposit Whitelist}, its \term{LP Seed Gauge Points} are $\mathscr{L}^{\text{max}}$.
 
-When there are multiple LP tokens on the \term{Deposit Whitelist}, $\mathscr{L}_t^{\lambda}$ is based on (1) $f^{\mathscr{L}^{\lambda}}$, (2) $\mathscr{L}^{\text{max}}$, and (3) the optimal percent of \term{Deposited} LP PDV of $\lambda$ relative to the LP tokens with nonzero \term{Deposited} PDV at the beginning of $t$ ($\mathscr{B}_t^{\lambda^{*}}$), such that $\mathscr{B}_t^{\lambda^{*}} \in \{j \times 10^{-8} \mid j \in \mathbb{N} \}$.
+An LP token is eligible if its share of the non-\term{Germinating} \term{Deposited} LP PDV on the \term{Deposit Whitelist} at the beginning of $t$ is at least $\mathscr B^{\text{min}}$, such that $\mathscr B^{\text{min}}\in\{j\times10^{-8}\mid j\in\mathbb Z^+,\ j\leq10^8\}$.
 
-The protocol does not update the \term{LP Seed Gauge Points} or the number of \term{Seeds} per PDV if (1) the USD price of the non-Pinto asset in any \term{Well} on the \term{Deposit Whitelist} is 0, (2) the total \term{Deposited} LP PDV is 0 or (3) the total \term{LP Seed Gauge Points} before normalization is 0.
+When there are multiple LP tokens on the \term{Deposit Whitelist}, $\mathscr{L}_t^{\lambda}$ is based on (1) $f^{\mathscr{L}^{\lambda}}$, (2) $\mathscr{L}^{\text{max}}$, and (3) the optimal percent of \term{Deposited} LP PDV of $\lambda$ relative to the eligible LP tokens at the beginning of $t$ ($\mathscr{B}_t^{\lambda^{*}}$), such that $\mathscr{B}_t^{\lambda^{*}} \in \{j \times 10^{-8} \mid j \in \mathbb{N} \}$.
 
-\begin{keepunit}
-When the sum of the optimal percentages of LP tokens with nonzero \term{Deposited} PDV is positive, we define $\mathscr{B}_t^{\lambda^{*}}$ for a given $\mathscr{B}^{\lambda^{*}}$ and $\mathbf{L}_t^{\lambda}$ as:
+The protocol does not update the \term{LP Seed Gauge Points} or the number of \term{Seeds} per PDV if (1) the USD price of the non-Pinto asset in any \term{Well} on the \term{Deposit Whitelist} is 0, (2) the total \term{Deposited} LP PDV is 0 or, for multiple LP tokens, (3) the sum of eligible optimal percentages is 0 or (4) the total \term{LP Seed Gauge Points} before normalization is 0. Condition (2) alone does not affect the points of a sole LP token.
 
-    $$
-        \mathscr{B}_t^{\lambda^{*}} =
-        \frac{\mathscr{B}^{\lambda^{*}}}
-        {\displaystyle\sum_{\lambda'\in\Lambda,\ \lambda'\neq\pinto,\ 0<\mathbf{L}_t^{\lambda'}}\mathscr{B}^{\lambda'^{*}}}
-    $$
-\end{keepunit}
+When the sum of the optimal percentages of eligible LP tokens is positive, we define the percent of \term{Deposited} LP PDV of an eligible $\lambda$ during $t$ ($\mathscr{B}^{\lambda}$), such that $\mathscr{B}^{\lambda} \in \{j \times 10^{-8} \mid j \in \mathbb{Z}^{+} \}$, and $\mathscr{B}_t^{\lambda^{*}}$ for a given $\mathbf{L}_t^{\lambda}$ and $\mathscr{B}^{\lambda^{*}}$, rounding both down to the nearest $10^{-8}$ for $f^{\mathscr L^\lambda}$, as:
+$$
+\mathscr B^\lambda=\frac{\mathbf L_t^\lambda}{\displaystyle\sum_{\lambda'\ \text{eligible}}\mathbf L_t^{\lambda'}},\qquad
+\mathscr B_t^{\lambda^*}=\frac{\mathscr B^{\lambda^*}}{\displaystyle\sum_{\lambda'\ \text{eligible}}\mathscr B^{\lambda'^*}}
+$$
 
-\begin{keepunit}
-We define the \term{LP Seed Gauge Points} of $\lambda$ before normalization during $t$ ($\widehat{\mathscr{L}}_t^{\lambda}$), such that $\widehat{\mathscr{L}}_t^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, for a given $f^{\mathscr{L}^{\lambda}}$, $\mathscr{L}^{\text{max}}$, $\mathscr{B}^{\lambda^{*}}$, $\mathbf{L}_t^{\lambda}$ and the percent of \term{Deposited} LP PDV of $\lambda$ during $t$ ($\mathscr{B}^{\lambda}$), such that $\mathscr{B}^{\lambda} \in \{j \times 10^{-8} \mid j \in \mathbb{N} \}$, as:
+We define the \term{LP Seed Gauge Points} of $\lambda$ before normalization during $t$ ($\widehat{\mathscr{L}}_t^{\lambda}$), such that $\widehat{\mathscr{L}}_t^{\lambda} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$, for a given $f^{\mathscr{L}^{\lambda}}$ as:
+$$
+\widehat{\mathscr L}_t^\lambda=
+\begin{cases}
+f^{\mathscr L^\lambda} &\text{if }\lambda\text{ is eligible}\\
+0 &\text{else}
+\end{cases}
+$$
+If $f^{\mathscr L^\lambda}$ fails to return valid points, the protocol uses the previous \term{LP Seed Gauge Points}. An ineligible LP token retains its stored points, but $\mathscr L_t^\lambda=0$ for the distribution of \term{Seeds} during $t$.
 
-    $$
-        \widehat{\mathscr{L}}_t^{\lambda} =
-        \begin{cases}
-            \min\left(f^{\mathscr{L}^{\lambda}},\ \frac{2\times\mathscr{L}^{\text{max}}\times\mathscr{B}^{\lambda^{*}}}{\displaystyle\sum_{\lambda'\in\Lambda,\ \lambda'\neq\pinto,\ 0<\mathbf{L}_t^{\lambda'}}\mathscr{B}^{\lambda'^{*}}}\right)
-                & \text{if}\;0<\mathscr{B}^{\lambda}\\
-            0 & \text{else}
-        \end{cases}
-    $$
-\end{keepunit}
-
-\begin{keepunit}
-Therefore, we define $\mathscr{L}_t^{\lambda}$ for a given $\widehat{\mathscr{L}}_t^{\lambda}$ and $\mathscr{L}^{\text{max}}$ as:
+Therefore, we define $\mathscr{L}_t^{\lambda}$ for a given $\widehat{\mathscr{L}}_t^{\lambda}$ and $\mathscr{L}^{\text{max}}$ before applying the maximum per LP token as:
 
     $$
         \mathscr{L}_t^{\lambda}=
         \frac{\widehat{\mathscr{L}}_t^{\lambda}\times\mathscr{L}^{\text{max}}}
              {\displaystyle\sum_{\lambda'\in\Lambda,\ \lambda'\neq\pinto}\widehat{\mathscr{L}}_t^{\lambda'}}
     $$
-\end{keepunit}
+
+
+If $\mathscr L_t^\lambda$ exceeds $2\times\mathscr L^{\text{max}}\times\mathscr B_t^{\lambda^{*}}$ (before rounding $\mathscr B_t^{\lambda^{*}}$), the protocol assigns that maximum to $\lambda$ and repeats the calculation with the remaining points and LP tokens. If every LP token with positive points would exceed its maximum, the protocol distributes $\mathscr L^{\text{max}}$ among them in proportion to their maxima. If their sum is 0, it skips the update.
 
 \begin{keepunit}
 We define $\mathscr{V}_{t}^{\lambda}$ for a given $\mathscr{L}_{t}^{\lambda}$ and $\mathbf{L}_{t}^{\lambda}$ as:
@@ -775,17 +756,16 @@ We define $\mathscr{S}_t$ for a given $\mathscr{L}^{\text{max}}$ and $\mathscr{S
 \end{keepunit}
 
 \begin{keepunit}
-Therefore, for $\lambda \in \Lambda$, we define $c_{t}^{\lambda}$ given $\mathbf{C}_{t}$, $\mathscr{S}_{t}^{\lambda}$, $\mathbf{L}_{t}^{\lambda}$ and $\mathscr{S}_{t}$ as: 
-
-    $$
-        c_{t}^{\lambda} =
-        \begin{cases}
-            \max\left(10^{-6},\ \dfrac{\mathbf{C}_{t} \times \mathscr{S}_{t}^{\lambda}}
-                 {\mathbf{L}_{t}^{\lambda} \times \mathscr{S}_{t}}\right)
-                & \text{if}\;0<\mathbf{L}_{t}^{\lambda}\\[3mm]
-            10^{-6} & \text{else}
-        \end{cases}
-    $$
+The protocol rounds \term{Seed Gauge Points} and \term{Seed Gauge Points} per PDV down to the nearest $10^{-18}$ at each step. Therefore, for $\lambda \in \Lambda$, we define $c_{t}^{\lambda}$ given $\mathbf{C}_{t}$, $\mathscr{S}_{t}$, $\mathscr{C}_{t}$ and $\mathscr{V}_{t}^{\lambda}$ as:
+$$
+c_t^\lambda=10^{-6}\min\!\left(2^{39}-1,\ \max\!\left(1,\ \left\lfloor 10^{-6}
+\left\lfloor\frac{10^{12}\mathbf{C}_t}{\mathscr{S}_t}\right\rfloor
+\begin{cases}
+\mathscr{C}_t\max_{\lambda'\ \text{eligible}}\mathscr{V}_t^{\lambda'}&\text{if }\lambda==\Pinto\\
+\mathscr{V}_t^\lambda&\text{else}
+\end{cases}
+\right\rfloor\right)\right)
+$$
 
 \end{keepunit}
 
@@ -1432,6 +1412,7 @@ We define $m_{t}$ for a given $\Delta B_{\overline{t-1}}$ and $a_{t}$ as:
     $$
 
 The distribution of the additional mint is dependent on $\Delta B_{\overline{t-1}}$, $D$ and $B$. If $0 < \frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000} < D$ (\textit{i.e.}, there are at least $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ \term{Unharvestable Pods}), $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ \term{Pods} \term{Ripen} and become \term{Harvestable}, up to $\frac{\Delta B_{\overline{t-1}}\ \times\ 30}{1000}$ newly minted Pinto are distributed to the Pinto development budget or to repay Beanstalk debt, and the remaining newly minted Pinto are distributed to \term{Stalkholders}. If $0 < D < \frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$ (\textit{i.e.}, there are less \term{Unharvestable Pods} than $\frac{\Delta B_{\overline{t-1}}\ \times\ 485}{1000}$), $D$ \term{Pods} \term{Ripen} and become \term{Harvestable}, up to $\frac{\Delta B_{\overline{t-1}}\ \times\ 30}{1000}$ newly minted Pinto are distributed to the Pinto development budget or to repay Beanstalk debt, and the remaining newly minted Pinto are distributed to \term{Stalkholders}.
+If a Beanstalk debt repayment fails, the protocol burns only that recipient's allocation. The debt remains outstanding.
 
 In a \term{Flood} (defined below), the number of \term{Pods} that \term{Ripen} and become \term{Harvestable} at the beginning of each \term{Season} ($\Delta D_{t}$) is based on the maximum percent of the Pinto supply worth of \term{Pods} that become \term{Harvestable} during a \term{Flood} ($D^{F}$), such that $\Delta D_{t},\ D^{F} \in \{j \times 10^{-6} \mid j \in \mathbb{N} \}$.
 
@@ -1694,10 +1675,10 @@ $\mathscr{X}^{m}$ and $\mathscr{X}^{b}$ are shown in Figures \ref{Crop Scalar Ch
 
 \subsection{Mown Stalk Penalty}\label{sec:mown-stalk-penalty}
 
-The protocol applies a 100\% \term{Mown Stalk} penalty to the greater of (1) the portion of \term{Converted} PDV that moves the price of \Pinto1 in currently \term{Whitelisted} \term{Wells} farther from its value target, whether above or below it, and (2) the portion that moves it toward its value target in excess of the per-block \term{Convert} capacity. Both portions are measured relative to the change in the shortage or excess of \Pinto\ from a simulated addition or removal of liquidity. If the input and output assets are the same, this change is zero or the protocol performs an \term{Auto Convert}, the penalty does not apply.
+The protocol applies a 100\% \term{Mown Stalk} penalty to the portion of \term{Converted} PDV that (1) moves the price of \Pinto1 farther from its value target, whether above or below it, or (2) moves it toward its value target in excess of the remaining \term{Convert} capacity. Both portions depend on the change in the shortage or excess of \Pinto. Capacity applies in each direction per \term{Well} and across currently \term{Whitelisted} \term{Wells}. Capacity used counts in full that second, then depends on the \term{Mown Stalk} at risk, changes in capped reserves and elapsed time (see \hyperlink{subsubsection.12.11.3}{Section 12.11.3}). If the input and output assets are the same or the protocol performs an \term{Auto Convert}, the penalty does not apply.
 
 \begin{keepunit}
-Additionally, unless the inter-block MEV manipulation resistant instantaneous price of \Pinto1 in the output \term{Well}, after accounting for the \term{Converted} \Pinto, is above the penalty price ($P^{\mathfrak{D}}$), such that $P^{\mathfrak{D}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, the protocol applies a dynamic \term{Mown Stalk} penalty for \term{Converting} \term{Deposited} \Pinto\ to \term{Deposited} LP tokens during $t$ ($g_t^{\mathfrak{D}}$), such that $g_t^{\mathfrak{D}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$. This dynamic penalty applies only to the portion of \term{Converted} PDV below $P^{\mathfrak{D}}$.
+Additionally, unless the inter-block MEV manipulation resistant instantaneous price of \Pinto1 in the output \term{Well}, after accounting for the \term{Converted} \Pinto\ and earlier such \term{Conversions} in that \term{Well}, is above the penalty price ($P^{\mathfrak{D}}$), such that $P^{\mathfrak{D}} \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, the protocol applies a dynamic \term{Mown Stalk} penalty for \term{Converting} \term{Deposited} \Pinto\ to \term{Deposited} LP tokens during $t$ ($g_t^{\mathfrak{D}}$), such that $g_t^{\mathfrak{D}} \in \{j \times 10^{-18} \mid j \in \mathbb{N} \}$. This dynamic penalty applies only to the portion of \term{Converted} PDV below $P^{\mathfrak{D}}$.
 \end{keepunit}
 
 
@@ -1801,7 +1782,7 @@ $g_t^{\mathfrak{D}}$ was initialized to $0$ at the time of PI-7\fref{pinto.money
 
 \subsection{Mown Stalk Bonus}\label{sec:mown-stalk-bonus}
 
-Except for \term{Auto Convert}, the protocol rewards a dynamic \term{Mown Stalk} bonus for \term{Converting} \term{Deposited} LP tokens currently on the \term{Deposit Whitelist} to \term{Deposited} \Pinto. The bonus is limited by the available capacity and cannot exceed the \term{Mown Stalk} before the bonus is applied.
+Except for \term{Auto Convert} and Generalized \term{Convert}, the protocol rewards a dynamic \term{Mown Stalk} bonus for \term{Converting} \term{Deposited} LP tokens currently on the \term{Deposit Whitelist} to \term{Deposited} \Pinto. The bonus is limited by the available capacity and cannot exceed the \term{Mown Stalk} before the bonus is applied.
 
 The \term{Mown Stalk} bonus per PDV during $t$ ($g_t^{\mathfrak{U}}$), such that $g_t^{\mathfrak{U}} \in \{j \times 10^{-10} \mid j \in \mathbb{N}\}$, and the maximum PDV capacity for the bonus during $t$ ($L_t^{\mathfrak{U}^{\text{max}}}$), such that $L_t^{\mathfrak{U}^{\text{max}}} \in \{j \times 10^{-6} \mid j \in \mathbb{N}\}$, are updated at the beginning of each \term{Season}. If $0<\Delta B_{\overline{t-1}}$, both are set to $0$. The maximum capacity is determined by the \term{Convert Up Bonus Gauge} (see Appendix).
 

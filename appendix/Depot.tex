@@ -22,6 +22,9 @@ The following functions to interact with Pipeline can be called through the Pipe
     \item $\code{pipe(...)}$
     \item $\code{multiPipe(...)}$
     \item $\code{advancedPipe(...)}$
+    \item $\code{etherPipe(...)}$
 \end{itemize}
+
+The protocol does not accept these calls during the execution of a function that prohibits reentry. A contract called by Pipeline can use only the Ether it supplies when calling the protocol.
 
 \end{document}

@@ -77,8 +77,8 @@ The following ERC-20 Standard tokens are \term{Whitelisted} for \term{Deposit} i
             \item \term{Well Implementation}: \code{PintoFeeWellUpgradeable}\fref{basescan.org/address/0x43099B75CEB4aE0cE8B2f7182518aD4f8A6222dE} (owned by the Pinto contract)
             \item \term{Pump}: Multi Flow\fref{basescan.org/address/0xBA51AA73ab1b8720E6D5602Bd3cBaaedB6399133}
                 \begin{itemize}
-                    \item The exchange rate cap per block ($\rho$), such that $\rho \in \{j \times 10^{-64} \mid j \in \mathbb{Z}^{+} \}$, is $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%) (see Multi Flow whitepaper).
-                    \item The LP token supply change cap per block ($\lambda^{\rho}$), such that $\lambda^{\rho} \in \{j \times 10^{-64} \mid j \in \mathbb{Z}^{+} \}$, is $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%) (see Multi Flow whitepaper).
+    \item The exchange rate cap per second in either direction ($\rho$), such that $\rho\in(0,1)$, is $\sqrt{1.25}-1$ \mbox{(\textit{i.e.}, $\approx 11.8034\%$)} (see Multi Flow whitepaper).
+                    \item The LP token supply increase and decrease caps per second ($\lambda^{\rho^+}$ and $\lambda^{\rho^-}$), such that $\lambda^{\rho^+},\ \lambda^{\rho^-}\in(0,1)$, are $\sqrt{1.25}-1$ \mbox{(\textit{i.e.}, $\approx 11.8034\%$)} and $1-\sqrt{0.75}$ \mbox{(\textit{i.e.}, $\approx 13.3975\%$)}, respectively (see Multi Flow whitepaper). The three caps are rounded down to quadruple precision.
                 \end{itemize}
         \end{itemize}
 
@@ -110,13 +110,13 @@ The following ERC-20 Standard tokens are \term{Whitelisted} for \term{Deposit} i
 
     \item \textbf{Additional Information:}
         \begin{itemize}
-            \item Non-Pinto USD Price Oracle: Chainlink cbBTC/USD data feed\fref{basescan.org/address/0x07DA0E54543a844a80ABE69c8A12F22B3aA59f9D}
+            \item Non-Pinto USD Price Oracle: Chainlink cbBTC/USD data feed\fref{basescan.org/address/0x07DA0E54543a844a80ABE69c8A12F22B3aA59f9D} (3,600-second limit)
             \item \term{Well Function}: Constant Product 2
             \item \term{Well Implementation}: \code{PintoFeeWellUpgradeable} (owned by the Pinto contract)
             \item \term{Pump}: Multi Flow
                 \begin{itemize}
-                    \item $\rho$ = $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%)
-                    \item $\lambda^{\rho}$ = $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%)
+    \item $\rho$ = $\sqrt{1.25}-1$ \mbox{(\textit{i.e.}, $\approx 11.8034\%$)}
+                    \item $\lambda^{\rho^+}$ = $\sqrt{1.25}-1$ \mbox{(\textit{i.e.}, $\approx 11.8034\%$)}, $\lambda^{\rho^-}$ = $1-\sqrt{0.75}$ \mbox{(\textit{i.e.}, $\approx 13.3975\%$)}
                 \end{itemize}
         \end{itemize}
     
@@ -152,10 +152,11 @@ The following ERC-20 Standard tokens are \term{Whitelisted} for \term{Deposit} i
             \item Non-Pinto USD Price Oracle: Chainlink USDC/USD data feed\fref{basescan.org/address/0x7e860098F58bBFC8648a4311b374B1D669a2bc6B}
             \item \term{Well Function}: Pinto Stable 2\fref{basescan.org/address/0xdea2f49B2db14C1bC30685529fF09251eF342397}
             \item \term{Well Implementation}: \code{PintoFeeWellUpgradeable} (owned by the Pinto contract)
-            \item \term{Pump}: Multi Flow
+            \item \term{Pump}: \href{https://basescan.org/address/0x17A6AE8b6C25bE3f3B602806E9B4b462a411dDb9}{Multi Flow}
                 \begin{itemize}
-                    \item $\rho$ = $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%)
-                    \item $\lambda^{\rho}$ = $2.5 \times 10^{65}$ (\textit{i.e.}, 25\%)
+    \item $\rho$ = $\sqrt{1.25}-1$ \mbox{(\textit{i.e.}, $\approx 11.8034\%$)}
+                    \item $\lambda^{\rho^+}$ = $\sqrt{1.25}-1$ \mbox{(\textit{i.e.}, $\approx 11.8034\%$)}, $\lambda^{\rho^-}$ = $1-\sqrt{0.75}$ \mbox{(\textit{i.e.}, $\approx 13.3975\%$)}
+                    \item If only one reserve is available at the exchange rate cap, the \term{Pump} derives the other at the same LP token supply. If either reserve remains unavailable, the \term{Pump} retains the previous observation.
                 \end{itemize}
         \end{itemize}
 
