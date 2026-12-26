@@ -27,16 +27,9 @@ The following are potential improvements that can be incorporated into Pinto as 
 
 \subsubsection{Pause}
 
-The \term{PCM} can \term{Pause} and \term{Unpause} the protocol via \term{PIs}. When \term{Paused}, the protocol does not accept a \code{gm} function call. When \term{Unpaused}, the \code{gm} function can be called at the beginning of the next hour.
+The \term{PCM} can \term{Pause} and \term{Unpause} the protocol via \term{PIs}. When \term{Paused}, the protocol does not accept a \code{gm} function call.
 
-For a given timestamp of last \term{Unpause} ($E_{\Psi}$) during \term{Season} $t^{'}$, we define $E_{t}^{\text{min}}\ \forall\ E_{t}^{\text{min}}$ such that $t^{'} < t$ as:
-
-    $$
-        E_{t}^{\text{min}} = 3600{\left
-            ({\left\lfloor
-                \frac{E_{\Psi}}
-                    {3600}\right\rfloor} + t - t^{'}\right)}
-    $$
+Let $E_{\Psi}$ be the timestamp of the last \term{Unpause} and $t^{'}$ the \term{Season} in which it occurred. At each \term{Unpause}, Pinto increases the previously scheduled $E_{t^{'}+1}^{\text{min}}$ by one hour plus the number of whole hours Pinto was \term{Paused}. If the adjusted timestamp is at or before $E_{\Psi}$, the \code{gm} function can be called immediately.
 
 %%%%%%%%%%%%%%%%%%%%%%%%% Hypernative %%%%%%%%%%%%%%%%%%%%%%%%%
 

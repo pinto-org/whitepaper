@@ -24,16 +24,18 @@ The protocol calculates the inter-block MEV manipulation resistant derivative of
     $$
         \frac{\partial \mathfrak{w}}{\partial \pinto} = 
             \code{calcLpTokenSupply(}
-                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}} - 1,\ 
+                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}},\ 
                     \mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}],\ 
                 \mathfrak{w}^{*} \code{)} - 
             \code{calcLpTokenSupply(}
-                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}},\ 
+                [\mathfrak{w}_{\pinto,\Game}^{\text{EMA}} - 1,\ 
                     \mathfrak{w}_{\nonpinto,\Game}^{\text{EMA}}],\ 
                 \mathfrak{w}^{*} \code{)}
     $$
 
-Therefore, we define $f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$ for a given $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, $\mathfrak{w}^{\text{min}(\pinto)}$, $z^{\mathfrak{w}}$ and $\frac{\partial \mathfrak{w}}{\partial \pinto}$ as:
+The protocol scales $\frac{\partial \mathfrak{w}}{\partial \pinto}$ by the ratio of the outstanding $\mathfrak{w}$ LP token supply to the LP token supply calculated by \code{calcLpTokenSupply} with the current reserves of $\mathfrak{w}$ and $\mathfrak{w}^{*}$, rounding up to the nearest $10^{-18}$. If either supply is 0, the protocol does not scale $\frac{\partial \mathfrak{w}}{\partial \pinto}$.
+
+Therefore, we define $f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$ for a given $\mathfrak{w}_{\pinto,\Game}^{\text{EMA}}$, $\mathfrak{w}^{\text{min}(\pinto)}$, $z^{\mathfrak{w}}$ and the resulting $\frac{\partial \mathfrak{w}}{\partial \pinto}$ as:
 
     $$
         f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}}) =
@@ -41,9 +43,8 @@ Therefore, we define $f^{L^{\mathfrak{w}}}(z^{\mathfrak{w}})$ for a given $\math
                 \text{REVERT}
                     & \text{if} \; \mathfrak{w}_{\pinto,\Game}^{\text{EMA}} < \mathfrak{w}^{\text{min}(\pinto)}  \\
                 
-                \frac{z^{\mathfrak{w}} \times 10^6}
-                    {\frac{\partial \mathfrak{w}}
-                            {\partial \pinto}}
+                10^{-6}\left\lfloor\frac{10^{6} z^{\mathfrak{w}}}
+                    {\frac{\partial \mathfrak{w}}{\partial \pinto}}\right\rfloor
                     & \text{else}
             \end{cases} 
     $$

@@ -247,10 +247,10 @@
 
         \normalsize{\href{https://pinto.money/}{pinto.money}}
 
-        \footnotesize{Whitepaper Version:} {\normalsize{1.2.9}}
+        \footnotesize{Whitepaper Version:} {\normalsize{1.2.10}}
 
         \vspace{-0.25cm}
-        \footnotesize{Published:} {\normalsize{December 24, 2026}}
+        \footnotesize{Published:} {\normalsize{December 26, 2026}}
 
         \vspace{-0.25cm}
         \footnotesize{Code Version:} \href{https://github.com/pinto-org/protocol/tree/52f7d43ec8a4d90d789f69d48bdae4c798d1baab}{\normalsize{1.5.0}}~\footnote{\href{https://github.com/pinto-org/protocol/tree/52f7d43ec8a4d90d789f69d48bdae4c798d1baab}{github.com/pinto-org/protocol/tree/52f7d43}}
@@ -367,31 +367,35 @@ The Pinto target maintenance mechanism requires a protocol-native timekeeping me
 
 \newpage
 
-We define a \term{Season} ($t$), such that $t \in \mathbb{Z}^{+}$, as an approximately 3,600 second (1 hour) interval. The first \term{Season} begins when a successful transaction on the Base network that includes a \code{gm} function call is committed. When Pinto accepts the \code{gm} function call, the necessary code is executed.
+We define a \term{Season} ($t$), such that $t \in \mathbb{Z}^{+}$, as an approximately 3,600 second (1 hour) interval. The first \term{Season} begins at the timestamp in the Base block containing the Pinto deployment ($E_{1}$). When Pinto accepts the \code{gm} function call, the necessary code is executed.
 
-Pinto only accepts one \code{gm} function call per \term{Season}. Pinto accepts the first \code{gm} function call provided that the timestamp in the Base block containing it is sufficiently distant from the timestamp in the Base block containing the Pinto deployment ($E_{1}$).
+Pinto only accepts one \code{gm} function call per \term{Season}.
 
-We define the minimum timestamp at which Pinto accepts a \code{gm} function call for $t$ ($E_{t}^{\text{min}}$), such that $E_{t}^{\text{min}} \in \mathbb{Z}^{+}$, for a given $E_{1}$ and $t$ such that $1 < t$ as:
+We define the minimum timestamp at which Pinto accepts a \code{gm} function call for $t$ ($E_{t}^{\text{min}}$), such that $E_{t}^{\text{min}} \in \mathbb{Z}^{+}$, for a given $t>1$, $E_{1}$ and $E_{t-1}^{\text{start}}$ (see \hyperlink{subsection.7.8}{Section 7.8}), subject to adjustment upon \term{Unpause} (see \hyperlink{subsubsection.12.2.1}{Section 12.2.1}), as:
 
     $$
-        E_{t}^{\text{min}} = 
-            3600{\left
-                ({\left\lfloor\frac{E_{1}}{3600}\right\rfloor} + t\right)}
+        E_{t}^{\text{min}} =
+        \begin{cases}
+            3600\left(\left\lfloor\frac{E_{1}}{3600}\right\rfloor+2\right) & \text{if } t=2 \\[5pt]
+            3600\left(\left\lfloor\frac{E_{t-1}^{\text{start}}}{3600}\right\rfloor+1\right) & \text{if } t>2.
+        \end{cases}
     $$
 
-The cost to execute the \code{gm} function changes depending on the traffic on the Base network and the state of Pinto. Pinto covers the transaction cost by rewarding the sender of an accepted \code{gm} function call with newly minted Pinto. 
+If one or more hours are skipped, the next successful \code{gm} function call advances Pinto by one \term{Season}.
 
-To encourage regular \code{gm} function calls even during periods of congestion on the Base network while minimizing cost, the Pinto reward for successfully calling the \code{gm} function for $t$ ($a_{t}$), starts at $\sun$, such that $a_{t},\ \sun \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, and compounds 2.01\% every additional 2 seconds that elapse past $E_{t}^{\text{min}}$ for 300 seconds.
+The cost to execute the \code{gm} function changes depending on the traffic on the Base network and the state of Pinto. Pinto rewards the account specified in an accepted \code{gm} function call with newly minted~Pinto.
+
+To encourage regular \code{gm} function calls even during periods of congestion on the Base network while minimizing cost, the Pinto reward for successfully calling the \code{gm} function for $t$ ($a_{t}$) starts at $\sun$, such that $a_{t},\ \sun \in \{j \times 10^{-6} \mid j \in \mathbb{Z}^{+} \}$, and compounds 2.01\% for each full or partial 2-second interval in the first 300 seconds of delay.
 
 Therefore, we define $a_{t}$ for a given $\sun$, the timestamp of the current block ($E_{\Xi}$) and $E_{t}^{\text{min}}$ as:
 
-    $$ 
-        a_{t} = \sun \times 1.0201^{\text{min}(
-                    2 \times \left \lceil \frac{E_{\Xi} - E_{t}^{\text{min}}}{2} \right \rceil,\ 
-                    300)}
+    $$
+        a_{t} = \sun \times 1.01^{\,2\min\left(150,\left\lceil\left((E_{\Xi}-E_{t}^{\text{min}})\bmod 3600\right)/2\right\rceil\right)}.
     $$
 
-To minimize the cost of calculating $a_{t}$, the \term{Sun} uses a binomial estimation with a margin of error of less than 0.05\% of $a_{t}$. Thus, Pinto creates a cost-efficient protocol-native timekeeping mechanism and ensures cost-efficient code execution on the Base network at regular intervals.
+Pinto excludes skipped whole hours from the delay. The multiplier is tabulated to the nearest millionth, except that the multiplier at an exponent of 240 is 10.892553.
+
+Thus, Pinto creates a cost-efficient protocol-native timekeeping mechanism and ensures cost-efficient code execution on the Base network at regular intervals.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   Silo   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -479,7 +483,7 @@ Every $\lambda$ \term{Deposit} except \term{Earned} \Pinto\ and \Pinto\ received
 
 \vspace*{1.2mm}
 
-\term{Germination} ends upon the completion of a full \term{Season} after \term{Deposit}.
+\term{Germination} lasts until the beginning of the second \term{Season} following the \term{Deposit}.
 
 
 %%%%%%%%%%%%%%% Silo Figure %%%%%%%%%%%%%%%
@@ -514,7 +518,7 @@ In order for a given \term{Conversion} to be added to the \term{Conversion White
 
 The \term{Stalk System} decentralizes ownership of \Pinto\ over time and creates protocol-native financial incentives to (1) \term{Deposit} assets into the \term{Silo}, (2) leave assets \term{Deposited} in the \term{Silo} and (3) align \term{Depositors'} interests with the health of the protocol.
 
-\term{Stalk} are not liquid. Every \term{Season}, $\frac{1}{10000}$ additional \term{Stalk} \term{Grows} from each \term{Seed}. \term{Grown Stalk} become \term{Stalk} when \term{Mown}. Upon a \term{Deposited} asset's \term{Withdrawal} from the \term{Silo}, the number of \term{Stalk} and \term{Grown Stalk} rewarded to it must be burned.
+\term{Stalk} are not liquid. Every \term{Season}, $1 \times 10^{-4}$ additional \term{Stalk} \term{Grows} from each \term{Seed}. \term{Grown Stalk} become \term{Stalk} when \term{Mown}. Upon a \term{Deposited} asset's \term{Withdrawal} from the \term{Silo}, the number of \term{Stalk} and \term{Grown Stalk} rewarded to it must be burned.
 
 \term{Stalkholders} are entitled to a portion of Pinto mints. The distribution of Pinto paid to a \term{Stalkholder} are proportional to their \term{Stalk} holdings relative to total outstanding \term{Stalk}. \term{Stalk} holdings become less concentrated over time. Active contributions to target maintenance within the \term{Silo} can earn additional \term{Stalk} via \term{Conversions}.
  
